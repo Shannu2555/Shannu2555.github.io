@@ -3,9 +3,11 @@
 // Usage: node tools/test/check.mjs [url] [outDir]
 import { chromium } from "playwright";
 import { mkdir, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 
 const url = process.argv[2] || "http://localhost:4173/";
 const outDir = process.argv[3] || "check";
+const expectedResumeSha = process.argv[4] || process.env.RESUME_SHA256 || "";
 await mkdir(outDir, { recursive: true });
 const results = [];
 const record = (name, ok, detail = "") => {
@@ -38,6 +40,17 @@ await page.waitForTimeout(16500);
 await page.screenshot({ path: `${outDir}/hero-tour.png` });
 const heroPhase = await text("[data-hero-phase]");
 record("hero replay reaches the goal tour", /goal|Map saved|Driving/i.test(heroPhase), heroPhase);
+
+// résumé: the buttons open the supplied PDF, served byte-for-byte
+const resumeLinks = await page.evaluate(() => [...document.querySelectorAll("a")].filter((a) => /résumé/i.test(a.textContent)).map((a) => a.getAttribute("href")));
+record("résumé buttons open /resume.pdf", resumeLinks.length >= 2 && resumeLinks.every((h) => h === "/resume.pdf"), resumeLinks.join(", "));
+const pdf = await page.request.get(new URL("resume.pdf", url).href);
+const pdfBytes = await pdf.body();
+const pdfSha = createHash("sha256").update(pdfBytes).digest("hex");
+record("résumé PDF is served", pdf.ok() && (pdf.headers()["content-type"] || "").includes("pdf"), `${pdfBytes.length} bytes`);
+if (expectedResumeSha) record("résumé PDF matches the supplied file", pdfSha === expectedResumeSha, pdfSha.slice(0, 16));
+const resumePage = await page.request.get(new URL("resume/", url).href);
+record("/resume/ forwards to the PDF", resumePage.ok() && (await resumePage.text()).includes("url=/resume.pdf"));
 
 // anchors
 const anchors = await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute("href")).filter((h) => h.length > 1 && !document.querySelector(h)));

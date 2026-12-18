@@ -37,14 +37,18 @@ node tools/test/check.mjs http://localhost:4173/   # functional checks in headle
 ```
 
 `python tools/build_data.py` regenerates `public/data/` from the public repositories
-(numpy, scipy, pandas and Pillow required). `node tools/make-assets.mjs` prints the résumé PDF and
-the social preview image from a running preview server.
+(numpy, scipy, pandas and Pillow required). `node tools/make-assets.mjs` renders the social preview
+image from a running preview server. The résumé is my own PDF at `public/resume.pdf`; replace that
+file to update it (the Résumé buttons and `/resume/` both open it).
+
+Publish with `powershell -ExecutionPolicy Bypass -File tools\deploy.ps1` (builds, then pushes `dist/`
+to the `gh-pages` branch).
 
 ## Layout
 
 ```
 index.html            the page (content lives here)
-resume/index.html     printable résumé → public/resume.pdf
+public/resume.pdf     my résumé, opened by the Résumé buttons
 src/main.js           page behaviour, lazy 3D figures
 src/gl/stage.js       per-figure renderer lifecycle and render loop
 src/gl/kit.js         materials, lighting, ribbons, tubes, robot model, labels, camera fitting

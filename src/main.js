@@ -118,7 +118,7 @@ function setupReveal() {
   const selectors = [
     ".method__list li", ".section-head__title", ".section-head__lede", ".study__head", ".study__text > *", ".study__figure",
     ".study__notes > *", ".feature__text > *", ".build", ".entry", ".now__intro > *", ".status li", ".gaz", ".index__facts > div",
-    ".contact__title", ".contact__mail", ".contact__links",
+    ".contact__title", ".contact__mail", ".contact__links", ".also > *",
   ];
   const targets = document.querySelectorAll(selectors.join(","));
   targets.forEach((el) => el.setAttribute("data-reveal", ""));

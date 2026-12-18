@@ -1285,6 +1285,64 @@ input {
   font-weight: 700;
 }
 
+/* ------------------------------------------------------------------ also */
+.also {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 10px;
+  padding-top: 34px;
+  padding-bottom: clamp(80px, 12vh, 140px);
+  border-top: 1px solid var(--rule);
+}
+
+.also .label {
+  grid-column: 1 / span 3;
+  padding-top: 0.5em;
+}
+
+.also__item,
+.also__text {
+  grid-column: 4 / span 8;
+}
+
+.also__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  font-size: clamp(24px, 2vw, 34px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.also__item b {
+  font-weight: 400;
+}
+
+.also__item span {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  font-stretch: 108%;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.also__text {
+  max-width: 44rem;
+  color: var(--ink-2);
+}
+
+@media (max-width: 980px) {
+  .also .label,
+  .also__item,
+  .also__text {
+    grid-column: 1 / -1;
+  }
+}
+
 /* ------------------------------------------------------------------ builds */
 .builds {
   padding-bottom: clamp(90px, 14vh, 180px);
