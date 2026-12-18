@@ -1,5 +1,5 @@
-// Generates the social preview image (public/og.png) from the running site.
-// The résumé is Shanmukh's own PDF, kept as public/resume.pdf.
+﻿// Generates the social preview image (public/og.png) from the running site.
+// The résumé is Shanmukh's own PDF, kept as public/Shanmukh_Narayana_Chaganti_Resume.pdf.
 // Usage: node tools/make-assets.mjs [baseUrl]
 import { chromium } from "playwright";
 

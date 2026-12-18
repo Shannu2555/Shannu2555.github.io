@@ -1,4 +1,4 @@
-// Fig. 0: the warehouse map grows from the robot's recorded mapping drive (slam_toolbox
+// Figure 0: the warehouse map grows from the robot's recorded mapping drive (slam_toolbox
 // snapshots and the ground-truth pose), then the robot drives the tuned 20-goal route.
 import * as THREE from "three";
 import { loadJSON } from "../data.js";
@@ -121,15 +121,15 @@ export default async function hero(stage) {
       if (sinceStop < 7 || reached === goalMarks.length - 1) {
         goalLabel.visible = true;
         goalLabel.position.set(g.sx - 6, 0.5, -g.sy + 4);
-        goalLabel.el.innerHTML = `Goal ${String(g.n).padStart(2, "0")} · <b>${(g.err * 100).toFixed(1)} cm</b> <small>from the mark</small>`;
-        say(`Goal ${String(g.n).padStart(2, "0")} of 20 — Nav2: succeeded. Ground truth: ${(g.err * 100).toFixed(1)} cm away.`);
+        goalLabel.el.innerHTML = `Goal ${String(g.n).padStart(2, "0")} · <b>${(g.err * 100).toFixed(1)} centimetres</b> <small>from the mark</small>`;
+        say(`Goal ${String(g.n).padStart(2, "0")} of 20 — Navigation 2 reported success. Ground truth: ${(g.err * 100).toFixed(1)} centimetres away.`);
       } else {
         goalLabel.visible = false;
-        say(`Driving to goal ${String(next.goal.n).padStart(2, "0")} of 20 with my tuned Nav2 parameters`);
+        say(`Driving to goal ${String(next.goal.n).padStart(2, "0")} of 20 with my tuned Navigation 2 parameters`);
       }
     } else {
       goalLabel.visible = false;
-      say("Map saved. Driving to goal 01 of 20 with my tuned Nav2 parameters");
+      say("Map saved. Driving to goal 01 of 20 with my tuned Navigation 2 parameters");
     }
   }
 
@@ -143,9 +143,9 @@ export default async function hero(stage) {
     model.uniforms.uTime.value = 1e6;
     showMapping(false);
     setTour(tourDuration);
-    say("Twenty goals, all reported as succeeded; every stop within 7.5 cm of the mark.");
+    say("Twenty goals, all reported as succeeded; every stop within 7.5 centimetres of the mark.");
   } else {
-    say("Mapping: slam_toolbox is building the map from the lidar");
+    say("Mapping: building the map from the laser scanner");
   }
 
   // ---------------------------------------------------------------- camera
@@ -177,8 +177,8 @@ export default async function hero(stage) {
 
   function update(dt, time) {
     const k = 1 - Math.pow(0.002, dt);
-    view.px = lerp(view.px, stage.hovering ? stage.pointer.x : 0, k * 0.5);
-    view.py = lerp(view.py, stage.hovering ? stage.pointer.y : 0, k * 0.5);
+    view.px = lerp(view.px, stage.hovering ? clamp(stage.pointer.x, -1, 1) : 0, k * 0.5);
+    view.py = lerp(view.py, stage.hovering ? clamp(stage.pointer.y, -1, 1) : 0, k * 0.5);
     const sway = stage.reducedMotion ? 0 : Math.sin(time * 0.11) * 0.06;
     orbit(camera, target, view.radius, view.az + stage.drag.azimuth + sway + view.px * 0.05, view.el + view.py * 0.03);
 
@@ -192,7 +192,7 @@ export default async function hero(stage) {
       if (state.mapT >= mappingDuration) {
         state.phase = "pause";
         state.wait = 0;
-        say(`Map built: ${data.occ.i.length.toLocaleString("en-IN")} wall cells, ${data.mappingStats.walls_within_5cm_pct}% within 5 cm of the real walls`);
+        say(`Map built: ${data.occ.i.length.toLocaleString("en-IN")} wall cells, ${data.mappingStats.walls_within_5cm_pct}% within 5 centimetres of the real walls`);
       }
     } else if (state.phase === "pause") {
       state.wait += dt;
@@ -210,7 +210,7 @@ export default async function hero(stage) {
       if (state.tourT >= tourDuration) {
         state.phase = "rest";
         state.wait = 0;
-        say("Twenty goals, all reported as succeeded; every stop within 7.5 cm of the mark.");
+        say("Twenty goals, all reported as succeeded; every stop within 7.5 centimetres of the mark.");
       }
     } else if (state.phase === "rest") {
       state.wait += dt;

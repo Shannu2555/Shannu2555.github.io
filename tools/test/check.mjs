@@ -72,7 +72,7 @@ await page.click('[data-control="tracking-path"] [data-value="eight"]');
 await page.locator('[data-control="tracking-time"]').fill("700");
 await page.waitForTimeout(600);
 const tracking = await text("[data-tracking-readout]");
-record("study 02 scrubs the figure-eight replay", /t = 2[0-9]\.\d s/.test(tracking), tracking);
+record("study 02 scrubs the figure-eight replay", /^2[0-9]\.\d seconds/.test(tracking), tracking);
 await page.screenshot({ path: `${outDir}/s2-eight.png` });
 
 // study 03 plan view + normal floor
@@ -93,7 +93,7 @@ await page.click('[data-control="vision-ctrl"] [data-value="stanley_ff"]');
 await page.click('[data-control="vision-speed"] [data-value="0.12"]');
 await page.waitForTimeout(2500);
 const vision = await text("[data-vision-readout]");
-record("study 04 replays Stanley + FF at 0.12 m/s", vision.includes("Stanley") && vision.includes("0.12"), vision);
+record("study 04 replays Stanley with feedforward at 0.12 metres per second", vision.includes("Stanley") && vision.includes("0.12"), vision);
 const ticks = await page.locator("[data-matrix] .ticks i").count();
 record("completion matrix shows 216 runs", ticks === 216, `${ticks} marks`);
 await page.screenshot({ path: `${outDir}/s4-stanley.png` });
@@ -105,12 +105,12 @@ await page.click('[data-control="twin-case"] [data-value="normal"]');
 await page.click('[data-control="twin-pairing"] [data-value="order"]');
 await page.waitForTimeout(9000);
 const log = await text("[data-twin-log]");
-record("study 05 shows false alerts when pairing by arrival", log.includes("ALERT"), log.replace(/\n/g, " | "));
+record("study 05 shows false alerts when pairing by arrival", log.includes("Alert ·"), log.replace(/\n/g, " | "));
 await page.screenshot({ path: `${outDir}/s5-arrival.png` });
 await page.click('[data-control="twin-pairing"] [data-value="time"]');
 await page.waitForTimeout(17000);
 const log2 = await text("[data-twin-log]");
-record("study 05 normal run paired by timestamp raises no alert", !log2.includes("ALERT"), log2.replace(/\n/g, " | "));
+record("study 05 normal run paired by timestamp raises no alert", !log2.includes("Alert ·"), log2.replace(/\n/g, " | "));
 
 // braille
 await scrollTo("#build-asl .stage");

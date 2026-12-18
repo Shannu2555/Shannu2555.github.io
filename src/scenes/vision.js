@@ -217,7 +217,7 @@ export default async function visionScene(stage) {
   const ctrlControl = document.querySelector('[data-control="vision-ctrl"]');
   const speedControl = document.querySelector('[data-control="vision-speed"]');
   const readout = document.querySelector("[data-vision-readout]");
-  const names = { centroid_pid: "centroid PID", pid: "fit + PID", pure_pursuit: "pure pursuit", stanley_ff: "Stanley + FF" };
+  const names = { centroid_pid: "the centroid baseline", pid: "look-ahead control", pure_pursuit: "pure pursuit", stanley_ff: "Stanley with feedforward" };
   const replay = { trace: null, t: 0, hold: 0 };
 
   function select() {
@@ -235,7 +235,7 @@ export default async function visionScene(stage) {
     ghost.geometry.setDrawRange(0, 0);
     const tr = replay.trace;
     if (readout) {
-      readout.textContent = `Replaying ${names[tr.ctrl]} at ${tr.speed.toFixed(2)} m/s · ${tr.done ? "lap completed" : `left the line ${Math.round(tr.frac * 100)} % into the lap`}`;
+      readout.textContent = `Replaying ${names[tr.ctrl]} at ${tr.speed.toFixed(2)} metres per second · ${tr.done ? "lap completed" : `left the line ${Math.round(tr.frac * 100)} % into the lap`}`;
     }
   }
   const onClick = (event) => {

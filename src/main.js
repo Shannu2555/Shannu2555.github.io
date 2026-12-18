@@ -169,7 +169,7 @@ async function fillParams() {
   if (!list) return;
   const data = await loadJSON("warehouse.json");
   list.innerHTML = data.params
-    .map((p) => `<li><code>${p.key}</code><span class="vals"><s>${p.was}</s> → <b>${p.now}</b></span><span class="why">${p.why}</span></li>`)
+    .map((p) => `<li><span class="diff__name">${p.key}</span><span class="vals"><s>${p.was}</s> → <b>${p.now}</b></span><span class="why">${p.why}</span></li>`)
     .join("");
 }
 
@@ -178,10 +178,10 @@ async function fillMatrix() {
   if (!matrix) return;
   const data = await loadJSON("vision.json");
   const controllers = [
-    ["centroid_pid", "Centroid PID"],
-    ["pid", "Fit + PID"],
+    ["centroid_pid", "Centroid baseline"],
+    ["pid", "Look-ahead control"],
     ["pure_pursuit", "Pure pursuit"],
-    ["stanley_ff", "Stanley + FF"],
+    ["stanley_ff", "Stanley with feedforward"],
   ];
   for (const [key, name] of controllers) {
     const row = document.createElement("p");

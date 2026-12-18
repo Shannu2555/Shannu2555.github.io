@@ -82,8 +82,11 @@ export class Stage {
     };
     const onMove = (event) => {
       const rect = el.getBoundingClientRect();
-      this.pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
-      this.hovering = true;
+      const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+      // only a pointer over this figure (or dragging it) may steer it
+      this.hovering = inside;
+      if (inside) this.pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
+      else if (!this.drag.active) this.pointer.set(9, 9);
       if (!this.drag.active) return;
       const dx = event.clientX - this.drag.lastX;
       this.drag.lastX = event.clientX;
@@ -99,6 +102,13 @@ export class Stage {
       this.hovering = false;
       this.pointer.set(9, 9);
     };
+    const onScroll = () => {
+      if (!this.drag.active) {
+        this.hovering = false;
+        this.pointer.set(9, 9);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
     el.addEventListener("pointerdown", onDown);
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerup", onUp);
@@ -108,6 +118,7 @@ export class Stage {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
       el.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("scroll", onScroll);
     });
   }
 

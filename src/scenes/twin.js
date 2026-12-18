@@ -121,7 +121,7 @@ export default async function twinScene(stage) {
   function writeLog(text, alert = false) {
     if (!log) return;
     const li = document.createElement("li");
-    li.innerHTML = `<time>t ${state.t.toFixed(1).padStart(4, " ")} s</time><span class="${alert ? "alert" : ""}">${text}</span>`;
+    li.innerHTML = `<time>${state.t.toFixed(1)} seconds</time><span class="${alert ? "alert" : ""}">${text}</span>`;
     log.prepend(li);
     while (log.children.length > 5) log.lastElementChild.remove();
   }
@@ -133,7 +133,7 @@ export default async function twinScene(stage) {
     trailPts.length = 0;
     if (log) log.innerHTML = "";
     const pairing = state.pairing === "time" ? "paired by timestamp" : "paired by arrival";
-    writeLog(note || `${state.kind === "normal" ? "Normal run" : state.kind === "fault" ? "Wheel fault from t = 5 s" : "Spoofed odometry from t = 8.5 s"}, ${pairing}`);
+    writeLog(note || `${state.kind === "normal" ? "Normal run" : state.kind === "fault" ? "Wheel fault from 5 seconds" : "Spoofed odometry from 8.5 seconds"}, ${pairing}`);
   }
   const onClick = (event) => {
     const button = event.target.closest("button[data-value]");
@@ -207,8 +207,8 @@ export default async function twinScene(stage) {
       state.alert = alert;
       if (alert) {
         state.alerts++;
-        writeLog(`ALERT · lateral ${lateral.toFixed(2)} m · heading ${(Math.abs(dyaw) * 57.3).toFixed(0)}°`, true);
-      } else writeLog(`clear · lateral ${lateral.toFixed(2)} m · heading ${(Math.abs(dyaw) * 57.3).toFixed(0)}°`);
+        writeLog(`Alert · lateral ${lateral.toFixed(2)} metres · heading ${(Math.abs(dyaw) * 57.3).toFixed(0)} degrees`, true);
+      } else writeLog(`Clear · lateral ${lateral.toFixed(2)} metres · heading ${(Math.abs(dyaw) * 57.3).toFixed(0)} degrees`);
     }
     if (t >= duration - 0.05 && !state.reported) {
       state.reported = true;
@@ -236,7 +236,7 @@ export default async function twinScene(stage) {
     robotLabel.position.set(now.x, 0, -now.y);
     robotLabel.offsetY = 46;
     robotLabel.el.classList.toggle("tag--truth", alert);
-    robotLabel.el.innerHTML = `Robot reading · <b>${lateral.toFixed(2)} m</b> · ${(Math.abs(dyaw) * 57.3).toFixed(0)}°${alert ? " · alert" : ""}`;
+    robotLabel.el.innerHTML = `Robot reading · <b>${lateral.toFixed(2)} metres</b> · ${(Math.abs(dyaw) * 57.3).toFixed(0)} degrees${alert ? " · alert" : ""}`;
 
     const sway = stage.reducedMotion ? 0 : Math.sin(time * 0.1) * 0.05;
     const k = 1 - Math.pow(0.08, dt);

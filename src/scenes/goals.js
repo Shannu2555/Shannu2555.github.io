@@ -105,7 +105,7 @@ export default async function goalsScene(stage) {
 
   function describe(name) {
     const m = data.runs[name].metrics;
-    return `${name === "default" ? "Stock parameters" : "My tuning"} · mean ${m.final_err_mean_cm.toFixed(1)} cm · ${m.within_10cm} of 20 within 10 cm · route ${(m.total_time_s / 60).toFixed(1)} min`;
+    return `${name === "default" ? "Stock parameters" : "My tuning"} · mean ${m.final_err_mean_cm.toFixed(1)} centimetres · ${m.within_10cm} of 20 within 10 centimetres · route ${(m.total_time_s / 60).toFixed(1)} minutes`;
   }
   if (readout) readout.textContent = describe(config);
 
@@ -153,7 +153,7 @@ export default async function goalsScene(stage) {
     let worst = items[0];
     for (const item of items) if (item.current.err > worst.current.err) worst = item;
     worstLabel.position.set(worst.holder.position.x - 6, worst.current.err * STEM_SCALE + 0.16, worst.holder.position.z + 4);
-    worstLabel.el.innerHTML = `<b>${(worst.current.err * 100).toFixed(1)} cm</b> worst stop`;
+    worstLabel.el.innerHTML = `<b>${(worst.current.err * 100).toFixed(1)} centimetres</b> · worst stop`;
 
     // hover
     if (stage.hovering && !stage.drag.active) {
@@ -171,7 +171,7 @@ export default async function goalsScene(stage) {
       const g = runs[config][hovered];
       hoverLabel.visible = true;
       hoverLabel.position.set(item.holder.position.x - 6, item.current.err * STEM_SCALE + 0.2, item.holder.position.z + 4);
-      hoverLabel.el.innerHTML = `Goal ${String(g.n).padStart(2, "0")} · <b>${(g.err * 100).toFixed(1)} cm</b> <small>Nav2: succeeded</small>`;
+      hoverLabel.el.innerHTML = `Goal ${String(g.n).padStart(2, "0")} · <b>${(g.err * 100).toFixed(1)} centimetres</b> <small>Navigation 2 reported success</small>`;
       worstLabel.visible = hovered !== items.indexOf(worst);
       stage.element.style.cursor = "pointer";
     } else {

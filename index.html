@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Shanmukh Narayana Chaganti — Robotics &amp; Mechanical Design</title>
-  <meta name="description" content="Portfolio of Shanmukh Narayana Chaganti, a mechanical engineering student specialising in robotics and AI at Amrita Vishwa Vidyapeetham, Bengaluru. ROS 2 navigation, control, sensor-fusion and vision studies measured against ground truth, and robots built by hand.">
+  <title>Shanmukh Narayana Chaganti — Robotics and Mechanical Design</title>
+  <meta name="description" content="Portfolio of Shanmukh Narayana Chaganti, a mechanical engineering student specialising in robotics and artificial intelligence at Amrita Vishwa Vidyapeetham, Bengaluru. Robot Operating System 2 navigation, control, sensor-fusion and vision studies measured against ground truth, and robots built by hand.">
   <meta name="author" content="Shanmukh Narayana Chaganti">
   <meta name="theme-color" content="#EEE9DF">
   <link rel="canonical" href="https://shanmukhnarayanachaganti.pages.dev/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Shanmukh Narayana Chaganti — I build robots, then check where they actually stopped.">
-  <meta property="og:description" content="ROS 2 studies replayed from recorded data, robots built by hand, and the teams I worked with.">
+  <meta property="og:description" content="Robot Operating System 2 studies replayed from recorded data, robots built by hand, and the teams I worked with.">
   <meta property="og:url" content="https://shanmukhnarayanachaganti.pages.dev/">
   <meta property="og:image" content="https://shanmukhnarayanachaganti.pages.dev/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Shanmukh Narayana Chaganti",
-    "jobTitle": "Mechanical engineering student, Robotics and AI",
+    "jobTitle": "Mechanical engineering student, Robotics and Artificial Intelligence",
     "alumniOf": {"@type": "CollegeOrUniversity", "name": "Amrita Vishwa Vidyapeetham, Bengaluru"},
     "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN"},
     "email": "mailto:shanmukhnarayanachaganti@gmail.com",
@@ -36,7 +36,7 @@
   <header class="bar" data-bar>
     <a class="bar__mark" href="#top" aria-label="Back to the top">
       <svg class="bar__glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 1.5v21M1.5 12h21"/></svg>
-      <span>S. N. Chaganti</span>
+      <span>Shanmukh Narayana Chaganti</span>
     </a>
     <button class="bar__menu" type="button" data-menu aria-expanded="false" aria-controls="sections-nav">Menu</button>
     <nav class="bar__nav" id="sections-nav" aria-label="Sections">
@@ -47,25 +47,25 @@
       <a href="#index" data-nav="index">Index</a>
       <a href="#contact" data-nav="contact">Contact</a>
     </nav>
-    <p class="bar__meta"><span class="bar__coords">12.97° N · 77.59° E</span> <span class="bar__clock"><abbr title="India Standard Time">IST</abbr> <time data-clock>--:--</time></span></p>
+    <p class="bar__meta"><span class="bar__coords">12.97° North · 77.59° East</span> <span class="bar__clock"><time data-clock>--:--</time> India Standard Time</span></p>
   </header>
 
   <main>
     <!-- ============================================================ HERO -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="stage stage--hero" data-scene="hero" role="img"
-           aria-label="A scale model of a 12 by 8 metre warehouse. White blocks rise where a robot's SLAM map marked walls, over a thin red outline of the true walls. A small robot then drives to twenty pick locations.">
-        <noscript><p class="stage__fallback">The 3D figure needs JavaScript and WebGL.</p></noscript>
+           aria-label="A scale model of a 12 by 8 metre warehouse. White blocks rise where the robot's own map marked walls, over a thin red outline of the true walls. A small robot then drives to twenty pick locations.">
+        <noscript><p class="stage__fallback">The three-dimensional figure needs JavaScript and WebGL.</p></noscript>
       </div>
 
       <div class="hero__copy">
-        <p class="eyebrow eyebrow--name"><span>Shanmukh Narayana Chaganti</span> <span>Mechanical Engineering · Robotics &amp; AI</span></p>
+        <p class="eyebrow eyebrow--name"><span>Shanmukh Narayana Chaganti</span> <span>Mechanical Engineering · Robotics and Artificial Intelligence</span></p>
         <h1 id="hero-title" class="hero__title" data-split>
           <span class="line">I build robots,</span>
           <span class="line">then check <em>where</em></span>
           <span class="line"><em>they actually stopped.</em></span>
         </h1>
-        <p class="hero__lede">I’m a mechanical engineering student at Amrita Vishwa Vidyapeetham, Bengaluru. I enjoy taking a design from a CAD model to a part I can build and test — and when software drives it in ROS&nbsp;2, I measure the result against ground truth instead of trusting the status message.</p>
+        <p class="hero__lede">I’m a mechanical engineering student at Amrita Vishwa Vidyapeetham, Bengaluru. I enjoy taking a design from a computer-aided design model to a part I can build and test — and when software drives it in Robot Operating System&nbsp;2, I measure the result against ground truth instead of trusting the status message.</p>
         <p class="hero__cta">
           <a class="btn btn--ink" href="#studies">See the evidence <span aria-hidden="true">↓</span></a>
           <a class="btn" href="/Shanmukh_Narayana_Chaganti_Resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a>
@@ -80,7 +80,7 @@
           <span class="key key--map">Map the robot built</span>
           <span class="key key--trail">Where it really drove</span>
         </p>
-        <p class="figcap"><span class="figcap__no">Fig. 0</span> Replayed from the recorded run: slam_toolbox builds the map from the robot’s lidar, then the robot drives my 20-goal pick route with tuned Nav2. Data from <a href="https://github.com/Shannu2555/ros2-amr-slam-nav2">ros2-amr-slam-nav2</a>.</p>
+        <p class="figcap"><span class="figcap__no">Figure 0</span> Replayed from the recorded run: the Simultaneous Localisation and Mapping Toolbox builds the map from the robot’s laser scanner, then the robot drives my 20-goal pick route with tuned Navigation&nbsp;2. Data from <a href="https://github.com/Shannu2555/ros2-amr-slam-nav2">my warehouse navigation repository</a>.</p>
       </div>
     </section>
 
@@ -92,7 +92,7 @@
           <li>
             <span class="method__no">01</span>
             <h3>Measure the result, not the status.</h3>
-            <p>Nav2 reported success at all 20 pick locations. The robot had stopped up to 32&nbsp;cm away. A success flag says a threshold was met — not what happened.</p>
+            <p>Navigation&nbsp;2 reported success at all 20 pick locations. The robot had stopped up to 32&nbsp;centimetres away. A success flag says a threshold was met — not what happened.</p>
             <a href="#study-01">Study 01 →</a>
           </li>
           <li>
@@ -122,31 +122,31 @@
       <!-- ---------------------------------------------------- STUDY 01 -->
       <article class="study" id="study-01" aria-labelledby="s1-title">
         <header class="study__head wrap">
-          <p class="study__meta"><span class="study__no">Study 01</span><span>Warehouse navigation</span><span>ROS 2 Humble · slam_toolbox · AMCL · Nav2 · Python</span><span>Nov 2026</span></p>
-          <h3 class="study__title" id="s1-title">Nav2 said “arrived.” <em>Where did the robot stop?</em></h3>
+          <p class="study__meta"><span class="study__no">Study 01</span><span>Warehouse navigation</span><span>Robot Operating System 2 (Humble) · simultaneous localisation and mapping · adaptive Monte Carlo localisation · Navigation 2 · Python</span><span>November 2026</span></p>
+          <h3 class="study__title" id="s1-title">Navigation&nbsp;2 said “arrived.” <em>Where did the robot stop?</em></h3>
         </header>
         <div class="study__body wrap">
           <div class="study__text">
-            <p class="study__lede">I wrote a 2D simulator for a differential-drive warehouse robot, mapped a 12&nbsp;×&nbsp;8&nbsp;m floor with slam_toolbox, then sent it to 20 pick locations with AMCL and Nav2 — once with stock parameters, once with mine. The simulator’s ground-truth pose told me where each stop really was.</p>
+            <p class="study__lede">I wrote a two-dimensional simulator for a differential-drive warehouse robot, mapped a 12&nbsp;×&nbsp;8&nbsp;metre floor with the Simultaneous Localisation and Mapping Toolbox, then sent it to 20 pick locations with adaptive Monte Carlo localisation and Navigation&nbsp;2 — once with stock parameters, once with mine. The simulator’s ground-truth pose told me where each stop really was.</p>
             <dl class="numbers">
-              <div><dt>Mean stop error</dt><dd><s>21.0</s> <span class="arrow">→</span> <b>4.9</b> <small>cm</small></dd></div>
-              <div><dt>Stops within 10 cm</dt><dd><s>1</s> <span class="arrow">→</span> <b>20</b> <small>of 20</small></dd></div>
-              <div><dt>Worst stop</dt><dd><s>32.0</s> <span class="arrow">→</span> <b>7.5</b> <small>cm</small></dd></div>
-              <div><dt>What it cost</dt><dd><s>11.6</s> <span class="arrow">→</span> <b class="cost">13.1</b> <small>min / route</small></dd></div>
+              <div><dt>Mean stop error</dt><dd><s>21.0</s> <span class="arrow">→</span> <b>4.9</b> <small>centimetres</small></dd></div>
+              <div><dt>Stops within 10 centimetres</dt><dd><s>1</s> <span class="arrow">→</span> <b>20</b> <small>of 20</small></dd></div>
+              <div><dt>Worst stop</dt><dd><s>32.0</s> <span class="arrow">→</span> <b>7.5</b> <small>centimetres</small></dd></div>
+              <div><dt>What it cost</dt><dd><s>11.6</s> <span class="arrow">→</span> <b class="cost">13.1</b> <small>minutes per route</small></dd></div>
             </dl>
-            <blockquote class="pull">“Nav2 wasn’t lying. It was just happy with 25&nbsp;cm.”</blockquote>
+            <blockquote class="pull">“Navigation&nbsp;2 wasn’t lying. It was just happy with 25&nbsp;centimetres.”</blockquote>
           </div>
           <figure class="study__figure">
             <div class="stage stage--wide" data-scene="goals" role="img"
                  aria-label="The warehouse map seen from above at an angle. Twenty stems rise from the pick locations; each stem's height is how far the robot really stopped from its goal. With stock parameters the stems are 13 to 32 centimetres; with tuned parameters they are all under 7.5 centimetres."></div>
-            <div class="controls" role="group" aria-label="Nav2 parameters">
+            <div class="controls" role="group" aria-label="Navigation 2 parameters">
               <div class="seg" data-control="goals-config">
-                <button type="button" data-value="default" aria-pressed="true">Stock Nav2</button>
+                <button type="button" data-value="default" aria-pressed="true">Stock Navigation 2</button>
                 <button type="button" data-value="tuned" aria-pressed="false">My tuning</button>
               </div>
-              <p class="controls__note" data-goals-readout aria-live="polite">Stock parameters · mean 21.0 cm</p>
+              <p class="controls__note" data-goals-readout aria-live="polite">Stock parameters · mean 21.0 centimetres</p>
             </div>
-            <figcaption class="figcap"><span class="figcap__no">Fig. 1</span> Stem height is the true stop error, drawn four times taller than life. Blue dashed circle: the goal tolerance Nav2 was checking against. Red dot: where the robot really stopped. Hover a stem for its goal.</figcaption>
+            <figcaption class="figcap"><span class="figcap__no">Figure 1</span> Stem height is the true stop error, drawn four times taller than life. Blue dashed circle: the goal tolerance Navigation&nbsp;2 was checking against. Red dot: where the robot really stopped. Hover a stem for its goal.</figcaption>
           </figure>
           <div class="study__notes">
             <section class="note">
@@ -155,7 +155,7 @@
             </section>
             <section class="note note--scope">
               <h4 class="note__label"><span class="trig" aria-hidden="true"></span>How far this result goes</h4>
-              <p>I measured stopping position, not picking success. The robot and lidar ran in my own kinematic simulator: no wheel slip, no payload, no real dynamics.</p>
+              <p>I measured stopping position, not picking success. The robot and its laser scanner ran in my own kinematic simulator: no wheel slip, no payload, no real dynamics.</p>
             </section>
             <p class="study__link"><a href="https://github.com/Shannu2555/ros2-amr-slam-nav2">Code, logs and plots <span aria-hidden="true">↗</span></a></p>
           </div>
@@ -165,18 +165,18 @@
       <!-- ---------------------------------------------------- STUDY 02 -->
       <article class="study study--flip" id="study-02" aria-labelledby="s2-title">
         <header class="study__head wrap">
-          <p class="study__meta"><span class="study__no">Study 02</span><span>Path tracking</span><span>ROS 2 · Gazebo Fortress · CasADi · IPOPT</span><span>Oct 2026</span></p>
+          <p class="study__meta"><span class="study__no">Study 02</span><span>Path tracking</span><span>Robot Operating System 2 · Gazebo Fortress · CasADi · Interior Point Optimizer</span><span>October 2026</span></p>
           <h3 class="study__title" id="s2-title">Can a robot stay closer <em>to a square path?</em></h3>
         </header>
         <div class="study__body wrap">
           <div class="study__text">
-            <p class="study__lede">I built a nonlinear model predictive controller with CasADi and IPOPT and raced it against my pure pursuit controller: the same robot, the same paths, the same 0.35&nbsp;m/s. The sharp corners made the difference easy to see.</p>
+            <p class="study__lede">I built a nonlinear model predictive controller with CasADi and the Interior Point Optimizer and raced it against my pure pursuit controller: the same robot, the same paths, the same 0.35&nbsp;metres per second. The sharp corners made the difference easy to see.</p>
             <dl class="numbers">
-              <div><dt>RMS error · square</dt><dd><s>3.46</s> <span class="arrow">→</span> <b>0.90</b> <small>cm</small></dd></div>
-              <div><dt>RMS error · figure eight</dt><dd><s>2.31</s> <span class="arrow">→</span> <b>0.73</b> <small>cm</small></dd></div>
-              <div><dt>MPC solve time</dt><dd><b class="plain">3.4</b> <small>ms median · 5.3 ms p95</small></dd></div>
+              <div><dt>Root-mean-square error · square</dt><dd><s>3.46</s> <span class="arrow">→</span> <b>0.90</b> <small>centimetres</small></dd></div>
+              <div><dt>Root-mean-square error · figure eight</dt><dd><s>2.31</s> <span class="arrow">→</span> <b>0.73</b> <small>centimetres</small></dd></div>
+              <div><dt>Model predictive control solve time</dt><dd><b class="plain">3.4</b> <small>milliseconds median · 5.3 at the 95th percentile</small></dd></div>
             </dl>
-            <p class="aside">The predictive controller plans two seconds ahead in twenty steps, so on the square it starts turning before the corner. Pure pursuit steers toward a single point 0.4&nbsp;m ahead.</p>
+            <p class="aside">The predictive controller plans two seconds ahead in twenty steps, so on the square it starts turning before the corner. Pure pursuit steers toward a single point 0.4&nbsp;metres ahead.</p>
           </div>
           <figure class="study__figure">
             <div class="stage stage--wide" data-scene="tracking" role="img"
@@ -188,9 +188,9 @@
               </div>
               <button type="button" class="play" data-control="tracking-play" aria-pressed="true"><span class="play__icon" aria-hidden="true"></span><span class="play__text">Pause</span></button>
               <label class="ruler"><span class="sr">Replay time</span><input type="range" min="0" max="1000" value="0" data-control="tracking-time"><span class="ruler__ticks" aria-hidden="true"></span></label>
-              <p class="controls__note" data-tracking-readout aria-live="off">t = 0.0 s</p>
+              <p class="controls__note" data-tracking-readout aria-live="off">0.0 seconds</p>
             </div>
-            <figcaption class="figcap"><span class="figcap__no">Fig. 2</span> Blue dashes: the reference. Grey: pure pursuit. Red: nonlinear MPC. Curtain height is cross-track error, ten times life size. Blue dots show what each controller is looking at.</figcaption>
+            <figcaption class="figcap"><span class="figcap__no">Figure 2</span> Blue dashes: the reference. Grey: pure pursuit. Red: nonlinear model predictive control. Curtain height is cross-track error, ten times life size. Blue dots show what each controller is looking at.</figcaption>
           </figure>
           <div class="study__notes">
             <section class="note note--scope">
@@ -205,16 +205,16 @@
       <!-- ---------------------------------------------------- STUDY 03 -->
       <article class="study" id="study-03" aria-labelledby="s3-title">
         <header class="study__head wrap">
-          <p class="study__meta"><span class="study__no">Study 03</span><span>Sensor fusion</span><span>ROS 2 · robot_localization EKF · Gazebo Fortress · IMU</span><span>Oct 2026</span></p>
+          <p class="study__meta"><span class="study__no">Study 03</span><span>Sensor fusion</span><span>Robot Operating System 2 · robot_localization extended Kalman filter · Gazebo Fortress · inertial measurement unit</span><span>October 2026</span></p>
           <h3 class="study__title" id="s3-title">When the wheels slip, <em>does the gyro help?</em></h3>
         </header>
         <div class="study__body wrap">
           <div class="study__text">
             <p class="study__lede">My tracking tests assumed the robot knew where it was. To test that, I gave a robot slightly mismatched wheels and an icy corner, drove five laps of a rounded square and compared every position estimate with Gazebo’s ground truth.</p>
             <dl class="numbers">
-              <div><dt>Final error · icy corner</dt><dd><s>5.97</s> <span class="arrow">→</span> <b>0.59</b> <small>m</small></dd></div>
-              <div><dt>Final error · normal floor</dt><dd><s>1.01</s> <span class="arrow">→</span> <b>0.20</b> <small>m</small></dd></div>
-              <div><dt>EKF on wheels alone</dt><dd><b class="plain">5.97</b> <small>m · no better</small></dd></div>
+              <div><dt>Final error · icy corner</dt><dd><s>5.97</s> <span class="arrow">→</span> <b>0.59</b> <small>metres</small></dd></div>
+              <div><dt>Final error · normal floor</dt><dd><s>1.01</s> <span class="arrow">→</span> <b>0.20</b> <small>metres</small></dd></div>
+              <div><dt>Extended Kalman filter on wheels alone</dt><dd><b class="plain">5.97</b> <small>metres · no better</small></dd></div>
             </dl>
             <p class="aside">Filtering the same wheel data did not fix the drift. The second sensor did.</p>
           </div>
@@ -234,12 +234,12 @@
               <label class="ruler"><span class="sr">Replay time</span><input type="range" min="0" max="1000" value="0" data-control="fusion-time"><span class="ruler__ticks" aria-hidden="true"></span></label>
               <p class="controls__note" data-fusion-readout aria-live="off">Lap 1 of 5</p>
             </div>
-            <figcaption class="figcap"><span class="figcap__no">Fig. 3</span> Height is time: 187 seconds, five laps. Red: Gazebo ground truth. Pale blue: wheel odometry. Blue: EKF with wheels and IMU gyro. The pale square is the icy patch, friction 0.02 — roughly rubber on ice.</figcaption>
+            <figcaption class="figcap"><span class="figcap__no">Figure 3</span> Height is time: 187 seconds, five laps. Red: Gazebo ground truth. Pale blue: wheel odometry. Blue: extended Kalman filter with wheels and the gyroscope of the inertial measurement unit. The pale square is the icy patch, friction 0.02 — roughly rubber on ice.</figcaption>
           </figure>
           <div class="study__notes">
             <section class="note note--scope">
               <h4 class="note__label"><span class="trig" aria-hidden="true"></span>How far this result goes</h4>
-              <p>Fusion did not always help. With perfectly calibrated wheels on a grippy floor, raw odometry was almost exact, and adding the gyro introduced about 0.24&nbsp;m of final error.</p>
+              <p>Fusion did not always help. With perfectly calibrated wheels on a grippy floor, raw odometry was almost exact, and adding the gyro introduced about 0.24&nbsp;metres of final error.</p>
             </section>
             <p class="study__link"><a href="https://github.com/Shannu2555/ros2-ekf-sensor-fusion">Code, logs and plots <span aria-hidden="true">↗</span></a></p>
           </div>
@@ -249,12 +249,12 @@
       <!-- ---------------------------------------------------- STUDY 04 -->
       <article class="study study--flip" id="study-04" aria-labelledby="s4-title">
         <header class="study__head wrap">
-          <p class="study__meta"><span class="study__no">Study 04</span><span>Camera line following</span><span>OpenCV · RANSAC · ROS 2 · 216 runs</span><span>Nov 2026</span></p>
+          <p class="study__meta"><span class="study__no">Study 04</span><span>Camera line following</span><span>OpenCV · random sample consensus · Robot Operating System 2 · 216 runs</span><span>November 2026</span></p>
           <h3 class="study__title" id="s4-title">When a shadow crosses <em>the line.</em></h3>
         </header>
         <div class="study__body wrap">
           <div class="study__text">
-            <p class="study__lede">I built a camera simulator for a TurtleBot3-style robot, warped the image to a bird’s-eye view with OpenCV and fitted the line with RANSAC. Then I compared four steering setups across three tracks, two kinds of lighting, three speeds and three seeds: 216 runs.</p>
+            <p class="study__lede">I built a camera simulator for a TurtleBot3-style robot, warped the image to a bird’s-eye view with OpenCV and fitted the line with random sample consensus. Then I compared four steering setups across three tracks, two kinds of lighting, three speeds and three seeds: 216 runs.</p>
             <div class="matrix" data-matrix aria-label="Laps completed out of 27 per lighting condition">
               <p class="matrix__head"><span></span><span>Clean light</span><span>Difficult light</span></p>
             </div>
@@ -265,19 +265,20 @@
                  aria-label="A 5 by 4 metre floor with a winding black line, mottled by soft shadows and bright glare spots. Twelve recorded paths follow the line; the failed ones end at red pins, and six of those pins sit together at one spot."></div>
             <div class="controls" role="group" aria-label="Line following replay">
               <div class="seg seg--small" data-control="vision-ctrl">
-                <button type="button" data-value="centroid_pid" aria-pressed="false">Centroid PID</button>
-                <button type="button" data-value="pid" aria-pressed="false">Fit + PID</button>
+                <button type="button" data-value="centroid_pid" aria-pressed="false">Centroid baseline</button>
+                <button type="button" data-value="pid" aria-pressed="false">Look-ahead control</button>
                 <button type="button" data-value="pure_pursuit" aria-pressed="true">Pure pursuit</button>
-                <button type="button" data-value="stanley_ff" aria-pressed="false">Stanley + FF</button>
+                <button type="button" data-value="stanley_ff" aria-pressed="false">Stanley with feedforward</button>
               </div>
+              <span class="controls__label">Speed, metres per second</span>
               <div class="seg seg--small" data-control="vision-speed">
-                <button type="button" data-value="0.12" aria-pressed="false">0.12 m/s</button>
-                <button type="button" data-value="0.19" aria-pressed="true">0.19 m/s</button>
-                <button type="button" data-value="0.26" aria-pressed="false">0.26 m/s</button>
+                <button type="button" data-value="0.12" aria-pressed="false">0.12</button>
+                <button type="button" data-value="0.19" aria-pressed="true">0.19</button>
+                <button type="button" data-value="0.26" aria-pressed="false">0.26</button>
               </div>
-              <p class="controls__note" data-vision-readout aria-live="polite">Replaying pure pursuit at 0.19 m/s</p>
+              <p class="controls__note" data-vision-readout aria-live="polite">Replaying pure pursuit at 0.19 metres per second</p>
             </div>
-            <figcaption class="figcap"><span class="figcap__no">Fig. 4</span> The technical track under the difficult-light field for seed 1, rebuilt from the simulator’s own shadow and glare model. Grey: laps completed. Red: runs that left the line, ending at a pin. The blue patch is the camera’s bird’s-eye window, 0.16–0.66&nbsp;m ahead.</figcaption>
+            <figcaption class="figcap"><span class="figcap__no">Figure 4</span> The technical track under the difficult-light field for seed 1, rebuilt from the simulator’s own shadow and glare model. Grey: laps completed. Red: runs that left the line, ending at a pin. The blue patch is the camera’s bird’s-eye window, 0.16–0.66&nbsp;metres ahead.</figcaption>
           </figure>
           <div class="study__notes">
             <section class="note note--scope">
@@ -292,7 +293,7 @@
       <!-- ---------------------------------------------------- STUDY 05 -->
       <article class="study" id="study-05" aria-labelledby="s5-title">
         <header class="study__head wrap">
-          <p class="study__meta"><span class="study__no">Study 05</span><span>DT-GuardAMR</span><span>ROS 2 · C++ · Digital twin · Mobile-robot security</span><span>Nov 2026</span></p>
+          <p class="study__meta"><span class="study__no">Study 05</span><span>Digital Twin Guard for Autonomous Mobile Robots</span><span>Robot Operating System 2 · C++ · Digital twin · Mobile-robot security</span><span>November 2026</span></p>
           <h3 class="study__title" id="s5-title">Checking a robot’s motion <em>against its digital twin.</em></h3>
         </header>
         <div class="study__body wrap">
@@ -315,7 +316,7 @@
                 <button type="button" data-value="order" aria-pressed="false">Pair by arrival</button>
               </div>
             </div>
-            <figcaption class="figcap"><span class="figcap__no">Fig. 5</span> <strong>Illustration of the method, not trial data.</strong> The robot is opaque, its twin is blue glass. The line between them is the gap the monitor checks at one instant. Try pairing by arrival: a normal turn starts to look like an attack.</figcaption>
+            <figcaption class="figcap"><span class="figcap__no">Figure 5</span> <strong>Illustration of the method, not trial data.</strong> The robot is opaque, its twin is blue glass. The line between them is the gap the monitor checks at one instant. Try pairing by arrival: a normal turn starts to look like an attack.</figcaption>
           </figure>
           <div class="study__notes">
             <section class="note note--scope">
@@ -328,7 +329,7 @@
 
       <aside class="also wrap" id="also" aria-labelledby="also-title">
         <p class="label" id="also-title">Also</p>
-        <p class="also__item"><b>Planning rescue routes</b><span>Dynamic route planning in disaster zones · Sep–Nov 2025</span></p>
+        <p class="also__item"><b>Planning rescue routes</b><span>Dynamic route planning in disaster zones · September–November 2025</span></p>
         <p class="also__text">A system for finding safe, efficient routes through a disaster zone as roads are reported blocked or damaged, updated in real time, with route-planning and resource-allocation algorithms combined so that supplies get through faster.</p>
       </aside>
     </section>
@@ -338,14 +339,14 @@
       <div class="wrap section-head section-head--light">
         <p class="label">Part II</p>
         <h2 id="builds-title" class="section-head__title">Built by hand</h2>
-        <p class="section-head__lede">Servos, solenoids and a lot of jumper wire: prototypes from my internship, labs and team projects. The photos are printed as blueprints — hover or tap one to develop it.</p>
+        <p class="section-head__lede">Servomotors, solenoids and a lot of jumper wire: prototypes from my internship, laboratory courses and team projects. The photographs are printed as blueprints — hover or tap one to develop it.</p>
       </div>
 
       <article class="feature wrap" id="build-asl" aria-labelledby="asl-title">
         <div class="feature__text">
-          <p class="study__meta study__meta--light"><span>Assistive robotics</span><span>MediaPipe · OpenCV · ROS 2 · myCobot 280 Pi · PyBullet</span><span>Sep–Nov 2025</span></p>
+          <p class="study__meta study__meta--light"><span>Assistive robotics</span><span>MediaPipe · OpenCV · Robot Operating System 2 · myCobot 280 Pi · PyBullet</span><span>September–November 2025</span></p>
           <h3 class="feature__title" id="asl-title">From a hand sign <em>to something you can feel.</em></h3>
-          <p>With my team, I connected webcam hand-sign recognition to a robot arm. A recognised American Sign Language letter became a six-dot Braille pattern, and a myCobot 280 Pi moved to each raised dot — first in a PyBullet simulation built on the arm’s URDF, then on the real arm.</p>
+          <p>With my team, I connected hand-sign recognition from a web camera to a robot arm. A recognised American Sign Language letter became a six-dot Braille pattern, and a myCobot 280 Pi moved to each raised dot — first in a PyBullet simulation built on the arm’s Unified Robot Description Format model, then on the real arm.</p>
           <form class="braille-input" data-braille-form>
             <label for="braille-word">Type a word for the arm</label>
             <div class="braille-input__row">
@@ -354,66 +355,66 @@
             </div>
             <p class="braille-input__now" data-braille-readout aria-live="polite">Letter R · dots 1 2 3 5</p>
           </form>
-          <p class="note--scope-inline"><span class="trig trig--light" aria-hidden="true"></span>A demonstrated gesture-to-tactile pipeline — not unrestricted ASL translation or certified Braille. The arm on this page runs in your browser.</p>
+          <p class="note--scope-inline"><span class="trig trig--light" aria-hidden="true"></span>A demonstrated gesture-to-tactile pipeline — not unrestricted American Sign Language translation or certified Braille. The arm on this page runs in your browser.</p>
         </div>
         <figure class="feature__figure">
           <div class="stage stage--feature" data-scene="braille" role="img"
                aria-label="A white six-axis desktop robot arm beside a plate of Braille cells. It taps each raised dot of the word you typed."></div>
           <div class="print print--small" tabindex="0">
-            <img src="/img/build-asl-mycobot.webp" alt="The team's myCobot 280 Pi arm on a lab desk next to the computer running gesture recognition." width="638" height="720" loading="lazy" decoding="async">
+            <img src="/img/build-asl-mycobot.webp" alt="The team's myCobot 280 Pi arm on a laboratory desk next to the computer running gesture recognition." width="638" height="720" loading="lazy" decoding="async">
           </div>
         </figure>
       </article>
 
       <div class="wrap builds__grid">
         <article class="build">
-          <div class="print" tabindex="0"><img src="/img/build-six-axis-arm.webp" alt="A yellow and white 3D-printed six-axis servo arm on a desk." width="404" height="720" loading="lazy" decoding="async" style="object-position: 50% 30%"></div>
-          <p class="build__meta"><span>Manipulator control</span><span>Dec 2025</span></p>
+          <div class="print" tabindex="0"><img src="/img/build-six-axis-arm.webp" alt="A yellow and white six-axis servomotor arm with printed parts, on a desk." width="404" height="720" loading="lazy" decoding="async" style="object-position: 50% 30%"></div>
+          <p class="build__meta"><span>Manipulator control</span><span>December 2025</span></p>
           <h3 class="build__title">A target for the gripper, <em>six joints to move.</em></h3>
-          <p>I designed and built a six-axis servo arm for pick-and-place. Inverse kinematics turned the tool pose I wanted into joint targets; then I sequenced object sorting and path-based moves.</p>
+          <p>I designed and built a six-axis servomotor arm for pick-and-place. Inverse kinematics turned the tool pose I wanted into joint targets; then I sequenced object sorting and path-based moves.</p>
           <p class="build__scope">A point alone doesn’t say how the gripper should approach. The tool pose does.</p>
         </article>
         <article class="build">
-          <div class="print" tabindex="0"><img src="/img/build-humanoid.webp" alt="The torso and legs of a servo-driven humanoid robot with blue printed parts and a two-cell battery pack." width="720" height="594" loading="lazy" decoding="async"></div>
-          <p class="build__meta"><span>Humanoid locomotion · 12 DOF</span><span>Dec 2025</span></p>
+          <div class="print" tabindex="0"><img src="/img/build-humanoid.webp" alt="The torso and legs of a servomotor-driven humanoid robot with blue printed parts and a two-cell battery pack." width="720" height="594" loading="lazy" decoding="async"></div>
+          <p class="build__meta"><span>Humanoid locomotion · 12 degrees of freedom</span><span>December 2025</span></p>
           <h3 class="build__title">Teaching a humanoid <em>a repeatable step.</em></h3>
-          <p>Built around an ESP32 and twelve servos. I wrote the walking sequence with the whole step in mind — hip, knee and ankle moving together — and managed actuator power.</p>
+          <p>Built around an ESP32 and twelve servomotors. I wrote the walking sequence with the whole step in mind — hip, knee and ankle moving together — and managed actuator power.</p>
           <p class="build__scope">A programmed gait, not active balance: the walk uses no sensor feedback.</p>
         </article>
         <article class="build">
           <div class="print" tabindex="0"><img src="/img/build-spider-q.webp" alt="SPIDER-Q, a four-legged robot with yellow printed brackets and white legs." width="720" height="404" loading="lazy" decoding="async"></div>
-          <p class="build__meta"><span>SPIDER-Q · quadruped</span><span>Dec 2025</span></p>
+          <p class="build__meta"><span>SPIDER-Q · quadruped</span><span>December 2025</span></p>
           <h3 class="build__title">A gait starts <em>before the first step.</em></h3>
-          <p>An Arduino Nano running PWM gait sequences. A DC-DC buck converter and separate power lines for logic and servos stopped the controller resetting mid-step; calibrated servos made one command repeatable.</p>
+          <p>An Arduino Nano running pulse-width-modulation gait sequences. A step-down (buck) power converter and separate power lines for logic and servomotors stopped the controller resetting mid-step; calibrated servomotors made one command repeatable.</p>
           <p class="build__scope">Preset gaits from calibrated mechanics — not autonomous terrain adaptation.</p>
         </article>
         <article class="build">
           <div class="print print--diagram" tabindex="0">
-            <svg viewBox="0 0 420 260" role="img" aria-label="Diagram: tilt, voice and button inputs on a phone app send direction commands over Bluetooth to an Arduino robot.">
+            <svg viewBox="0 0 420 260" role="img" aria-label="Diagram: tilt, voice and button inputs on a phone application send direction commands over Bluetooth to an Arduino robot.">
               <g class="dg">
                 <text x="18" y="62">Tilt</text><text x="18" y="80" class="dg__s">phone gyroscope</text>
                 <text x="18" y="132">Speak</text><text x="18" y="150" class="dg__s">voice command</text>
                 <text x="18" y="202">Press</text><text x="18" y="220" class="dg__s">on-screen button</text>
                 <path d="M122 70h16v130h-16M138 135h12"/>
                 <rect x="152" y="108" width="88" height="54" rx="3"/>
-                <text x="196" y="132" text-anchor="middle">Phone app</text><text x="196" y="149" text-anchor="middle" class="dg__s">direction</text>
+                <text x="196" y="132" text-anchor="middle">Phone</text><text x="196" y="149" text-anchor="middle" class="dg__s">application</text>
                 <path d="M242 135h70" class="dg__link"/><path d="M306 129l8 6-8 6"/>
-                <text x="278" y="122" text-anchor="middle" class="dg__s">Bluetooth</text>
+                <text x="278" y="122" text-anchor="middle" class="dg__s">Bluetooth</text><text x="278" y="156" text-anchor="middle" class="dg__s">direction</text>
                 <rect x="318" y="108" width="86" height="54" rx="3"/>
                 <text x="361" y="132" text-anchor="middle">Arduino</text><text x="361" y="149" text-anchor="middle" class="dg__s">robot</text>
               </g>
             </svg>
           </div>
-          <p class="build__meta"><span>Human–robot interaction</span><span>Apr–May 2025</span></p>
+          <p class="build__meta"><span>Human–robot interaction</span><span>April–May 2025</span></p>
           <h3 class="build__title">Three ways to steer <em>one mobile robot.</em></h3>
           <p>Our team used a smartphone as the controller: tilting it, speaking a command or pressing a button all drove the same Arduino robot over one Bluetooth link.</p>
           <p class="build__scope">User-controlled: the phone decides, not the robot.</p>
         </article>
         <article class="build">
           <div class="print" tabindex="0"><img src="/img/build-road-profile.webp" alt="A small two-wheeled test car with an ultrasonic sensor, a microcontroller board and many jumper wires." width="1280" height="720" loading="lazy" decoding="async"></div>
-          <p class="build__meta"><span>Embedded sensing · AT89C51</span><span>Sep–Nov 2024</span></p>
+          <p class="build__meta"><span>Embedded sensing · AT89C51</span><span>September–November 2024</span></p>
           <h3 class="build__title">Reading changes <em>in the road surface.</em></h3>
-          <p>An ultrasonic sensor and an 8051-family AT89C51 microcontroller that tell humps from potholes and show the result on an LCD, so the user sees a label, not a raw distance.</p>
+          <p>An ultrasonic sensor and an 8051-family AT89C51 microcontroller that tell humps from potholes and show the result on a liquid-crystal display, so the user sees a label, not a raw distance.</p>
           <p class="build__scope">Distance measurement and basic classification; no field accuracy is claimed.</p>
         </article>
         <article class="build">
@@ -421,7 +422,7 @@
             <img src="/img/build-tap.webp" alt="A water container on a stand with a solenoid valve and a tube feeding a bucket." width="720" height="1280" loading="lazy" decoding="async">
             <img src="/img/build-tap-electronics.webp" alt="An Arduino Uno, a relay module and a buzzer wired inside a clear plastic box." width="1400" height="874" loading="lazy" decoding="async">
           </div>
-          <p class="build__meta"><span>Embedded automation</span><span>Sep 2024–Jan 2025</span></p>
+          <p class="build__meta"><span>Embedded automation</span><span>September 2024 – January 2025</span></p>
           <h3 class="build__title">Stopping a tap <em>when the container is full.</em></h3>
           <p>With two teammates I wired a water-level sensor, relay and solenoid valve to an Arduino Uno, so the tap shuts itself instead of relying on a timer or someone watching.</p>
           <p class="build__scope">It stops the flow when full. We didn’t measure water saved, so I don’t claim a number.</p>
@@ -433,47 +434,47 @@
     <section class="teams" id="teams" aria-labelledby="teams-title">
       <div class="wrap section-head">
         <p class="label">Part III</p>
-        <h2 id="teams-title" class="section-head__title">Teams &amp; work</h2>
+        <h2 id="teams-title" class="section-head__title">Teams and work</h2>
         <p class="section-head__lede">Most of what I know about fabrication I learned next to other people: on competition teams, in a pit lane and on an internship floor.</p>
       </div>
       <div class="wrap logbook">
         <ol class="logbook__list">
           <li class="entry">
-            <p class="entry__when">May–Jul 2026</p>
+            <p class="entry__when">May–July 2026</p>
             <div class="entry__body">
-              <h3>CESS Dynamics Pvt. Ltd. <span>Mechanical Design Intern</span></h3>
+              <h3>CESS Dynamics Private Limited <span>Mechanical Design Intern</span></h3>
               <p>Designed an automated guided vehicle chassis in SOLIDWORKS and Fusion 360, checked the component layout for fit, and revised the chassis parts for fabrication and assembly after design reviews.</p>
             </div>
           </li>
           <li class="entry">
-            <p class="entry__when">Dec 2025–Jan 2026</p>
+            <p class="entry__when">December 2025 – January 2026</p>
             <div class="entry__body">
-              <h3>Starfetch Innovations, Kakinada <span>Technical R&amp;D Intern · Robotics &amp; IoT</span></h3>
-              <p>Wired sensors to Arduino and ESP32 boards and tested firmware for robotics and IoT prototypes. Led hands-on workshops in Kakinada and Visakhapatnam where students built and debugged their own circuits.</p>
+              <h3>Starfetch Innovations, Kakinada <span>Technical Research and Development Intern · Robotics and Internet of Things</span></h3>
+              <p>Wired sensors to Arduino and ESP32 boards and tested firmware for robotics and Internet of Things prototypes. Led hands-on workshops in Kakinada and Visakhapatnam where students built and debugged their own circuits.</p>
             </div>
           </li>
           <li class="entry">
-            <p class="entry__when">May 2025–Feb 2026</p>
+            <p class="entry__when">May 2025 – February 2026</p>
             <div class="entry__body">
-              <h3>Team Odyssey <span>Amrita rover team · Design &amp; fabrication</span></h3>
+              <h3>Team Odyssey <span>Amrita rover team · Design and fabrication</span></h3>
               <p>Designed the motor casing and mounts in Fusion 360, helped fabricate them and fitted them to the rover.</p>
-              <p class="entry__result">31st · International Rover Challenge 2026</p>
+              <p class="entry__result">Thirty-first · International Rover Challenge 2026</p>
             </div>
           </li>
           <li class="entry">
             <p class="entry__when">2025 season</p>
             <div class="entry__body">
               <h3>Amrita Robotics <span>Robocon mechanical team</span></h3>
-              <p>Designed structural parts and made them by CNC machining, 3D printing and welding, then fitted them to the robot.</p>
-              <p class="entry__result">National finals · ABU Robocon 2025</p>
+              <p>Designed structural parts and made them by computer numerical control machining, three-dimensional printing and welding, then fitted them to the robot.</p>
+              <p class="entry__result">National finals · Asia-Pacific Broadcasting Union Robocon 2025</p>
             </div>
           </li>
           <li class="entry entry--photos">
-            <p class="entry__when">Jul–Oct 2024</p>
+            <p class="entry__when">July–October 2024</p>
             <div class="entry__body">
               <h3>Team Vegam <span>Formula Kart Design Challenge · Braking subsystem</span></h3>
               <p>Helped design, assemble and test the braking subsystem of our kart, number 56.</p>
-              <p class="entry__result">8th overall in India · FMAE FKDC Season 8</p>
+              <p class="entry__result">Eighth overall in India · Fraternity of Mechanical and Automotive Engineers Formula Kart Design Challenge, Season 8</p>
               <div class="entry__photos">
                 <div class="print print--plain" tabindex="0"><img src="/img/team-vegam-track.webp" alt="Team Vegam's kart number 56 on the track with a driver in a red helmet." width="1280" height="720" loading="lazy" decoding="async"></div>
                 <div class="print print--plain" tabindex="0"><img src="/img/team-vegam-crew.webp" alt="Team Vegam members working on the kart in the pit area." width="1280" height="960" loading="lazy" decoding="async"></div>
@@ -483,8 +484,8 @@
           <li class="entry">
             <p class="entry__when">2025</p>
             <div class="entry__body">
-              <h3>TRS Overnight Hackathon <span>Mechanical department</span></h3>
-              <p class="entry__result">3rd place</p>
+              <h3>The Robotics Society Overnight Hackathon <span>Mechanical department</span></h3>
+              <p class="entry__result">Third place</p>
             </div>
           </li>
         </ol>
@@ -497,14 +498,14 @@
         <div class="now__intro">
           <p class="label">Part IV · Now</p>
           <h2 id="now-title" class="section-head__title">A shopping cart <em>that drives itself.</em></h2>
-          <p>My final-year project with Sri Sowndariya T N and Vursha Ramesh: a self-driving supermarket trolley and an app that builds your list, plans the route and shows the trolley live. Phase I was evaluated on 3 December 2026.</p>
+          <p>My final-year project with Sri Sowndariya and Vursha Ramesh: a self-driving supermarket trolley and a mobile application that builds your list, plans the route and shows the trolley live. Phase I was evaluated on 3 December 2026.</p>
         </div>
         <div class="status" aria-label="Phase I status">
           <p class="status__head"><span>Part of the system</span><span>Reported state</span></p>
           <ul>
-            <li><span>Gazebo supermarket, Nav2 navigation, AMCL on a pre-loaded store map — a multi-stop mission: dairy, checkout, home</span><b class="ok">Works in simulation</b></li>
-            <li><span>Flutter app receiving the trolley’s position and velocity through a WebSocket bridge</span><b class="ok">Telemetry works</b></li>
-            <li><span>Sending commands from the app to the robot</span><b class="todo">Not yet validated</b></li>
+            <li><span>Gazebo supermarket, Navigation 2, adaptive Monte Carlo localisation on a pre-loaded store map — a multi-stop mission: dairy, checkout, home</span><b class="ok">Works in simulation</b></li>
+            <li><span>Flutter application receiving the trolley’s position and velocity through a WebSocket bridge</span><b class="ok">Telemetry works</b></li>
+            <li><span>Sending commands from the application to the robot</span><b class="todo">Not yet validated</b></li>
             <li><span>Trolley chassis with a Raspberry Pi 5 and camera</span><b class="ok">Built</b></li>
             <li><span>Monocular depth for obstacle avoidance</span><b class="todo">Exploring</b></li>
           </ul>
@@ -523,33 +524,33 @@
         <div class="gaz">
           <h3>Robot software</h3>
           <ul>
-            <li><span>ROS 2 Humble</span><span><a href="#study-01">01</a> <a href="#study-02">02</a> <a href="#study-03">03</a> <a href="#study-04">04</a> <a href="#study-05">05</a> <a href="#now">Now</a></span></li>
-            <li><span>Nav2 · AMCL</span><span><a href="#study-01">01</a> <a href="#now">Now</a></span></li>
-            <li><span>slam_toolbox (SLAM)</span><span><a href="#study-01">01</a></span></li>
+            <li><span>Robot Operating System 2 (Humble)</span><span><a href="#study-01">01</a> <a href="#study-02">02</a> <a href="#study-03">03</a> <a href="#study-04">04</a> <a href="#study-05">05</a> <a href="#now">Now</a></span></li>
+            <li><span>Navigation 2 · adaptive Monte Carlo localisation</span><span><a href="#study-01">01</a> <a href="#now">Now</a></span></li>
+            <li><span>Simultaneous localisation and mapping</span><span><a href="#study-01">01</a></span></li>
             <li><span>Gazebo Fortress</span><span><a href="#study-02">02</a> <a href="#study-03">03</a> <a href="#now">Now</a></span></li>
-            <li><span>PyBullet · URDF</span><span><a href="#build-asl">ASL</a></span></li>
+            <li><span>PyBullet · Unified Robot Description Format</span><span><a href="#build-asl">Sign language</a></span></li>
             <li><span>Digital twins</span><span><a href="#study-05">05</a></span></li>
             <li><span>Path planning</span><span><a href="#study-01">01</a> <a href="#also">Rescue routes</a></span></li>
           </ul>
         </div>
         <div class="gaz">
-          <h3>Control &amp; estimation</h3>
+          <h3>Control and estimation</h3>
           <ul>
-            <li><span>Model predictive control · CasADi · IPOPT</span><span><a href="#study-02">02</a></span></li>
-            <li><span>Pure pursuit · Stanley · PID</span><span><a href="#study-02">02</a> <a href="#study-04">04</a></span></li>
+            <li><span>Model predictive control · CasADi · Interior Point Optimizer</span><span><a href="#study-02">02</a></span></li>
+            <li><span>Pure pursuit · Stanley · proportional–integral–derivative control</span><span><a href="#study-02">02</a> <a href="#study-04">04</a></span></li>
             <li><span>Extended Kalman filter</span><span><a href="#study-03">03</a></span></li>
-            <li><span>Inverse kinematics</span><span><a href="#builds">Arm</a> <a href="#build-asl">ASL</a></span></li>
+            <li><span>Inverse kinematics</span><span><a href="#builds">Arm</a> <a href="#build-asl">Sign language</a></span></li>
             <li><span>Gait sequencing</span><span><a href="#builds">Humanoid</a> <a href="#builds">SPIDER-Q</a></span></li>
           </ul>
         </div>
         <div class="gaz">
           <h3>Perception</h3>
           <ul>
-            <li><span>OpenCV · camera calibration</span><span><a href="#study-04">04</a> <a href="#build-asl">ASL</a></span></li>
-            <li><span>Bird’s-eye warp · RANSAC fitting</span><span><a href="#study-04">04</a></span></li>
+            <li><span>OpenCV · camera calibration</span><span><a href="#study-04">04</a> <a href="#build-asl">Sign language</a></span></li>
+            <li><span>Bird’s-eye warp · random sample consensus fitting</span><span><a href="#study-04">04</a></span></li>
             <li><span>Segmentation · contour features</span><span><a href="#study-04">04</a></span></li>
-            <li><span>MediaPipe hand tracking</span><span><a href="#build-asl">ASL</a></span></li>
-            <li><span>Lidar · IMU · ultrasonic</span><span><a href="#study-01">01</a> <a href="#study-03">03</a> <a href="#builds">Road</a></span></li>
+            <li><span>MediaPipe hand tracking</span><span><a href="#build-asl">Sign language</a></span></li>
+            <li><span>Laser scanner · inertial measurement unit · ultrasonic sensing</span><span><a href="#study-01">01</a> <a href="#study-03">03</a> <a href="#builds">Road</a></span></li>
           </ul>
         </div>
         <div class="gaz">
@@ -558,40 +559,40 @@
             <li><span>Arduino (Uno, Nano)</span><span><a href="#builds">SPIDER-Q</a> <a href="#builds">Tap</a> <a href="#teams">Starfetch</a></span></li>
             <li><span>ESP32</span><span><a href="#builds">Humanoid</a> <a href="#teams">Starfetch</a></span></li>
             <li><span>AT89C51 (8051)</span><span><a href="#builds">Road</a></span></li>
-            <li><span>Servo power &amp; isolation</span><span><a href="#builds">SPIDER-Q</a></span></li>
+            <li><span>Servomotor power and isolation</span><span><a href="#builds">SPIDER-Q</a></span></li>
           </ul>
         </div>
         <div class="gaz">
-          <h3>Mechanical design &amp; making</h3>
+          <h3>Mechanical design and making</h3>
           <ul>
             <li><span>SOLIDWORKS</span><span><a href="#teams">CESS</a></span></li>
             <li><span>Fusion 360</span><span><a href="#teams">CESS</a> <a href="#teams">Odyssey</a></span></li>
-            <li><span>AutoCAD · drawings · GD&amp;T · DFM/DFA</span><span><a href="#teams">CESS</a></span></li>
-            <li><span>CNC machining · welding</span><span><a href="#teams">Robocon</a></span></li>
-            <li><span>3D printing</span><span><a href="#teams">Robocon</a> <a href="#builds">Arm</a></span></li>
+            <li><span>AutoCAD · engineering drawings · geometric dimensioning and tolerancing · design for manufacturing and assembly</span><span><a href="#teams">CESS</a></span></li>
+            <li><span>Computer numerical control machining · welding</span><span><a href="#teams">Robocon</a></span></li>
+            <li><span>Three-dimensional printing</span><span><a href="#teams">Robocon</a> <a href="#builds">Arm</a></span></li>
             <li><span>Braking systems</span><span><a href="#teams">Vegam</a></span></li>
           </ul>
         </div>
         <div class="gaz">
-          <h3>Languages &amp; tools</h3>
+          <h3>Languages and tools</h3>
           <ul>
-            <li><span>Python</span><span><a href="#study-01">01</a> <a href="#study-02">02</a> <a href="#study-04">04</a> <a href="#build-asl">ASL</a></span></li>
+            <li><span>Python</span><span><a href="#study-01">01</a> <a href="#study-02">02</a> <a href="#study-04">04</a> <a href="#build-asl">Sign language</a></span></li>
             <li><span>C++</span><span><a href="#study-05">05</a></span></li>
-            <li><span>MATLAB · Git</span><span>coursework · every repo</span></li>
+            <li><span>MATLAB · Git</span><span>coursework · every repository</span></li>
           </ul>
         </div>
       </div>
       <div class="wrap index__facts">
         <div>
           <h3 class="label">Education</h3>
-          <p><b>B.Tech, Mechanical Engineering</b> — specialisation in Robotics &amp; Artificial Intelligence. Amrita Vishwa Vidyapeetham, Bengaluru · 2023–present</p>
-          <p>Intermediate (MPC), Sri Chaitanya Junior College, Vijayawada · 92.9 % · 2023</p>
+          <p><b>Bachelor of Technology, Mechanical Engineering</b> — specialisation in Robotics and Artificial Intelligence. Amrita Vishwa Vidyapeetham, Bengaluru · 2023–present</p>
+          <p>Intermediate (Mathematics, Physics and Chemistry), Sri Chaitanya Junior College, Vijayawada · 92.9 % · 2023</p>
           <p>Secondary school, Sri Chaitanya High School, Vijayawada · 100 % · 2021</p>
         </div>
         <div>
           <h3 class="label">Certificates</h3>
-          <p>Design Practices for Intelligent Product Design — NPTEL, 2026</p>
-          <p>Robotics — NPTEL, IIT Kharagpur</p>
+          <p>Design Practices for Intelligent Product Design — National Programme on Technology Enhanced Learning, 2026</p>
+          <p>Robotics — National Programme on Technology Enhanced Learning, Indian Institute of Technology Kharagpur</p>
           <p>Fundamentals of Python — 2024</p>
         </div>
         <div>
@@ -614,13 +615,13 @@
           <ul class="contact__links">
             <li><a href="https://www.linkedin.com/in/shanmukhnarayanachaganti/" rel="me">LinkedIn ↗</a></li>
             <li><a href="https://github.com/Shannu2555" rel="me">GitHub ↗</a></li>
-            <li><a href="/Shanmukh_Narayana_Chaganti_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) ↗</a></li>
+            <li><a href="/Shanmukh_Narayana_Chaganti_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></li>
           </ul>
         </div>
       </div>
       <footer class="wrap colophon">
-        <p>Every number on this page comes from the repositories linked beside it, and the 3D figures replay those recorded runs. The two exceptions are labelled: the digital-twin illustration and the Braille arm.</p>
-        <p>Set in Newsreader and Archivo · 3D with three.js · © 2026 Shanmukh Narayana Chaganti</p>
+        <p>Every number on this page comes from the repositories linked beside it, and the three-dimensional figures replay those recorded runs. The two exceptions are labelled: the digital-twin illustration and the Braille arm.</p>
+        <p>Set in Newsreader and Archivo · three-dimensional figures built with three.js · © 2026 Shanmukh Narayana Chaganti</p>
       </footer>
     </section>
   </main>

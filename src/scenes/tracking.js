@@ -160,7 +160,7 @@ export default async function trackingScene(stage) {
       const label = stage.labels.add("", "tag--box");
       label.position.set(group.position.x + cx, 0.02, group.position.z - cy + d / 2 + 0.45);
       label.offsetY = 34;
-      label.el.innerHTML = `${name === "mpc" ? "Nonlinear MPC" : "Pure pursuit"} · RMS <b>${(run.rms * 100).toFixed(2)} cm</b>`;
+      label.el.innerHTML = `${name === "mpc" ? "Nonlinear model predictive control" : "Pure pursuit"} · root-mean-square error <b>${(run.rms * 100).toFixed(2)} centimetres</b>`;
       return { name, run, pts, yaw, cte, driven, curtain, topGeometry, robot, lookDots, lookLine, label, idx: 0, group };
     });
 
@@ -228,7 +228,7 @@ export default async function trackingScene(stage) {
     }
     if (readout) {
       const nowCte = world.runs.map((r) => Math.abs(r.cte[Math.min(r.cte.length - 1, Math.floor(t * r.run.hz))]) * 100);
-      readout.textContent = `t = ${t.toFixed(1)} s · error now: pure pursuit ${nowCte[0].toFixed(1)} cm, MPC ${nowCte[1].toFixed(1)} cm`;
+      readout.textContent = `${t.toFixed(1)} seconds · error now: pure pursuit ${nowCte[0].toFixed(1)} centimetres, model predictive control ${nowCte[1].toFixed(1)} centimetres`;
     }
     if (slider && !clock.scrubbing) slider.value = String(Math.round((t / world.duration) * 1000));
   }

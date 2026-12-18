@@ -155,15 +155,20 @@ def build_warehouse() -> None:
         )
 
     params = [
-        dict(key="xy_goal_tolerance", was="0.25 m", now="0.05 m", why="Anything within 25 cm counted as arrived."),
-        dict(key="yaw_goal_tolerance", was="0.25 rad", now="0.15 rad", why="Final heading had to match more closely."),
-        dict(key="amcl update_min_d / update_min_a", was="0.25 m / 0.2 rad", now="0.05 / 0.05",
+        dict(key="Goal position tolerance", was="0.25 metres", now="0.05 metres",
+             why="Anything within 25 centimetres counted as arrived."),
+        dict(key="Goal heading tolerance", was="0.25 radians", now="0.15 radians",
+             why="Final heading had to match more closely."),
+        dict(key="Localisation: travel before each update", was="0.25 metres / 0.2 radians", now="0.05 / 0.05",
              why="The pose it trusted while slowing near a goal was often stale."),
-        dict(key="amcl max_beams", was="60", now="180", why="More of the 360-beam scan used for each update."),
-        dict(key="amcl sigma_hit", was="0.2", now="0.05", why="Matches the simulated lidar's real noise."),
-        dict(key="amcl alpha1-4 / min_particles", was="0.2 / 500", now="0.1 / 1000", why="Less assumed odometry noise, more particles."),
-        dict(key="robot_radius / inflation_radius", was="0.22 / 0.55 m", now="0.20 / 0.45 m",
-             why="The 0.70 m slot was too expensive to plan through."),
+        dict(key="Localisation: laser beams per update", was="60", now="180",
+             why="More of the 360-beam scan used for each update."),
+        dict(key="Localisation: expected laser noise", was="0.2 metres", now="0.05 metres",
+             why="Matches the simulated laser scanner’s real noise."),
+        dict(key="Localisation: odometry noise / minimum particles", was="0.2 / 500", now="0.1 / 1000",
+             why="Less assumed odometry noise, more particles."),
+        dict(key="Robot radius / obstacle inflation radius", was="0.22 / 0.55 metres", now="0.20 / 0.45 metres",
+             why="The 0.70 metre slot was too expensive to plan through."),
     ]
 
     write_json("warehouse.json", dict(
