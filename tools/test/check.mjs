@@ -43,14 +43,14 @@ record("hero replay reaches the goal tour", /goal|Map saved|Driving/i.test(heroP
 
 // résumé: the buttons open the supplied PDF, served byte-for-byte
 const resumeLinks = await page.evaluate(() => [...document.querySelectorAll("a")].filter((a) => /résumé/i.test(a.textContent)).map((a) => a.getAttribute("href")));
-record("résumé buttons open /resume.pdf", resumeLinks.length >= 2 && resumeLinks.every((h) => h === "/resume.pdf"), resumeLinks.join(", "));
-const pdf = await page.request.get(new URL("resume.pdf", url).href);
+record("résumé buttons open the renamed PDF", resumeLinks.length >= 2 && resumeLinks.every((h) => h === "/Shanmukh_Narayana_Chaganti_Resume.pdf"), resumeLinks.join(", "));
+const pdf = await page.request.get(new URL("Shanmukh_Narayana_Chaganti_Resume.pdf", url).href);
 const pdfBytes = await pdf.body();
 const pdfSha = createHash("sha256").update(pdfBytes).digest("hex");
 record("résumé PDF is served", pdf.ok() && (pdf.headers()["content-type"] || "").includes("pdf"), `${pdfBytes.length} bytes`);
 if (expectedResumeSha) record("résumé PDF matches the supplied file", pdfSha === expectedResumeSha, pdfSha.slice(0, 16));
 const resumePage = await page.request.get(new URL("resume/", url).href);
-record("/resume/ forwards to the PDF", resumePage.ok() && (await resumePage.text()).includes("url=/resume.pdf"));
+record("/resume/ forwards to the PDF", resumePage.ok() && (await resumePage.text()).includes("url=/Shanmukh_Narayana_Chaganti_Resume.pdf"));
 
 // anchors
 const anchors = await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute("href")).filter((h) => h.length > 1 && !document.querySelector(h)));
