@@ -1,6 +1,6 @@
 # Ground Truth — portfolio of Shanmukh Narayana Chaganti
 
-Live site: **https://shannu2555.github.io/**
+Live site: **https://shanmukhnarayanachaganti.pages.dev/**
 
 A robot's status message is a claim. This portfolio is built around checking claims against
 ground truth: every study is presented as a question, a measurement and an honest limit, and the
@@ -41,8 +41,8 @@ node tools/test/check.mjs http://localhost:4173/   # functional checks in headle
 image from a running preview server. The résumé is my own PDF at `public/Shanmukh_Narayana_Chaganti_Resume.pdf`; replace that
 file to update it (the Résumé buttons and `/resume/` both open it).
 
-Publish with `powershell -ExecutionPolicy Bypass -File tools\deploy.ps1` (builds, then pushes `dist/`
-to the `gh-pages` branch).
+Publish with `powershell -ExecutionPolicy Bypass -File tools\deploy.ps1` (builds, then uploads `dist/`
+to Cloudflare Pages). The old address https://shannu2555.github.io/ forwards to the new one.
 
 ## Layout
 
