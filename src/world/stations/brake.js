@@ -116,7 +116,7 @@ export function create(ctx, station) {
   const braided = new THREE.MeshStandardMaterial({ color: "#7e848b", roughness: 0.55, metalness: 0.8 });
   const reservoirMaterial = new THREE.MeshPhysicalMaterial({ color: "#f3efe6", roughness: 0.25, transmission: quality.tier === "high" ? 0.6 : 0, transparent: true, opacity: 0.82, thickness: 0.01 });
   const fluid = new THREE.MeshStandardMaterial({ color: "#d39a2e", roughness: 0.3, metalness: 0 });
-  if (quality.tier !== "low") {
+  if (quality.tier === "high") {
     microSurface(castIron, { scale: 2600, strength: 0.05, key: "ground" });
     microSurface(caliperPaint, { scale: 700, strength: 0.03, key: "paint" });
     microSurface(friction, { scale: 1600, strength: 0.2, key: "pad" });

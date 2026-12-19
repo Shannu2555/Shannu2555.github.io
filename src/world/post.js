@@ -10,6 +10,11 @@ import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
 class SolidGTAOPass extends GTAOPass {
+  // ambient occlusion is low-frequency: half resolution is indistinguishable and a quarter of the cost
+  setSize(width, height) {
+    super.setSize(Math.max(1, Math.ceil(width / 2)), Math.max(1, Math.ceil(height / 2)));
+  }
+
   _overrideVisibility() {
     const cache = this._visibilityCache;
     this.scene.traverse((object) => {
@@ -33,6 +38,7 @@ export function createPost(renderer, scene, camera, width, height) {
   composer.addPass(ao);
   composer.addPass(new OutputPass());
   let strength = 0;
+  let affordable = false;
   return {
     composer,
     ao,
@@ -42,9 +48,15 @@ export function createPost(renderer, scene, camera, width, height) {
     setPixelRatio(ratio) {
       composer.setPixelRatio(ratio);
     },
-    /** distance: camera to what it looks at, in metres. AO fades out for wide and map views. */
-    render(dt, distance) {
-      const want = distance < 30 ? 1 : 0;
+    /**
+     * distance: camera to what it looks at, in metres; frameMs: the smoothed frame time.
+     * AO fades out for wide and map views, and whenever the frame budget has no headroom
+     * (on below 12 ms, off above 20 ms, so it never flickers at the boundary).
+     */
+    render(dt, distance, frameMs) {
+      if (frameMs > 20) affordable = false;
+      else if (frameMs < 12) affordable = true;
+      const want = distance < 30 && affordable ? 1 : 0;
       strength += (want - strength) * (1 - Math.exp(-dt * 3));
       ao.enabled = strength > 0.02;
       if (ao.enabled) {

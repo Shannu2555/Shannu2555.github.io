@@ -211,7 +211,7 @@ export function create(ctx, station) {
   group.position.copy(station.center);
 
   const shell = new THREE.MeshPhysicalMaterial({ color: "#eeebe5", roughness: 0.38, metalness: 0, clearcoat: 0.5, clearcoatRoughness: 0.3 });
-  if (quality.tier !== "low") microSurface(shell, { scale: 700, strength: 0.03, key: "paint" });
+  if (quality.tier === "high") microSurface(shell, { scale: 700, strength: 0.03, key: "paint" });
   const carbon = new THREE.MeshPhysicalMaterial({ color: "#1c1e22", roughness: 0.42, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.12, normalMap: weaveNormal(), normalScale: new THREE.Vector2(0.35, 0.35) });
   carbon.normalMap.repeat.set(10, 36);
   const prop = new THREE.MeshStandardMaterial({ color: "#16181c", roughness: 0.5, metalness: 0.2, side: THREE.DoubleSide });

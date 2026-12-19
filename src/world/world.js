@@ -616,7 +616,7 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
   const adapt = (dtMs) => {
     perf.ema += (dtMs - perf.ema) * 0.05;
     perf.since += dtMs;
-    if (perf.since < 1500) return;
+    if (perf.since < 1500 || !quality.adaptive) return;
     perf.since = 0;
     if (perf.ema > 24 && perf.dpr > 0.75) {
       perf.dpr = Math.max(0.75, perf.dpr - 0.25);
@@ -678,7 +678,7 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     clock.time += dt;
     frameCount++;
     // resolution adapts to real frame times only, not to the deliberately slower idle frames
-    if (frameCount > 30 && quality.adaptive && !idle) adapt(deltaMs);
+    if (frameCount > 30 && !idle) adapt(deltaMs);
 
     // stations may steer the camera: `track` shifts the pose to follow a moving machine,
     // `view` replaces it (a chase camera while you drive the rover)
@@ -835,7 +835,7 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     for (const station of stations) {
       if (station.focus > 0.5 && station.instance?.render && station.instance.render(renderer, scene, camera, width, height)) return;
     }
-    if (post) post.render(dt, camera.position.distanceTo(rig.look));
+    if (post) post.render(dt, camera.position.distanceTo(rig.look), perf.ema);
     else renderer.render(scene, camera);
   };
   gsap.ticker.add(frame);

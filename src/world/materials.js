@@ -75,7 +75,7 @@ export function microSurface(material, { scale = 800, strength = 0.03, key = "mi
           // two octaves; fade with screen-space footprint so distant surfaces do not shimmer
           float footprint = length(fwidth(p));
           float fade = 1.0 - smoothstep(0.35, 1.2, footprint);
-          vec3 g = microNoise(p).yzw + 0.5 * microNoise(p * 2.13 + 7.1).yzw;
+          vec3 g = microNoise(p).yzw;
           vec3 gv = normalize(mat3(viewMatrix) * mat3(modelMatrix) * g + 1e-6);
           float amount = uMicroStrength * fade * length(g);
           normal = normalize(normal - amount * (gv - dot(gv, normal) * normal));
@@ -114,8 +114,8 @@ export function materials(quality) {
       : new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.1, transparent: true, opacity: 0.25 }),
     wood: new THREE.MeshStandardMaterial({ color: PALETTE.wood, roughness: 0.7, metalness: 0 }),
   };
-  // surface finish, on the tiers that can afford a per-pixel noise
-  if (quality?.tier !== "low") {
+  // surface finish, only where a per-pixel noise is affordable
+  if (quality?.tier === "high") {
     microSurface(cache.porcelain, { scale: 650, strength: 0.03, key: "paint" });
     microSurface(cache.signal, { scale: 650, strength: 0.03, key: "paint" });
     microSurface(cache.porcelainMatte, { scale: 1400, strength: 0.05, key: "matte" });

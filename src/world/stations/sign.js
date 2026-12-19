@@ -279,7 +279,7 @@ export async function create(ctx, station) {
     metal: new THREE.MeshStandardMaterial({ color: "#c9cbce", roughness: 0.27, metalness: 1, vertexColors: true }),
     plate: new THREE.MeshStandardMaterial({ color: "#2a2d33", roughness: 0.42, metalness: 0.65, vertexColors: true }),
   };
-  if (quality.tier !== "low") {
+  if (quality.tier === "high") {
     microSurface(finishes.shell, { scale: 1100, strength: 0.022, key: "moulded" });
     microSurface(finishes.flange, { scale: 1100, strength: 0.03, key: "moulded" });
     microSurface(finishes.plate, { scale: 2400, strength: 0.05, key: "anodised" });
