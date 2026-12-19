@@ -1,0 +1,60 @@
+// Small pointer interactions shared by the whole page:
+// magnetic buttons that lean toward the pointer, and glass panels that tilt in 3D with a
+// specular highlight following the pointer across their surface.
+
+const finePointer = () => window.matchMedia("(pointer: fine)").matches;
+
+export function bindMagnetic(root = document, { reduced = false } = {}) {
+  if (reduced || !finePointer()) return;
+  root.querySelectorAll("[data-magnetic]").forEach((el) => {
+    const strength = el.classList.contains("hud__link") || el.classList.contains("hud__map") ? 0.22 : 0.32;
+    const move = (event) => {
+      const rect = el.getBoundingClientRect();
+      const dx = event.clientX - (rect.left + rect.width / 2);
+      const dy = event.clientY - (rect.top + rect.height / 2);
+      el.style.setProperty("--tx", `${(dx * strength).toFixed(2)}px`);
+      el.style.setProperty("--ty", `${(dy * strength).toFixed(2)}px`);
+    };
+    const reset = () => {
+      el.style.setProperty("--tx", "0px");
+      el.style.setProperty("--ty", "0px");
+    };
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerleave", reset);
+    el.addEventListener("blur", reset);
+  });
+}
+
+export function bindTilt(root = document, { reduced = false } = {}) {
+  const fine = finePointer();
+  root.querySelectorAll("[data-tilt]").forEach((el) => {
+    const soft = el.getAttribute("data-tilt") === "soft";
+    const max = soft ? 1.6 : 3.6;
+    let frame = 0;
+    let last = null;
+    const apply = () => {
+      frame = 0;
+      if (!last) return;
+      const rect = el.getBoundingClientRect();
+      const px = (last.clientX - rect.left) / rect.width;
+      const py = (last.clientY - rect.top) / rect.height;
+      el.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+      el.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+      if (!reduced && fine) {
+        el.style.setProperty("--ry", `${((px - 0.5) * max * 2).toFixed(2)}deg`);
+        el.style.setProperty("--rx", `${((0.5 - py) * max * 2).toFixed(2)}deg`);
+      }
+    };
+    el.addEventListener("pointerenter", () => el.classList.add("is-lit"));
+    el.addEventListener("pointermove", (event) => {
+      last = event;
+      if (!frame) frame = requestAnimationFrame(apply);
+    });
+    el.addEventListener("pointerleave", () => {
+      el.classList.remove("is-lit");
+      el.style.setProperty("--rx", "0deg");
+      el.style.setProperty("--ry", "0deg");
+      last = null;
+    });
+  });
+}

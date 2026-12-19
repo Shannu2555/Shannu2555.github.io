@@ -1,0 +1,81 @@
+// Where everything lives in the one continuous scene, where the camera stands for each step
+// of the journey, and how the light changes along the way. Units are metres, y is up.
+
+export const STATIONS = {
+  arm: { center: [0, 0, 0], radius: 6, cams: ["hero", "profile", "anatomy", "method"] },
+  sign: { center: [26, 0, -6], radius: 5, cams: ["sign-intro", "sign-see", "sign-braille", "sign-sim", "sign-real", "sign-try"] },
+  nav: { center: [56, 0, 0], radius: 12, cams: ["studies", "nav", "nav-detail"] },
+  track: { center: [86, 0, -2], radius: 9, cams: ["track"] },
+  fusion: { center: [112, 0, 2], radius: 9, cams: ["fusion"] },
+  vision: { center: [138, 0, -2], radius: 9, cams: ["vision"] },
+  twin: { center: [162, 0, 2], radius: 9, cams: ["twin", "also"] },
+  now: { center: [186, 0, -2], radius: 9, cams: ["now"] },
+  builds: { center: [208, 0, 0], radius: 12, cams: ["builds"] },
+  experience: { center: [238, 0, 0], radius: 18, cams: ["experience"] },
+  finale: { center: [272, 0, 0], radius: 10, cams: ["record", "contact"] },
+};
+
+// The vermilion line every chapter sits on: laid out in plan (x, z).
+export const LINE = [
+  [1.15, 0.55], [3.2, 1.7], [7, 2.4], [12, 1.4], [17, -1.2], [21.5, -3.4], [24.6, -4.2],
+  [28.5, -3.6], [33, -1.2], [40, 2.2], [47, 5.6], [56, 6.2], [65, 5.4], [72, 3.0],
+  [79, 2.6], [86, 3.4], [93, 3.0], [100, 5.6], [106, 7.0], [112, 7.4], [118, 6.6],
+  [125, 4.0], [131, 3.2], [138, 3.8], [145, 3.2], [151, 5.6], [157, 7.2], [162, 7.6],
+  [168, 6.8], [175, 3.8], [181, 3.0], [186, 3.6], [192, 4.4], [199, 4.6], [208, 4.8],
+  [217, 4.4], [226, 3.4], [234, 3.0], [242, 3.2], [250, 3.8], [258, 3.6], [263.5, 2.2], [266.6, 0.6], [268.9, 0.0],
+];
+
+const v = (x, y, z) => [x, y, z];
+
+/**
+ * Camera for every [data-cam] step. `shift` moves the subject on screen (fractions of the
+ * frame; positive x moves it right, positive y moves it up) to leave room for the glass panel.
+ * `phone` overrides apply on narrow portrait screens where the panel sits underneath.
+ */
+export const CAMERAS = {
+  hero: { pos: v(4.7, 1.95, 5.3), look: v(0.35, 1.05, 0.1), fov: 34, shift: [0.17, 0.0], phone: { pos: v(6.2, 2.4, 6.8), look: v(0.4, 0.95, 0.1), fov: 42, shift: [0, 0.31] } },
+  profile: { pos: v(2.9, 1.55, 3.6), look: v(0.25, 1.05, 0), fov: 34, shift: [0.2, 0.0], phone: { pos: v(4.4, 2.0, 5.2), look: v(0.25, 1.15, 0), fov: 42, shift: [0, 0.24] } },
+  anatomy: { pos: v(4.1, 2.05, 4.9), look: v(0.3, 1.12, 0), fov: 40, shift: [0.2, 0.0], phone: { pos: v(5.6, 2.6, 6.6), look: v(0.3, 1.25, 0), fov: 48, shift: [0, 0.24] } },
+  method: { pos: v(-5.6, 2.7, -4.1), look: v(8, 0.45, 1.0), fov: 40, shift: [0.08, 0.0], phone: { pos: v(-7.5, 3.4, -5.2), look: v(8, 0.5, 1.0), fov: 48, shift: [0, 0.24] } },
+  "sign-intro": { pos: v(27.25, 1.36, -4.65), look: v(26.12, 0.9, -6.05), fov: 32, shift: [0.2, 0.0], phone: { pos: v(27.6, 1.65, -4.0), look: v(26.15, 0.95, -6.05), fov: 42, shift: [0, 0.24] } },
+  "sign-see": { pos: v(25.25, 1.32, -4.55), look: v(25.75, 0.92, -6.1), fov: 30, shift: [0.2, 0.0], phone: { pos: v(24.9, 1.6, -3.9), look: v(25.75, 0.95, -6.1), fov: 40, shift: [0, 0.24] } },
+  "sign-braille": { pos: v(26.42, 1.3, -5.42), look: v(26.29, 0.77, -5.95), fov: 30, shift: [0.2, 0.0], phone: { pos: v(26.45, 1.55, -5.1), look: v(26.29, 0.8, -5.95), fov: 40, shift: [0, 0.24] } },
+  "sign-sim": { pos: v(26.98, 1.17, -4.98), look: v(26.25, 0.88, -6.06), fov: 33, shift: [0.2, 0.0], phone: { pos: v(27.3, 1.45, -4.45), look: v(26.25, 0.92, -6.06), fov: 42, shift: [0, 0.24] } },
+  "sign-real": { pos: v(26.72, 1.06, -5.22), look: v(26.26, 0.86, -6.08), fov: 30, shift: [0.2, 0.0], phone: { pos: v(27.0, 1.3, -4.7), look: v(26.26, 0.9, -6.08), fov: 40, shift: [0, 0.24] } },
+  "sign-try": { pos: v(27.0, 1.22, -4.92), look: v(26.25, 0.87, -6.05), fov: 32, shift: [0.22, 0.0], phone: { pos: v(27.35, 1.5, -4.4), look: v(26.25, 0.92, -6.05), fov: 42, shift: [0, 0.24] } },
+  studies: { pos: v(43, 15, 15), look: v(56, 0, 0), fov: 38, shift: [0.2, 0.0], phone: { pos: v(44, 22, 22), look: v(56, 0, 0), fov: 46, shift: [0, 0.24] } },
+  nav: { pos: v(52, 11, 10.5), look: v(56.6, 0, 0.3), fov: 36, shift: [0.22, 0.0], phone: { pos: v(54, 17, 15), look: v(56.2, 0, 0.3), fov: 44, shift: [0, 0.24] } },
+  "nav-detail": { pos: v(60, 5.2, 6.8), look: v(56.4, 0.4, 0.2), fov: 34, shift: [0.22, 0.0], phone: { pos: v(61, 8, 10), look: v(56.4, 0.4, 0.2), fov: 44, shift: [0, 0.24] } },
+  track: { pos: v(88.2, 9.2, 8.6), look: v(85.5, 0.15, -2.1), fov: 36, shift: [-0.22, 0.0], phone: { pos: v(88, 13, 12), look: v(85.8, 0.15, -2.1), fov: 46, shift: [0, 0.24] } },
+  fusion: { pos: v(107.6, 4.4, 8.0), look: v(111.6, 1.55, 2.4), fov: 36, shift: [0.2, 0.0], phone: { pos: v(106.5, 6.2, 11.5), look: v(111.8, 1.7, 2.4), fov: 46, shift: [0, 0.24] } },
+  vision: { pos: v(142, 5.4, 4.2), look: v(138, 0, -2), fov: 36, shift: [-0.22, 0.0], phone: { pos: v(143, 8, 6.5), look: v(138, 0, -2), fov: 46, shift: [0, 0.24] } },
+  twin: { pos: v(160.4, 4.3, 7.4), look: v(162.5, 0.15, 1.7), fov: 34, shift: [0.2, 0.0], phone: { pos: v(160.5, 10, 15), look: v(162.4, 0.1, 1.6), fov: 46, shift: [0, 0.24] } },
+  also: { pos: v(170, 9, 15), look: v(176, 0, 2), fov: 40, shift: [-0.15, 0.0], phone: { pos: v(170, 12, 19), look: v(176, 0, 2), fov: 46, shift: [0, 0.24] } },
+  now: { pos: v(181.2, 3.6, 5.6), look: v(185.4, 0.5, -1.2), fov: 36, shift: [-0.2, 0.0], phone: { pos: v(181, 5, 8), look: v(186, 0.6, -2), fov: 44, shift: [0, 0.24] } },
+  builds: { pos: v(201, 2.8, 10), look: v(208.5, 1.4, 0), fov: 42, shift: [0, -0.04], phone: { pos: v(201, 3.5, 13), look: v(208.5, 1.4, 0), fov: 50, shift: [0, 0] } },
+  experience: { pos: v(226, 2.2, 8), look: v(240, 1.0, 0.5), fov: 44, shift: [0.0, 0.0], phone: { pos: v(225, 3, 10), look: v(240, 1.0, 0.5), fov: 52, shift: [0, 0] } },
+  skills: { pos: v(136, 185, 72), look: v(136, 0, 0), fov: 44, shift: [0, -0.06], phone: { pos: v(136, 260, 110), look: v(136, 0, 0), fov: 50, shift: [0, 0] } },
+  record: { pos: v(258, 7.5, 15), look: v(271, 0.2, 0), fov: 40, shift: [0, 0.0], phone: { pos: v(257, 10, 19), look: v(271, 0.2, 0), fov: 48, shift: [0, 0] } },
+  contact: { pos: v(272, 21, 9.5), look: v(272, 0, 0.2), fov: 40, shift: [0, -0.08], phone: { pos: v(272, 30, 13), look: v(272, 0, 0.2), fov: 48, shift: [0, 0] } },
+};
+
+/** Light and air for each chapter; the scene blends between them as you scroll. */
+export const ATMOSPHERES = {
+  day: { sky: "#f7f5f1", horizon: "#efebe4", ground: "#d8d3ca", fogNear: 30, fogFar: 150, hemiSky: "#fbfaf7", hemiGround: "#b9b1a4", hemi: 1.3, key: "#fff5e8", keyIntensity: 2.6, keyDir: [-0.55, 1.0, 0.62], env: 0.9, exposure: 1.0, line: 1.0 },
+  lab: { sky: "#f6f6f4", horizon: "#ecebe7", ground: "#d6d4ce", fogNear: 18, fogFar: 110, hemiSky: "#f9faff", hemiGround: "#b3ada3", hemi: 1.25, key: "#fff9f0", keyIntensity: 2.4, keyDir: [-0.3, 1.0, 0.75], env: 1.0, exposure: 1.02, line: 1.0 },
+  field: { sky: "#f4f5f6", horizon: "#e9ebec", ground: "#d3d5d4", fogNear: 40, fogFar: 200, hemiSky: "#f6f9ff", hemiGround: "#aeb0ad", hemi: 1.3, key: "#fff7ec", keyIntensity: 2.6, keyDir: [-0.6, 1.0, 0.5], env: 0.9, exposure: 1.0, line: 1.0 },
+  shade: { sky: "#e5e1da", horizon: "#d5d0c7", ground: "#c9c3b8", fogNear: 30, fogFar: 160, hemiSky: "#eae8e3", hemiGround: "#8f877b", hemi: 0.9, key: "#ffeed8", keyIntensity: 3.4, keyDir: [-0.85, 0.75, 0.2], env: 0.75, exposure: 0.98, line: 1.1 },
+  afternoon: { sky: "#f3ece2", horizon: "#e9dfd1", ground: "#ddd2c2", fogNear: 34, fogFar: 180, hemiSky: "#fff8ee", hemiGround: "#b8a990", hemi: 1.25, key: "#ffe6c4", keyIntensity: 2.7, keyDir: [-0.8, 0.8, 0.45], env: 0.9, exposure: 1.0, line: 1.05 },
+  golden: { sky: "#f0dfc9", horizon: "#e6cfb3", ground: "#d6c0a4", fogNear: 30, fogFar: 170, hemiSky: "#ffeedd", hemiGround: "#a8906f", hemi: 1.05, key: "#ffc68f", keyIntensity: 2.6, keyDir: [-0.9, 0.45, 0.35], env: 0.8, exposure: 1.0, line: 1.15 },
+  plan: { sky: "#efede8", horizon: "#e5e2dc", ground: "#ddd9d1", fogNear: 220, fogFar: 520, hemiSky: "#fbfaf7", hemiGround: "#b9b1a4", hemi: 1.4, key: "#fff5e8", keyIntensity: 2.2, keyDir: [-0.4, 1.0, 0.4], env: 0.9, exposure: 1.0, line: 1.3 },
+  dusk: { sky: "#2b3242", horizon: "#4a4651", ground: "#1d2029", fogNear: 26, fogFar: 140, hemiSky: "#59617a", hemiGround: "#1b1d24", hemi: 0.7, key: "#ff9a68", keyIntensity: 1.5, keyDir: [-0.95, 0.28, 0.2], env: 0.45, exposure: 1.05, line: 1.8 },
+  night: { sky: "#131722", horizon: "#232634", ground: "#0f1218", fogNear: 24, fogFar: 120, hemiSky: "#3b4359", hemiGround: "#0d0f14", hemi: 0.55, key: "#ffb48c", keyIntensity: 0.9, keyDir: [-0.7, 0.5, 0.5], env: 0.35, exposure: 1.08, line: 2.4 },
+};
+
+export const CAMERA_ATMOSPHERE = {
+  hero: "day", profile: "day", anatomy: "day", method: "day",
+  "sign-intro": "lab", "sign-see": "lab", "sign-braille": "lab", "sign-sim": "lab", "sign-real": "lab", "sign-try": "lab",
+  studies: "field", nav: "field", "nav-detail": "field", track: "field", fusion: "field",
+  vision: "shade", twin: "afternoon", also: "afternoon", now: "afternoon",
+  builds: "golden", experience: "golden", skills: "plan", record: "dusk", contact: "night",
+};

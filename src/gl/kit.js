@@ -4,15 +4,15 @@
 import * as THREE from "three";
 
 export const COLORS = {
-  paper: "#eee9df",
-  bone: "#f3f0ea",
-  boneShade: "#e4ddd0",
-  ink: "#1b1c1f",
-  graphite: "#55565b",
-  vermilion: "#e3401e",
-  blue: "#2d5bc7",
-  bluePale: "#93abe3",
-  prussian: "#12305e",
+  paper: "#ece9e3",
+  bone: "#f1efea",
+  boneShade: "#dcd7ce",
+  ink: "#15171b",
+  graphite: "#5b6068",
+  vermilion: "#ff4b1f",
+  blue: "#2e5bff",
+  bluePale: "#a9bdeb",
+  prussian: "#1b2a4a",
   ice: "#d6e7f3",
 };
 

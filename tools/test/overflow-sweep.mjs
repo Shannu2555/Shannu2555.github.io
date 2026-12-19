@@ -5,7 +5,9 @@ const url = process.argv[2] || "http://localhost:4173/";
 const widths = [360, 390, 430, 768, 820, 1000, 1100, 1180, 1280, 1366, 1440, 1920];
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-await page.goto(url, { waitUntil: "networkidle" });
+await page.goto(url, { waitUntil: "domcontentloaded" });
+await page.waitForFunction(() => document.body.classList.contains("is-ready"), null, { timeout: 40000 }).catch(() => {});
+await page.waitForTimeout(4500); // let the opening text animation finish and restore plain text
 // reveal everything that animates in on scroll, so measurements reflect final layout
 await page.addStyleTag({ content: "*{transition:none!important;animation:none!important}" });
 let problems = 0;

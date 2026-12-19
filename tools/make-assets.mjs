@@ -8,9 +8,13 @@ const browser = await chromium.launch({ channel: "chrome", headless: true, args:
 
 // social card: the hero at 1200 x 630 during the goal tour
 const card = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-await card.goto(`${base}/`, { waitUntil: "networkidle" });
-await card.waitForFunction(() => /Goal 0[3-9]/.test(document.querySelector("[data-hero-phase]")?.textContent || ""), null, { timeout: 90000 });
-await card.waitForTimeout(400);
+await card.goto(`${base}/?dpr=1`, { waitUntil: "domcontentloaded" });
+await card.waitForFunction(() => document.body.classList.contains("is-ready"), null, { timeout: 90000 });
+await card.mouse.move(980, 520);
+await card.mouse.move(1010, 540, { steps: 8 });
+await card.waitForTimeout(4200);
+await card.addStyleTag({ content: ".cursor, .console--hero { display: none !important; }" });
+await card.waitForTimeout(200);
 await card.screenshot({ path: "public/og.png" });
 console.log("og.png written");
 await browser.close();

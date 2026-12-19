@@ -1,60 +1,47 @@
-# Ground Truth — portfolio of Shanmukh Narayana Chaganti
+# Workcell — portfolio of Shanmukh Narayana Chaganti
 
 Live site: **https://shanmukhnarayanachaganti.pages.dev/**
 
-A robot's status message is a claim. This portfolio is built around checking claims against
-ground truth: every study is presented as a question, a measurement and an honest limit, and the
-3D figures replay the recorded runs from my repositories instead of decorative animation.
+One continuous three-dimensional scene behind the whole page. A vermilion line runs through every
+chapter; scrolling moves a single camera along it, from an industrial arm solving inverse
+kinematics, to a laboratory desk with a myCobot 280 Pi, across five robot studies replayed from
+recorded data, past the builds and the teams, and up over the whole workcell to its end at dusk.
 
-| Figure | What it replays | Data |
+| Place | What it shows | Source |
 |---|---|---|
-| Fig. 0 – hero | slam_toolbox building the warehouse map (76 snapshots), then the tuned 20-goal Nav2 route | [ros2-amr-slam-nav2](https://github.com/Shannu2555/ros2-amr-slam-nav2) |
-| Fig. 1 | True stopping error at each of the 20 pick locations, stock vs tuned Nav2 | same |
-| Fig. 2 | Cross-track error of nonlinear MPC vs pure pursuit, square and figure eight | [ros2-nmpc-diffdrive](https://github.com/Shannu2555/ros2-nmpc-diffdrive) |
-| Fig. 3 | Five laps of ground truth, wheel odometry and EKF (wheels + IMU) as a space-time tower | [ros2-ekf-sensor-fusion](https://github.com/Shannu2555/ros2-ekf-sensor-fusion) |
-| Fig. 4 | Twelve recorded laps on the technical track under the seed-1 difficult-light field | [opencv-line-follower](https://github.com/Shannu2555/opencv-line-follower) |
-| Fig. 5 | Illustration of the DT-GuardAMR monitoring idea (not trial data) | — |
-| Braille arm | Browser simulation of the ASL-to-tactile idea (not recorded data) | — |
+| Arrival | A representative six-axis industrial arm, modelled for the site: closed-form inverse kinematics (spherical wrist), joint dynamics, a laser tool that lands where you point, and an exploded view with engineering callouts | modelled here; labelled as an illustration |
+| Laboratory desk | The sign-language-to-Braille project: the myCobot 280 Pi from the manufacturer's robot description, pressing Braille dots with numerical inverse kinematics on the published joint limits; a monitor showing the same motion in a PyBullet-style view; a draggable split between simulation and hardware | geometry: [elephantrobotics/mycobot_ros](https://github.com/elephantrobotics/mycobot_ros) (three-clause Berkeley Software Distribution licence, see `public/models/LICENSE-mycobot_ros.txt`) |
+| Study 01 | Warehouse map growing from the recorded mapping run, the 20-goal route, true stopping error for stock and tuned Navigation 2 | [ros2-amr-slam-nav2](https://github.com/Shannu2555/ros2-amr-slam-nav2) |
+| Study 02 | Cross-track error of nonlinear model predictive control and pure pursuit | [ros2-nmpc-diffdrive](https://github.com/Shannu2555/ros2-nmpc-diffdrive) |
+| Study 03 | Ground truth, wheel odometry and the extended Kalman filter as a space-time tower | [ros2-ekf-sensor-fusion](https://github.com/Shannu2555/ros2-ekf-sensor-fusion) |
+| Study 04 | Recorded laps of the camera line follower under the difficult-light field | [opencv-line-follower](https://github.com/Shannu2555/opencv-line-follower) |
+| Study 05 | Illustration of the digital-twin monitoring method (not trial data) | — |
+| Now, builds, experience, skills, record, contact | The trolley mission, light boxes, milestone pylons, a map with pins for every skill, and the line closing into the crosshair mark | — |
 
-## Design
+## How it is built
 
-- **Concept:** “Ground Truth” — measured reality is drawn in survey vermilion, what a robot believes
-  or plans in pencil blue, baselines in graphite. Corrected numbers are struck through in red pencil.
-- **Look:** a survey atlas with white scale models standing on the page; the hardware section is
-  printed as cyanotype blueprints that develop into colour on hover or tap.
-- **Type:** Newsreader (serif, optical sizes) and Archivo (wide grotesque for labels).
-- **3D:** three.js, one renderer per figure created as it nears the viewport, at most four alive at a time.
-  Shadows fall on the page through shadow-only planes. Reduced-motion users get the finished states.
+- `index.html` — all content, in ten chapters; every `[data-cam]` step is a camera position.
+- `src/main.js` — fonts, Lenis smooth scrolling, the loader, cursor, magnetic buttons, glass tilt, text reveals.
+- `src/ui/journey.js` — turns scroll position into "between step i and i + 1", drives the heads-up bar and the map overlay.
+- `src/world/world.js` — the single WebGL renderer: quality tiers and adaptive resolution, environment light, sky, gridded floor with arrival ripples, the self-drawing line with distance markings, map pins, annotations, and lazy loading of each place.
+- `src/world/choreography.js` — where each place stands, the camera for each step (desktop and phone), and the light for each chapter.
+- `src/world/stations/*.js` — one module per place. `legacy.js` runs the recorded-data figures in `src/scenes/` inside the shared world.
+- `src/lost.js` and `404.html` — the not-found page (a particle filter that converges where you point).
+- `tools/build_data.py` — rebuilds `public/data/*.json` from the study repositories.
 
 ## Develop
 
-```bash
+```
 npm install
-npm run dev          # http://localhost:5173
-npm run build        # static site in dist/
-npm run preview      # http://localhost:4173
-node tools/test/check.mjs http://localhost:4173/   # functional checks in headless Chrome
+npm run dev          # http://127.0.0.1:5173/
+npm run build
+node tools/test/check.mjs <url> <outDir> <résumé sha256>   # 33 functional checks
+node tools/test/browsers.mjs <url>                         # Chrome, Firefox and WebKit
+node tools/test/abbreviations.mjs <url>                    # no short forms in visible text
+node tools/test/overflow-sweep.mjs <url>                   # 12 screen widths
+powershell -ExecutionPolicy Bypass -File tools\deploy.ps1  # Cloudflare Pages
 ```
 
-`python tools/build_data.py` regenerates `public/data/` from the public repositories
-(numpy, scipy, pandas and Pillow required). `node tools/make-assets.mjs` renders the social preview
-image from a running preview server. The résumé is my own PDF at `public/Shanmukh_Narayana_Chaganti_Resume.pdf`; replace that
-file to update it (the Résumé buttons and `/resume/` both open it).
+Add `?quality=low|mid|high` or `?dpr=1` to the address to force a rendering tier or pixel ratio.
 
-Publish with `powershell -ExecutionPolicy Bypass -File tools\deploy.ps1` (builds, then uploads `dist/`
-to Cloudflare Pages). The old address https://shannu2555.github.io/ forwards to the new one.
-
-## Layout
-
-```
-index.html            the page (content lives here)
-public/Shanmukh_Narayana_Chaganti_Resume.pdf  my résumé, opened by the Résumé buttons
-src/main.js           page behaviour, lazy 3D figures
-src/gl/stage.js       per-figure renderer lifecycle and render loop
-src/gl/kit.js         materials, lighting, ribbons, tubes, robot model, labels, camera fitting
-src/scenes/*.js       one module per figure
-public/data/          compact datasets built from the repositories
-tools/                data builder, asset maker and tests
-```
-
-© 2026 Shanmukh Narayana Chaganti. Code may be read and reused for learning; photographs and text are not licensed for reuse.
+© 2026 Shanmukh Narayana Chaganti. The myCobot 280 Pi meshes remain under their original licence.
