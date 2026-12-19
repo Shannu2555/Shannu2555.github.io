@@ -160,10 +160,24 @@ export class Journey {
       record: "Dusk",
       contact: "End of the line",
     };
+    // one symbol per place, from the page's own icon sprite
+    const icons = {
+      hero: "reticle",
+      profile: "explode",
+      sign: "braille",
+      studies: "chart-spline",
+      now: "shopping-cart",
+      builds: "wrench",
+      experience: "users",
+      skills: "map-pin",
+      record: "file-text",
+      contact: "mail",
+    };
     list.innerHTML = this.chapters
       .map((chapter, n) => {
         const key = chapter.getAttribute("data-chapter");
-        return `<li><a href="#${chapter.id}" data-target="${chapter.id}"><span class="atlas__no">${String(n).padStart(2, "0")}</span><span class="atlas__name">${chapter.getAttribute("data-title")}</span><span class="atlas__where">${places[key] || ""}</span></a></li>`;
+        const icon = icons[key] ? `<svg class="icon atlas__icon" aria-hidden="true" focusable="false"><use href="#i-${icons[key]}"/></svg>` : "<span></span>";
+        return `<li><a href="#${chapter.id}" data-target="${chapter.id}"><span class="atlas__no">${String(n).padStart(2, "0")}</span>${icon}<span class="atlas__name">${chapter.getAttribute("data-title")}</span><span class="atlas__where">${places[key] || ""}</span></a></li>`;
       })
       .join("");
     this.atlasLinks = [...list.querySelectorAll("a")];

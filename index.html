@@ -8,13 +8,20 @@
   <meta name="author" content="Shanmukh Narayana Chaganti">
   <meta name="theme-color" content="#E9E6E0">
   <link rel="canonical" href="https://shanmukhnarayanachaganti.pages.dev/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Shanmukh Narayana Chaganti — I build robots, then check where they actually stopped.">
   <meta property="og:description" content="One continuous 3D workcell: live inverse kinematics, a myCobot 280 Pi from simulation to hardware, robot studies measured against ground truth, a rover and a kart brake taken apart.">
   <meta property="og:url" content="https://shanmukhnarayanachaganti.pages.dev/">
   <meta property="og:image" content="https://shanmukhnarayanachaganti.pages.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Shanmukh Narayana Chaganti — I build robots, then check where they actually stopped. An ABB IRB 2400 industrial robot on a plinth, aiming a laser at the floor.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://shanmukhnarayanachaganti.pages.dev/og.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,12 +38,17 @@
   <script type="module" src="/src/main.js"></script>
 </head>
 <body class="is-loading">
+  <!-- icons:sprite -->
+  <!-- Line icons: Lucide, ISC licence (/licenses/lucide.txt). Technology logos: Simple Icons, CC0; the marks belong to their owners. -->
+  <svg class="sprite" aria-hidden="true" focusable="false"><defs><symbol id="i-arduino" viewBox="0 0 24 24"><path d="M18.087 6.146c-.3 0-.607.017-.907.069-2.532.367-4.23 2.239-5.18 3.674-.95-1.435-2.648-3.307-5.18-3.674a6.49 6.49 0 0 0-.907-.069C2.648 6.146 0 8.77 0 12s2.656 5.854 5.913 5.854c.3 0 .607-.017.916-.069 2.531-.376 4.23-2.247 5.18-3.683.949 1.436 2.647 3.307 5.18 3.683.299.043.607.069.915.069C21.344 17.854 24 15.23 24 12s-2.656-5.854-5.913-5.854zM6.53 15.734a3.837 3.837 0 0 1-.625.043c-2.148 0-3.889-1.7-3.889-3.777 0-2.085 1.749-3.777 3.898-3.777.208 0 .416.017.624.043 2.39.35 3.847 2.768 4.347 3.734-.508.974-1.974 3.384-4.355 3.734zm11.558.043c-.208 0-.416-.017-.624-.043-2.39-.35-3.856-2.768-4.347-3.734.491-.966 1.957-3.384 4.347-3.734.208-.026.416-.043.624-.043 2.149 0 3.89 1.7 3.89 3.777 0 2.085-1.75 3.777-3.89 3.777zm1.65-4.404v1.134h-1.205v1.182h-1.156v-1.182H16.17v-1.134h1.206V10.19h1.156v1.183h1.206zM4.246 12.498H7.82v-1.125H4.245v1.125z"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></symbol><symbol id="i-autocad" viewBox="0 0 24 24"><path d="M3.8672 1.0527v.0157L0 3.3848v17.914l3.8965-2.332h18.3398V2.3301c0-.702-.5773-1.2774-1.2793-1.2774H3.8672zm7.5058 4.0098h3.3008l2.9844 9.9512h-2.5879l-.5683-2.1895h-2.9844l-.5703 2.1621h-2.416l2.8417-9.9238zm11.8633.0273v14.877H4.172l-2.0684 1.2383v.4648c0 .702.5793 1.2774 1.2813 1.2774H24V5.0898h-.7637zM12.9668 6.6816l-.9941 4.3243h2.0468l-1.0527-4.3243z"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /><circle cx="12" cy="8" r="6" /></symbol><symbol id="i-braille" viewBox="0 0 24 24"><circle cx="8.5" cy="5.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="12" r="2.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="18.5" r="1.7"/><circle cx="15.5" cy="5.5" r="1.7"/><circle cx="15.5" cy="12" r="2.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="18.5" r="1.7"/></symbol><symbol id="i-chain" viewBox="0 0 24 24"><path d="M2 21.5h7"/><path d="M5.5 21.5v-2"/><circle cx="5.5" cy="17.75" r="1.75"/><path d="m6.3 16.2 3.4-6.4"/><circle cx="10.5" cy="8.25" r="1.75"/><path d="m12.2 8.8 4.1 1.5"/><circle cx="18" cy="11" r="1.75"/><path d="M18.9 9.5 21 5.5m-3.2-.9 3.2.9.9 3.2"/></symbol><symbol id="i-chart-spline" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7" /></symbol><symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></symbol><symbol id="i-cplusplus" viewBox="0 0 24 24"><path d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></symbol><symbol id="i-espressif" viewBox="0 0 24 24"><path d="M12.926 19.324a7.6 7.6 0 00-2.983-6.754 7.44 7.44 0 00-3.828-1.554.697.697 0 01-.606-.731.674.674 0 01.743-.617 8.97 8.97 0 018 9.805 7.828 7.828 0 01-.298 1.542l1.989.56a11.039 11.039 0 001.714-.651 12.159 12.159 0 00.217-2.343A12.57 12.57 0 007.212 6.171a5.53 5.53 0 00-2 0 4.354 4.354 0 00-2.16 1.337 4.274 4.274 0 001.909 6.856 9.896 9.896 0 001.074.195 4.011 4.011 0 013.337 3.954 3.965 3.965 0 01-.64 2.16l1.371.88a10.182 10.182 0 002.057.342 7.52 7.52 0 00.754-2.628m.16 4.73A13.073 13.073 0 01.001 10.983 12.982 12.982 0 013.83 1.737l.743.697a12.067 12.067 0 000 17.141 12.067 12.067 0 0017.141 0l.697.697a12.97 12.97 0 01-9.336 3.726M24 10.993A10.993 10.993 0 0012.949 0c-.389 0-.766 0-1.143.057l-.252.732a18.912 18.912 0 0111.588 11.576l.731-.263c0-.366.069-.732.069-1.143m-1.269 5.165A17.53 17.53 0 007.818 1.27a11.119 11.119 0 00-2.457 1.77v1.635A13.919 13.919 0 0119.268 18.57h1.634a11.713 11.713 0 001.771-2.446M7.92 17.884a1.691 1.691 0 11-1.69-1.691 1.691 1.691 0 011.69 1.691"/></symbol><symbol id="i-explode" viewBox="0 0 24 24"><path class="sym-top" d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path class="sym-low" d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol><symbol id="i-git" viewBox="0 0 24 24"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol><symbol id="i-joystick" viewBox="0 0 24 24"><path d="M21 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" /><path d="M6 15v-2" /><path d="M12 15V9" /><circle cx="12" cy="6" r="3" /></symbol><symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol><symbol id="i-loop" viewBox="0 0 24 24"><rect x="8" y="3.5" width="8" height="6" rx="1.5"/><rect x="8" y="14.5" width="8" height="6" rx="1.5"/><path class="sym-draw" pathLength="1" d="M16 6.5h3.5A1.5 1.5 0 0 1 21 8v8a1.5 1.5 0 0 1-1.5 1.5H16"/><path d="m17.75 15.75-1.75 1.75 1.75 1.75"/><path class="sym-draw" pathLength="1" d="M8 17.5H4.5A1.5 1.5 0 0 1 3 16V8a1.5 1.5 0 0 1 1.5-1.5H8"/><path d="m6.25 4.75 1.75 1.75-1.75 1.75"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol><symbol id="i-mediapipe" viewBox="0 0 24 24"><path d="M2.182 0C1 0 .037.94.002 2.114L0 2.182v6.545a2.182 2.182 0 0 0 4.364 0V2.182A2.182 2.182 0 0 0 2.182 0Zm6.545 0c-1.182 0-2.145.94-2.18 2.114l-.002.068v13.09a2.182 2.182 0 0 0 4.364 0V2.183A2.182 2.182 0 0 0 8.727 0Zm6.546 0a2.182 2.182 0 0 0-2.182 2.182 2.182 2.182 0 0 0 2.182 2.182 2.182 2.182 0 0 0 2.182-2.182A2.182 2.182 0 0 0 15.273 0Zm6.545 0c-1.182 0-2.145.94-2.18 2.114l-.002.068v19.636a2.182 2.182 0 0 0 4.364 0V2.182A2.182 2.182 0 0 0 21.818 0Zm-6.545 6.545c-1.183 0-2.145.94-2.181 2.114l-.001.068v13.091a2.182 2.182 0 0 0 4.364 0V8.728a2.182 2.182 0 0 0-2.182-2.183zM2.182 13.091c-1.182 0-2.145.94-2.18 2.114L0 15.273v6.545a2.182 2.182 0 0 0 4.364 0v-6.545a2.182 2.182 0 0 0-2.182-2.182zm6.545 6.545a2.182 2.182 0 0 0-2.182 2.182A2.182 2.182 0 0 0 8.727 24a2.182 2.182 0 0 0 2.182-2.182 2.182 2.182 0 0 0-2.182-2.182Z"/></symbol><symbol id="i-microchip" viewBox="0 0 24 24"><path d="M10 12h4" /><path d="M10 17h4" /><path d="M10 7h4" /><path d="M18 12h2" /><path d="M18 18h2" /><path d="M18 6h2" /><path d="M4 12h2" /><path d="M4 18h2" /><path d="M4 6h2" /><rect x="6" y="2" width="12" height="20" rx="2" /></symbol><symbol id="i-opencv" viewBox="0 0 24 24"><path d="M11.8992.8525C8.735.8525 6.17 3.4175 6.17 6.5817c0 2.102 1.1321 3.9398 2.8198 4.9366l1.6412-2.7849c.0411-.0699.0176-.1593-.0495-.2048-.6233-.4227-1.0328-1.137-1.0328-1.947 0-1.298 1.0524-2.3504 2.3505-2.3504 1.2981 0 2.3505 1.0524 2.3505 2.3505 0 .8098-.4095 1.5242-1.0328 1.947-.0671.0454-.0907.1348-.0495.2047l1.6414 2.785c1.6878-.9969 2.8199-2.8346 2.8199-4.9367 0-3.1642-2.5653-5.7292-5.7295-5.7292zm-6.17 10.8366C2.565 11.6891 0 14.2541 0 17.4183c0 3.1642 2.565 5.7292 5.7292 5.7292 3.1798 0 5.8074-2.6995 5.7275-5.8762H8.2313c-.0847 0-.1513.0717-.1519.1564-.0082 1.266-1.0644 2.3411-2.3502 2.3411-1.2981 0-2.3505-1.0524-2.3505-2.3505 0-1.2982 1.0524-2.3505 2.3505-2.3505.34 0 .663.0724.9547.2022.0713.0318.1566.0077.1962-.0595l1.6464-2.7935c-.8273-.4636-1.7815-.7279-2.7973-.7279zm15.4424.7614l-1.6366 2.7878c-.041.07-.0172.1594.05.2048.624.4217 1.0348 1.1354 1.0363 1.9452.0022 1.298-1.0483 2.352-2.3465 2.3542-1.298.0023-2.3523-1.0482-2.3545-2.3462-.0015-.8098.4068-1.5248 1.0294-1.9486.067-.0457.0905-.1353.0492-.2051l-1.6464-2.7818c-1.6859.9998-2.8146 2.8394-2.811 4.9415.0056 3.1641 2.575 5.7248 5.7393 5.7192 3.1641-.0054 5.7246-2.575 5.7192-5.7392-.0037-2.1022-1.139-3.938-2.8284-4.9318z"/></symbol><symbol id="i-projection" viewBox="0 0 24 24"><path class="sym-draw" pathLength="1" d="M2 9.6 10.5 7.25v9.5L2 14.4Z"/><circle class="sym-draw" pathLength="1" cx="17.25" cy="12" r="4.75"/><circle class="sym-draw" pathLength="1" cx="17.25" cy="12" r="2.4"/></symbol><symbol id="i-python" viewBox="0 0 24 24"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></symbol><symbol id="i-raspberrypi" viewBox="0 0 24 24"><path d="m19.8955 10.8961-.1726-.3028c.0068-2.1746-1.0022-3.061-2.1788-3.7348.356-.0938.7237-.1711.8245-.6182.6118-.1566.7397-.4398.8011-.7398.16-.1066.6955-.4061.6394-.9211.2998-.2069.4669-.4725.3819-.8487.3222-.3515.407-.6419.2702-.9096.3868-.4805.2152-.7295.05-.9817.2897-.5254.0341-1.0887-.7758-.9944-.3221-.4733-1.0244-.3659-1.133-.3637-.1215-.1519-.2819-.2821-.7755-.219-.3197-.2851-.6771-.2364-1.0458-.0964-.4378-.3403-.7275-.0675-1.0584.0356-.53-.1706-.6513.0631-.9117.1583-.5781-.1203-.7538.1416-1.0309.4182l-.3224-.0063c-.8719.5061-1.305 1.5366-1.4585 2.0664-.1536-.5299-.5858-1.5604-1.4575-2.0664l-.3223.0063C9.942.5014 9.7663.2394 9.1883.3597 8.9279.2646 8.807.0309 8.2766.2015c-.2172-.0677-.417-.2084-.6522-.2012l.0004.0002C7.5017.0041 7.369.049 7.2185.166c-.3688-.1401-.7262-.1887-1.0459.0964-.4936-.0631-.654.0671-.7756.219C5.2887.4791 4.5862.3717 4.264.845c-.8096-.0943-1.0655.4691-.7756.9944-.1653.2521-.3366.5013.05.9819-.1367.2677-.0519.5581.2703.9096-.085.3763.0822.6418.3819.8487-.0561.515.4795.8144.6394.9211.0614.3001.1894.5832.8011.7398.1008.4472.4685.5244.8245.6183-1.1766.6737-2.1856 1.56-2.1788 3.7348l-.1724.3028c-1.3491.8082-2.5629 3.4056-.6648 5.5167.124.6609.3319 1.1355.5171 1.6609.2769 2.117 2.0841 3.1082 2.5608 3.2255.6984.524 1.4423 1.0212 2.449 1.3696.949.964 1.977 1.3314 3.0107 1.3308.0152 0 .0306.0002.0457 0 1.0337.0006 2.0618-.3668 3.0107-1.3308 1.0067-.3483 1.7506-.8456 2.4491-1.3696.4766-.1173 2.2838-1.1085 2.5607-3.2255.1851-.5253.3931-1 .517-1.6609 1.8981-2.1113.6843-4.7089-.6649-5.517zm-1.0386-.3715c-.0704.8759-4.6354-3.0504-3.8472-3.1808 2.1391-.3558 3.9191.896 3.8472 3.1808zm-2.0155 4.3649c-1.1481.7409-2.8025.2626-3.6953-1.0681-.8928-1.3306-.6858-3.0101.4623-3.7509 1.1481-.7409 2.8025-.2627 3.6953 1.068.8927 1.3307.6858 3.0101-.4623 3.751zM13.6591 1.3721c.0396.1967.0843.321.1354.3577.2537-.272.4611-.5506.7878-.8123.0011.1537-.0776.3205.1169.4425.1752-.2356.4119-.4459.7263-.6244-.1514.2611-.026.3404.0554.4486.24-.2059.4681-.4144.9109-.5759-.121.1474-.2902.2914-.1108.4607.2473-.1544.496-.3086 1.0833-.4183-.1323.1475-.4059.295-.2401.4426.3104-.1186.6539-.2047 1.034-.2546-.182.1496-.3337.2963-.1846.4122.3323-.1022.7899-.2398 1.2372-.1212l-.2832.2849c-.0314.0382.6623.0297 1.1202.0364-.167.2321-.3375.4562-.437.8548.0454.0459.2723.0204.4862 0-.2194.4618-.6004.5783-.6893.776.134.1015.32.075.5232.006-.158.3254-.4892.5484-.7509.8123.0662.047.1818.075.4555.0425-.2418.257-.5339.492-.8802.7032.0614.0708.2722.0681.4678.0727-.3136.3069-.7173.466-1.0955.6668.1885.1288.3234.0988.4678.097-.2676.2198-.7225.3342-1.1448.4668.0803.1249.1607.1589.3324.194-.447.2473-1.0873.1343-1.2679.2607.0435.1243.1665.2053.3139.2728-.7197.0418-2.6879-.0262-3.0652-1.5156.7367-.8094 2.0813-1.7593 4.394-2.934-1.7994.6022-3.4229 1.405-4.7817 2.5096-1.5978-.7436-.4965-2.6197.283-3.3645zm-1.6126 5.3718c1.1329-.0123 2.5356.8325 2.53 1.6286-.005.7027-.9851 1.2715-2.5213 1.2607-1.5043-.0177-2.5172-.7148-2.5137-1.3957.003-.5603 1.2282-1.5263 2.505-1.4936zm-5.7646-.6006c.1717-.0351.252-.0692.3323-.194-.4223-.1327-.8772-.247-1.1448-.4668.1444.0018.2792.0318.4678-.097-.3783-.2008-.782-.3599-1.0956-.6668.1955-.0048.4064-.002.4677-.0728-.3462-.2113-.6383-.4463-.8801-.7033.2738.0325.3893.0045.4555-.0425-.2617-.264-.593-.487-.7509-.8123.2032.069.3892.0954.5232-.006-.089-.1977-.47-.3142-.6894-.776.214.0204.4409.0459.4863 0-.0994-.3985-.2698-.6226-.4369-.8547.4579-.0067 1.1516.0018 1.1202-.0364l-.2831-.2849c.4472-.1186.9049.019 1.2371.1213.1492-.1159-.0026-.2626-.1847-.4123.3801.05.7236.1361 1.034.2547.1659-.1476-.1076-.2951-.24-.4426.5872.1097.8361.2639 1.0833.4183.1794-.1694.0103-.3133-.1108-.4607.4428.1615.6709.37.911.5759.0814-.1082.2068-.1875.0554-.4486.3143.1785.5511.3888.7263.6244.1945-.122.1159-.2888.1169-.4426.3267.2618.534.5404.7879.8124.0511-.0366.0959-.161.1354-.3577.7794.7448 1.8807 2.6208.2831 3.3646-1.3589-1.1039-2.9817-1.9064-4.78-2.5086 2.3115 1.174 3.6556 2.1239 4.392 2.9328-.3773 1.4895-2.3455 1.5575-3.0651 1.5157.1473-.0676.2703-.1485.3139-.2728-.1806-.1264-.8209-.0134-1.2679-.2607zm2.8175 1.1334c.7881.1304-3.7769 4.0567-3.8472 3.1809-.0719-2.2846 1.7079-3.5367 3.8472-3.1809zm-4.847 8.7567c-1.1094-.8789-1.4668-3.4529.5901-4.6097 1.2394-.3273.4184 5.051-.5901 4.6097zm4.2656 4.5989c-.6257.3719-2.1452.2187-3.2252-1.3095-.7283-1.2823-.6345-2.5872-.123-2.9705.7648-.4589 1.9464.1609 2.8559 1.2003.7923.9405 1.1536 2.5927.4923 3.0797zm-1.2415-5.6086c-1.1481-.7409-1.3551-2.4203-.4623-3.7511.8928-1.3307 2.5472-1.8089 3.6952-1.068 1.1481.7409 1.3551 2.4203.4623 3.7509-.8926 1.3308-2.5471 1.809-3.6952 1.0682zm4.7948 8.2279c-1.3763.0584-2.7258-1.1105-2.7081-1.5157-.0206-.594 1.6758-1.0578 2.782-1.0306 1.1131-.0479 2.6068.3531 2.6097.8851.0184.5166-1.3547 1.6838-2.6836 1.6612zm2.7584-5.8578c.0081 1.3899-1.226 2.5225-2.7562 2.5299-1.5302.0073-2.7773-1.1135-2.7854-2.5033v-.0265c-.008-1.3899 1.2259-2.5226 2.7562-2.5299 1.5302-.0073 2.7773 1.1134 2.7853 2.5033a.7794.7794 0 0 1 .0001.0265zm3.855 2.0029c-1.186 1.6208-2.7916 1.684-3.3896 1.2325-.6255-.5811-.148-2.3854.7094-3.3747v-.0003c.9812-1.0912 2.0302-1.8037 2.7609-1.2469.4919.4828.7805 2.3008-.0807 3.3894zm1.0724-3.4301c-1.0086.4413-1.8298-4.9372-.5901-4.61 2.0568 1.1569 1.6994 3.731.5901 4.61zm-.0256-8.3279h.2985v-.5304h.2986c.1502 0 .2053.0624.2262.2052.0152.1088.0113.2395.0477.3253h.2984c-.0533-.0763-.0515-.2358-.0571-.3213-.0097-.1373-.0513-.2796-.1977-.3176v-.0037c.1502-.061.2149-.1807.2149-.341 0-.2048-.1539-.3738-.3974-.3738h-.732v1.3573zm.2985-1.1255h.3269c.1333 0 .2054.0573.2054.188 0 .1369-.0721.1942-.2054.1942H20.03v-.3822zm-1.0337.4633c0 .7009.5682 1.2694 1.2695 1.2694s1.2695-.5684 1.2695-1.2694c0-.7013-.5683-1.2697-1.2695-1.2697-.7013 0-1.2695.5684-1.2695 1.2697zm2.3275 0c0 .5845-.4737 1.058-1.058 1.058s-1.058-.4735-1.058-1.058c0-.5849.4737-1.058 1.058-1.058s1.058.4731 1.058 1.058z"/></symbol><symbol id="i-reticle" viewBox="0 0 24 24"><path d="M12 2.5v19M2.5 12h19"/><circle class="sym-ring" cx="13.9" cy="13.9" r="5.4"/></symbol><symbol id="i-ros" viewBox="0 0 24 24"><path d="M2.807 0C1.353 0 .173 1.22.173 2.722c0 1.504 1.18 2.723 2.634 2.723 1.455 0 2.635-1.22 2.635-2.723S4.262 0 2.807 0zM12 0c-1.455 0-2.634 1.22-2.634 2.722 0 1.504 1.18 2.723 2.634 2.723 1.455 0 2.634-1.22 2.634-2.723S13.454 0 12 0zm9.193 0c-1.455 0-2.635 1.22-2.635 2.722 0 1.504 1.18 2.723 2.635 2.723 1.455 0 2.634-1.22 2.634-2.723S22.647 0 21.193 0zM2.807 9.277C1.353 9.277.173 10.497.173 12s1.18 2.722 2.634 2.722c1.455 0 2.635-1.219 2.635-2.722 0-1.504-1.18-2.723-2.635-2.723zm9.193 0c-1.455 0-2.634 1.22-2.634 2.723s1.18 2.722 2.634 2.722c1.455 0 2.634-1.219 2.634-2.722 0-1.504-1.18-2.723-2.634-2.723zm9.193 0c-1.455 0-2.635 1.22-2.635 2.723s1.18 2.722 2.635 2.722c1.455 0 2.634-1.219 2.634-2.722 0-1.504-1.18-2.723-2.634-2.723zM2.807 18.555c-1.454 0-2.634 1.22-2.634 2.722C.173 22.781 1.353 24 2.807 24c1.455 0 2.635-1.22 2.635-2.723s-1.18-2.722-2.635-2.722zm9.193 0c-1.455 0-2.634 1.22-2.634 2.722C9.366 22.781 10.546 24 12 24c1.455 0 2.634-1.22 2.634-2.723s-1.18-2.722-2.634-2.722zm9.193 0c-1.455 0-2.635 1.22-2.635 2.722 0 1.504 1.18 2.723 2.635 2.723 1.455 0 2.634-1.22 2.634-2.723s-1.18-2.722-2.634-2.722z"/></symbol><symbol id="i-scan-eye" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><circle cx="12" cy="12" r="1" /><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" /></symbol><symbol id="i-shopping-cart" viewBox="0 0 24 24"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol></defs></svg>
+  <!-- /icons:sprite -->
   <a class="skip" href="#sign-language">Skip to the work</a>
 
   <!-- ================================================================ LOADER -->
   <div class="loader" data-loader aria-hidden="true">
     <div class="loader__frame">
-      <p class="loader__kicker"><span class="glyph" aria-hidden="true"></span>Workcell · calibrating</p>
+      <svg class="mark mark--loader" data-icon="mark" data-loader-mark viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="mark__cross" d="M24 5V43M5 24H43"/><g class="mark__travel"><circle class="mark__ring" cx="28.5" cy="28.5" r="12" pathLength="1"/></g></svg>
+      <p class="loader__kicker">Workcell · calibrating</p>
       <p class="loader__name">Shanmukh Narayana Chaganti</p>
       <div class="loader__rail"><span class="loader__line" data-loader-line></span><span class="loader__spot" data-loader-spot></span></div>
       <p class="loader__status"><span data-loader-task>Homing joints</span><span class="loader__pct"><span data-loader-pct>0</span>&thinsp;%</span></p>
@@ -59,7 +71,7 @@
   <!-- ================================================================ HEADS-UP BAR -->
   <header class="hud" data-hud>
     <a class="hud__brand" href="#top" data-magnetic aria-label="Shanmukh Narayana Chaganti — back to the start">
-      <span class="glyph" aria-hidden="true"></span>
+      <svg class="mark" data-icon="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="mark__cross" d="M24 5V43M5 24H43"/><g class="mark__travel"><circle class="mark__ring" cx="28.5" cy="28.5" r="12" pathLength="1"/></g></svg>
       <span class="hud__name">Shanmukh Narayana Chaganti</span>
     </a>
     <p class="hud__chapter" aria-live="polite"><span class="hud__index" data-hud-index>00</span><span class="hud__title" data-hud-title>Workcell</span></p>
@@ -79,7 +91,7 @@
     <div class="atlas__inner">
       <div class="atlas__head">
         <p class="atlas__kicker">The workcell, from above</p>
-        <button class="atlas__close" type="button" data-atlas-close data-magnetic>Close</button>
+        <button class="atlas__close" type="button" data-atlas-close data-magnetic>Close<svg class="icon"><use href="#i-x"/></svg></button>
       </div>
       <ol class="atlas__list" data-atlas-list></ol>
       <p class="atlas__foot">Every chapter is a place on one line. Choose one and the camera travels there.</p>
@@ -92,7 +104,7 @@
     <section class="chapter chapter--hero" id="top" data-chapter="hero" data-title="Workcell" aria-labelledby="hero-title">
       <div class="step step--hero" data-cam="hero">
         <div class="hero">
-          <p class="kicker" data-reveal><span class="glyph" aria-hidden="true"></span>Bengaluru, India · Mechanical engineering · Robotics and Artificial Intelligence (AI)</p>
+          <p class="kicker" data-reveal><svg class="mark mark--kicker" data-icon="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="mark__cross" d="M24 5V43M5 24H43"/><g class="mark__travel"><circle class="mark__ring" cx="28.5" cy="28.5" r="12" pathLength="1"/></g></svg>Bengaluru, India · Mechanical engineering · Robotics and Artificial Intelligence (AI)</p>
           <h1 class="hero__name" id="hero-title" data-split="chars">
             <span class="hero__line">Shanmukh</span>
             <span class="hero__line">Narayana</span>
@@ -101,9 +113,9 @@
           <p class="hero__claim" data-split="words">I build robots, then check <em>where they actually stopped.</em></p>
           <p class="hero__lede" data-reveal>Mechanical engineering student at Amrita Vishwa Vidyapeetham, Bengaluru. I design parts in computer-aided design (CAD), make them move, and measure the result against ground truth instead of trusting the status message.</p>
           <div class="hero__cta" data-reveal>
-            <a class="button button--solid" href="#profile" data-magnetic><span class="button__label">Begin the tour</span><span class="button__icon" aria-hidden="true">↓</span></a>
-            <a class="button" href="/Shanmukh_Narayana_Chaganti_Resume.pdf" target="_blank" rel="noopener" data-magnetic data-cursor="Open"><span class="button__label">Résumé</span><span class="button__icon" aria-hidden="true">↗</span></a>
-            <a class="button" href="#contact" data-magnetic><span class="button__label">Write to me</span></a>
+            <a class="button button--solid" href="#profile" data-magnetic><span class="button__label">Begin the tour</span><span class="button__icon" aria-hidden="true"><svg class="icon icon--s"><use href="#i-arrow-down"/></svg></span></a>
+            <a class="button" href="/Shanmukh_Narayana_Chaganti_Resume.pdf" target="_blank" rel="noopener" data-magnetic data-cursor="Open"><span class="button__label">Résumé</span><span class="button__icon" aria-hidden="true"><svg class="icon icon--ne"><use href="#i-arrow-up-right"/></svg></span></a>
+            <a class="button" href="#contact" data-magnetic><span class="button__label">Write to me</span><span class="button__icon" aria-hidden="true"><svg class="icon icon--e"><use href="#i-mail"/></svg></span></a>
           </div>
         </div>
         <div class="console console--hero" data-reveal>
@@ -121,10 +133,10 @@
           <h2 class="panel__title" id="profile-title" data-split="lines">Mechanical first. <em>Then I make it move.</em></h2>
           <p>I’m a mechanical engineering student specialising in robotics and AI. I like the whole chain: a part in SOLIDWORKS or Fusion 360, the fabrication, the wiring, the control code in Python, C++ and the Robot Operating System 2 (ROS&nbsp;2) — and then the measurement that tells me whether it worked.</p>
           <ul class="abilities" aria-label="What I do">
-            <li><b>Design</b><span>CAD parts and assemblies, drawn for fabrication</span></li>
-            <li><b>Make</b><span>Machining, 3D printing, welding, wiring</span></li>
-            <li><b>Control</b><span>Kinematics, controllers and estimators</span></li>
-            <li><b>Verify</b><span>Results checked against ground truth</span></li>
+            <li><b><svg class="icon icon--ability icon--projection" data-icon="projection" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="sym-draw" pathLength="1" d="M2 9.6 10.5 7.25v9.5L2 14.4Z"/><circle class="sym-draw" pathLength="1" cx="17.25" cy="12" r="4.75"/><circle class="sym-draw" pathLength="1" cx="17.25" cy="12" r="2.4"/></svg>Design</b><span>CAD parts and assemblies, drawn for fabrication</span></li>
+            <li><b><svg class="icon icon--ability icon--nut" data-icon="nut" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 4.2h9l4.5 7.8-4.5 7.8h-9L3 12Z"/><circle cx="12" cy="12" r="3.6"/></svg>Make</b><span>Machining, 3D printing, welding, wiring</span></li>
+            <li><b><svg class="icon icon--ability icon--loop" data-icon="loop" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="3.5" width="8" height="6" rx="1.5"/><rect x="8" y="14.5" width="8" height="6" rx="1.5"/><path class="sym-draw" pathLength="1" d="M16 6.5h3.5A1.5 1.5 0 0 1 21 8v8a1.5 1.5 0 0 1-1.5 1.5H16"/><path d="m17.75 15.75-1.75 1.75 1.75 1.75"/><path class="sym-draw" pathLength="1" d="M8 17.5H4.5A1.5 1.5 0 0 1 3 16V8a1.5 1.5 0 0 1 1.5-1.5H8"/><path d="m6.25 4.75 1.75 1.75-1.75 1.75"/></svg>Control</b><span>Kinematics, controllers and estimators</span></li>
+            <li><b><svg class="icon icon--ability icon--reticle" data-icon="reticle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5v19M2.5 12h19"/><circle class="sym-ring" cx="13.9" cy="13.9" r="5.4"/></svg>Verify</b><span>Results checked against ground truth</span></li>
           </ul>
           <dl class="facts">
             <div><dt>Studying</dt><dd>Bachelor of Technology (B.Tech), Mechanical Engineering — Robotics and AI · Amrita Vishwa Vidyapeetham, Bengaluru · 2023 – present</dd></div>
@@ -138,7 +150,7 @@
           <h2 class="panel__title" data-split="lines">Read a machine <em>as an assembly.</em></h2>
           <p>The arm beside you is an ABB IRB 2400, a six-axis industrial robot, built from ABB’s own geometry on its real link lengths and joint limits, then pulled apart link by link. Its wrist axes meet at one point, so position and orientation solve separately: the inverse kinematics (IK) run in closed form, live, every frame.</p>
           <div class="panel__actions">
-            <button class="button button--small" type="button" data-explode aria-pressed="true" data-magnetic><span class="button__label" data-explode-label>Assemble it</span></button>
+            <button class="button button--small" type="button" data-explode aria-pressed="true" data-magnetic><svg class="icon icon--explode" data-icon="explode" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="sym-top" d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path class="sym-low" d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><span class="button__label" data-explode-label>Assemble it</span></button>
           </div>
           <p class="scope"><span class="scope__mark" aria-hidden="true"></span>ABB’s robot, shown for its kinematics — not a machine I designed. Geometry from the ROS-Industrial support package for the IRB 2400.</p>
         </article>
@@ -156,7 +168,7 @@
               <li><b>Sensing</b>Satellite antennas, terrain radar</li>
             </ol>
             <div class="panel__actions">
-              <button class="button button--small" type="button" data-drone-explode aria-pressed="false" data-magnetic><span class="button__label" data-drone-explode-label>Take it apart</span></button>
+              <button class="button button--small" type="button" data-drone-explode aria-pressed="false" data-magnetic><svg class="icon icon--explode" data-icon="explode" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="sym-top" d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path class="sym-low" d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><span class="button__label" data-drone-explode-label>Take it apart</span></button>
             </div>
             <p class="scope"><span class="scope__mark" aria-hidden="true"></span>A study model I built for this page — not a drone I designed or flew. Its layout follows the common six-rotor spraying configuration.</p>
           </article>
@@ -309,7 +321,7 @@
             <blockquote class="pull">“Nav2 wasn’t lying. It was just happy with 25&nbsp;cm.”</blockquote>
             <ul class="diff" data-param-diff></ul>
             <p class="scope"><span class="scope__mark" aria-hidden="true"></span>I measured stopping position, not picking success. The robot and its laser scanner ran in my own kinematic simulator: no wheel slip, no payload, no real dynamics.</p>
-            <p class="links"><a href="https://github.com/Shannu2555/ros2-amr-slam-nav2" data-cursor="Open">Code, logs and plots ↗</a></p>
+            <p class="links"><a href="https://github.com/Shannu2555/ros2-amr-slam-nav2" data-cursor="Open"><svg class="icon icon--logo"><use href="#i-github"/></svg>Code, logs and plots<svg class="icon icon--ne"><use href="#i-arrow-up-right"/></svg></a></p>
           </div>
         </div>
       </article>
@@ -337,7 +349,7 @@
             <p class="readout" data-tracking-readout aria-live="off">0.0&nbsp;s</p>
             <p class="legend"><span class="key key--signal">MPC</span><span class="key key--steel">Pure pursuit</span><span class="key key--cobalt">Reference</span></p>
             <p class="scope"><span class="scope__mark" aria-hidden="true"></span>One clean lap per controller with ideal odometry. It compares my two configurations, not the best possible tuning of either. Curtain height is cross-track error, drawn ×10.</p>
-            <p class="links"><a href="https://github.com/Shannu2555/ros2-nmpc-diffdrive" data-cursor="Open">Code, logs and plots ↗</a></p>
+            <p class="links"><a href="https://github.com/Shannu2555/ros2-nmpc-diffdrive" data-cursor="Open"><svg class="icon icon--logo"><use href="#i-github"/></svg>Code, logs and plots<svg class="icon icon--ne"><use href="#i-arrow-up-right"/></svg></a></p>
           </div>
         </div>
       </article>
@@ -367,7 +379,7 @@
             <p class="readout" data-fusion-readout aria-live="off">Lap 1 of 5</p>
             <p class="legend"><span class="key key--signal">Ground truth</span><span class="key key--pale">Wheel odometry</span><span class="key key--cobalt">EKF · wheels and gyroscope</span></p>
             <p class="scope"><span class="scope__mark" aria-hidden="true"></span>Fusion did not always help. With perfectly calibrated wheels on a grippy floor, raw odometry was almost exact, and adding the gyroscope introduced about 0.24&nbsp;m of final error.</p>
-            <p class="links"><a href="https://github.com/Shannu2555/ros2-ekf-sensor-fusion" data-cursor="Open">Code, logs and plots ↗</a></p>
+            <p class="links"><a href="https://github.com/Shannu2555/ros2-ekf-sensor-fusion" data-cursor="Open"><svg class="icon icon--logo"><use href="#i-github"/></svg>Code, logs and plots<svg class="icon icon--ne"><use href="#i-arrow-up-right"/></svg></a></p>
           </div>
         </div>
       </article>
@@ -399,7 +411,7 @@
             <p class="readout" data-vision-readout aria-live="polite">Replaying pure pursuit at 0.19&nbsp;m/s</p>
             <p class="aside">Six fit-based runs left the line at the same place, about 38&nbsp;% into the lap. Three controllers failing in one spot is a perception problem, not a steering one.</p>
             <p class="scope"><span class="scope__mark" aria-hidden="true"></span>All in my own simulator: modelled lens, shadows and glare, no motor dynamics or wheel slip. Three seeds per cell is small, and the controllers were tuned on the same tracks they were tested on.</p>
-            <p class="links"><a href="https://github.com/Shannu2555/opencv-line-follower" data-cursor="Open">Code, logs and plots ↗</a></p>
+            <p class="links"><a href="https://github.com/Shannu2555/opencv-line-follower" data-cursor="Open"><svg class="icon icon--logo"><use href="#i-github"/></svg>Code, logs and plots<svg class="icon icon--ne"><use href="#i-arrow-up-right"/></svg></a></p>
           </div>
         </div>
       </article>
@@ -584,7 +596,7 @@
               <p class="role__when">May 2025 – Feb 2026</p>
               <h3 class="role__who">Team Odyssey <span>Amrita rover team · Design and fabrication</span></h3>
               <p class="role__result">31st · International Rover Challenge (IRC) 2026</p>
-              <a class="role__go" href="#odyssey" data-cursor="Go">The motor casings ↓</a>
+              <a class="role__go" href="#odyssey" data-cursor="Go">The motor casings<svg class="icon icon--s"><use href="#i-arrow-down"/></svg></a>
             </li>
             <li class="role">
               <p class="role__when">2025 season</p>
@@ -596,7 +608,7 @@
               <p class="role__when">Jul–Oct 2024</p>
               <h3 class="role__who">Team Vegam <span>Formula Kart Design Challenge · Braking subsystem</span></h3>
               <p class="role__result">8th overall in India · Fraternity of Mechanical and Automotive Engineers (FMAE) Formula Kart Design Challenge, Season 8</p>
-              <a class="role__go" href="#vegam" data-cursor="Go">The brake ↓</a>
+              <a class="role__go" href="#vegam" data-cursor="Go">The brake<svg class="icon icon--s"><use href="#i-arrow-down"/></svg></a>
             </li>
             <li class="role">
               <p class="role__when">2025</p>
@@ -615,8 +627,8 @@
             <p>On our university rover team I designed the motor casings and their mounts in Fusion 360, helped fabricate them and fitted them to the rover. Each casing holds a wheel’s drive motor and carries that wheel’s load into the suspension.</p>
             <p class="aside">The rover here is drawn for context, with a rocker-bogie suspension solved live from the ground under each wheel. Scroll and it crosses the yard; or take the controls.</p>
             <div class="panel__actions">
-              <button class="button button--small" type="button" data-rover-casing aria-pressed="false" data-magnetic><span class="button__label" data-rover-casing-label>Open the motor casing</span></button>
-              <button class="button button--small button--solid" type="button" data-rover-drive data-magnetic><span class="button__label">Drive it</span><span class="button__icon" aria-hidden="true">↗</span></button>
+              <button class="button button--small" type="button" data-rover-casing aria-pressed="false" data-magnetic><svg class="icon icon--explode" data-icon="explode" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="sym-top" d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path class="sym-low" d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><span class="button__label" data-rover-casing-label>Open the motor casing</span></button>
+              <button class="button button--small button--solid" type="button" data-rover-drive data-magnetic><span class="button__label">Drive it</span><span class="button__icon" aria-hidden="true"><svg class="icon icon--tilt"><use href="#i-joystick"/></svg></span></button>
             </div>
             <p class="result"><b>31<sup>st</sup></b><span>IRC 2026</span></p>
             <p class="scope"><span class="scope__mark" aria-hidden="true"></span>Representative model, not our team’s CAD. Vermilion marks the part types I designed: the motor casings and their mounts.</p>
@@ -631,8 +643,8 @@
             <h3 class="panel__title panel__title--small" id="vegam-title" data-split="lines">Stopping a kart <em>is a hydraulic problem.</em></h3>
             <p>For the FMAE Formula Kart Design Challenge I helped design, assemble and test the braking subsystem of our kart, number 56. The pedal pushes a master cylinder; line pressure drives the caliper pistons, which squeeze the pads onto a disc on the rear axle.</p>
             <div class="panel__actions">
-              <button class="button button--small button--solid button--hold" type="button" data-brake-hold aria-pressed="false" data-magnetic><span class="button__label">Hold to brake</span></button>
-              <button class="button button--small" type="button" data-brake-explode aria-pressed="false" data-magnetic><span class="button__label" data-brake-explode-label>Take it apart</span></button>
+              <button class="button button--small button--solid button--hold" type="button" data-brake-hold aria-pressed="false" data-magnetic><svg class="icon icon--brake" data-icon="brake" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.51 6.54A8.5 8.5 0 1 0 17.51 17.46"/><circle cx="11" cy="12" r="2.5"/><rect x="15.5" y="6.5" width="6" height="11" rx="2"/><path class="sym-pad" d="M17.75 9.75v4.5"/></svg><span class="button__label">Hold to brake</span></button>
+              <button class="button button--small" type="button" data-brake-explode aria-pressed="false" data-magnetic><svg class="icon icon--explode" data-icon="explode" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="sym-top" d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path class="sym-low" d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><span class="button__label" data-brake-explode-label>Take it apart</span></button>
             </div>
             <p class="readout readout--meters" data-brake-readout aria-live="off"></p>
             <div class="photos" aria-label="Team Vegam at the event">
@@ -655,7 +667,7 @@
           <p class="panel__more">The camera has risen above the whole workcell. Choose a group and the places where I used it light up on the map.</p>
           <div class="groups" role="group" aria-label="Skill groups" data-skill-groups></div>
           <p class="readout" data-skill-places aria-live="polite">All nine places are on the map. Choose a group to light the ones it was used in.</p>
-          <p class="links"><a href="#skills-list">The full index ↓</a></p>
+          <p class="links"><a href="#skills-list">The full index<svg class="icon icon--s"><use href="#i-arrow-down"/></svg></a></p>
         </article>
       </div>
       <div class="step step--auto" data-cam="skills-list" id="skills-list">
@@ -666,9 +678,9 @@
           </header>
           <div class="index__groups">
             <section class="index__group" data-skill-group aria-labelledby="ix-1">
-              <h3 id="ix-1"><span>01</span>Robot software</h3>
+              <h3 id="ix-1"><span>01</span><svg class="icon icon--group"><use href="#i-chain"/></svg>Robot software</h3>
               <ul>
-                <li data-skill="nav twin track fusion vision now"><span>ROS&nbsp;2 (Humble)</span><small>Studies 01–05 · now</small></li>
+                <li data-skill="nav twin track fusion vision now"><span>ROS&nbsp;2 (Humble)<svg class="icon icon--logo icon--tool"><use href="#i-ros"/></svg></span><small>Studies 01–05 · now</small></li>
                 <li data-skill="nav now"><span>Nav2 · AMCL</span><small>Study 01 · now</small></li>
                 <li data-skill="nav"><span>SLAM</span><small>Study 01</small></li>
                 <li data-skill="track fusion now"><span>Gazebo Fortress</span><small>Studies 02, 03 · now</small></li>
@@ -678,7 +690,7 @@
               </ul>
             </section>
             <section class="index__group" data-skill-group aria-labelledby="ix-2">
-              <h3 id="ix-2"><span>02</span>Control and estimation</h3>
+              <h3 id="ix-2"><span>02</span><svg class="icon icon--group"><use href="#i-loop"/></svg>Control and estimation</h3>
               <ul>
                 <li data-skill="track"><span>MPC · CasADi · IPOPT</span><small>Study 02</small></li>
                 <li data-skill="track vision"><span>Pure pursuit · Stanley · proportional–integral–derivative (PID) control</span><small>Studies 02, 04</small></li>
@@ -688,42 +700,42 @@
               </ul>
             </section>
             <section class="index__group" data-skill-group aria-labelledby="ix-3">
-              <h3 id="ix-3"><span>03</span>Perception</h3>
+              <h3 id="ix-3"><span>03</span><svg class="icon icon--group"><use href="#i-scan-eye"/></svg>Perception</h3>
               <ul>
-                <li data-skill="vision sign"><span>OpenCV · camera calibration</span><small>Study 04 · sign language</small></li>
+                <li data-skill="vision sign"><span>OpenCV · camera calibration<svg class="icon icon--logo icon--tool"><use href="#i-opencv"/></svg></span><small>Study 04 · sign language</small></li>
                 <li data-skill="vision"><span>Bird’s-eye warp · RANSAC fitting</span><small>Study 04</small></li>
                 <li data-skill="vision"><span>Segmentation · contour features</span><small>Study 04</small></li>
-                <li data-skill="sign"><span>MediaPipe hand tracking</span><small>Sign language</small></li>
+                <li data-skill="sign"><span>MediaPipe hand tracking<svg class="icon icon--logo icon--tool"><use href="#i-mediapipe"/></svg></span><small>Sign language</small></li>
                 <li data-skill="nav fusion builds"><span>Laser scanner (LiDAR) · inertial measurement unit (IMU) · ultrasonic sensing</span><small>Studies 01, 03 · road surface</small></li>
               </ul>
             </section>
             <section class="index__group" data-skill-group aria-labelledby="ix-4">
-              <h3 id="ix-4"><span>04</span>Embedded</h3>
+              <h3 id="ix-4"><span>04</span><svg class="icon icon--group"><use href="#i-microchip"/></svg>Embedded</h3>
               <ul>
-                <li data-skill="builds experience"><span>Arduino (Uno, Nano)</span><small>SPIDER-Q · tap · Starfetch</small></li>
-                <li data-skill="builds experience"><span>ESP32</span><small>Humanoid · Starfetch</small></li>
+                <li data-skill="builds experience"><span>Arduino (Uno, Nano)<svg class="icon icon--logo icon--tool"><use href="#i-arduino"/></svg></span><small>SPIDER-Q · tap · Starfetch</small></li>
+                <li data-skill="builds experience"><span>ESP32<svg class="icon icon--logo icon--tool"><use href="#i-espressif"/></svg></span><small>Humanoid · Starfetch</small></li>
                 <li data-skill="builds"><span>AT89C51 (8051 family)</span><small>Road surface</small></li>
-                <li data-skill="sign now"><span>Raspberry Pi · SSH</span><small>Sign language · trolley chassis</small></li>
+                <li data-skill="sign now"><span>Raspberry Pi · SSH<svg class="icon icon--logo icon--tool"><use href="#i-raspberrypi"/></svg></span><small>Sign language · trolley chassis</small></li>
                 <li data-skill="builds"><span>Servomotor power and isolation</span><small>SPIDER-Q</small></li>
               </ul>
             </section>
             <section class="index__group" data-skill-group aria-labelledby="ix-5">
-              <h3 id="ix-5"><span>05</span>Mechanical design and making</h3>
+              <h3 id="ix-5"><span>05</span><svg class="icon icon--group"><use href="#i-projection"/></svg>Mechanical design and making</h3>
               <ul>
                 <li data-skill="experience"><span>SOLIDWORKS</span><small>CESS Dynamics</small></li>
                 <li data-skill="experience"><span>Fusion 360</span><small>CESS Dynamics · Team Odyssey</small></li>
-                <li data-skill="experience"><span>AutoCAD · engineering drawings · geometric dimensioning and tolerancing (GD&amp;T) · design for manufacture and assembly (DFMA)</span><small>CESS Dynamics</small></li>
+                <li data-skill="experience"><span>AutoCAD<svg class="icon icon--logo icon--tool"><use href="#i-autocad"/></svg> · engineering drawings · geometric dimensioning and tolerancing (GD&amp;T) · design for manufacture and assembly (DFMA)</span><small>CESS Dynamics</small></li>
                 <li data-skill="experience"><span>CNC machining · welding</span><small>Robocon</small></li>
                 <li data-skill="experience builds"><span>3D printing</span><small>Robocon · arm build</small></li>
                 <li data-skill="experience"><span>Braking systems</span><small>Team Vegam</small></li>
               </ul>
             </section>
             <section class="index__group" data-skill-group aria-labelledby="ix-6">
-              <h3 id="ix-6"><span>06</span>Languages and tools</h3>
+              <h3 id="ix-6"><span>06</span><svg class="icon icon--group"><use href="#i-code-xml"/></svg>Languages and tools</h3>
               <ul>
-                <li data-skill="nav track vision sign"><span>Python</span><small>Studies 01, 02, 04 · sign language</small></li>
-                <li data-skill="twin"><span>C++</span><small>Study 05</small></li>
-                <li data-skill=""><span>MATLAB · Git</span><small>Coursework · every repository</small></li>
+                <li data-skill="nav track vision sign"><span>Python<svg class="icon icon--logo icon--tool"><use href="#i-python"/></svg></span><small>Studies 01, 02, 04 · sign language</small></li>
+                <li data-skill="twin"><span>C++<svg class="icon icon--logo icon--tool"><use href="#i-cplusplus"/></svg></span><small>Study 05</small></li>
+                <li data-skill=""><span>MATLAB · Git<svg class="icon icon--logo icon--tool"><use href="#i-git"/></svg></span><small>Coursework · every repository</small></li>
               </ul>
             </section>
           </div>
@@ -739,12 +751,12 @@
             <p class="panel__label"><span>08</span>Résumé and achievements</p>
             <h2 class="record__title" id="record-title" data-split="lines">The record, <em>on one page.</em></h2>
             <div class="record__actions">
-              <a class="button button--solid" href="/Shanmukh_Narayana_Chaganti_Resume.pdf" target="_blank" rel="noopener" data-magnetic data-cursor="Open"><span class="button__label">Open the résumé</span><span class="button__icon" aria-hidden="true">↗</span></a>
-              <a class="button" href="/Shanmukh_Narayana_Chaganti_Resume.pdf" download data-magnetic><span class="button__label">Download PDF</span><span class="button__icon" aria-hidden="true">↓</span></a>
+              <a class="button button--solid" href="/Shanmukh_Narayana_Chaganti_Resume.pdf" target="_blank" rel="noopener" data-magnetic data-cursor="Open"><span class="button__label">Open the résumé</span><span class="button__icon" aria-hidden="true"><svg class="icon icon--ne"><use href="#i-arrow-up-right"/></svg></span></a>
+              <a class="button" href="/Shanmukh_Narayana_Chaganti_Resume.pdf" download data-magnetic><span class="button__label">Download PDF</span><span class="button__icon" aria-hidden="true"><svg class="icon icon--s"><use href="#i-download"/></svg></span></a>
             </div>
           </header>
           <section class="podium" aria-labelledby="awards-title">
-            <h3 class="record__label" id="awards-title">Competition results</h3>
+            <h3 class="record__label" id="awards-title"><svg class="icon"><use href="#i-trophy"/></svg>Competition results</h3>
             <ol class="podium__list">
               <li><b class="podium__rank" data-count>31<sup>st</sup></b><span class="podium__what">International Rover Challenge 2026</span><span class="podium__who">Team Odyssey</span></li>
               <li><b class="podium__rank podium__rank--words">National finals</b><span class="podium__what">ABU Robocon 2025</span><span class="podium__who">Amrita Robotics</span></li>
@@ -754,7 +766,7 @@
           </section>
           <div class="record__columns">
             <section class="ledger" aria-labelledby="education-title">
-              <h3 class="record__label" id="education-title">Education</h3>
+              <h3 class="record__label" id="education-title"><svg class="icon"><use href="#i-graduation-cap"/></svg>Education</h3>
               <ul>
                 <li><b>B.Tech, Mechanical Engineering</b><span>Robotics and AI · Amrita Vishwa Vidyapeetham, Bengaluru · 2023 – present</span></li>
                 <li><b>Intermediate · 92.9&nbsp;%</b><span>Mathematics, Physics and Chemistry · Sri Chaitanya Junior College, Vijayawada · 2023</span></li>
@@ -762,7 +774,7 @@
               </ul>
             </section>
             <section class="ledger" aria-labelledby="certificates-title">
-              <h3 class="record__label" id="certificates-title">Certificates and languages</h3>
+              <h3 class="record__label" id="certificates-title"><svg class="icon"><use href="#i-award"/></svg>Certificates and languages</h3>
               <ul>
                 <li><b>Design Practices for Intelligent Product Design</b><span>National Programme on Technology Enhanced Learning (NPTEL), 2026</span></li>
                 <li><b>Robotics</b><span>NPTEL · Indian Institute of Technology (IIT) Kharagpur</span></li>
@@ -784,15 +796,15 @@
           <h2 class="contact__title" id="contact-title" data-split="lines">I’m looking for robotics and mechanical design roles. <em>Write to me.</em></h2>
           <p class="contact__mail"><a href="mailto:shanmukhnarayanachaganti@gmail.com" data-magnetic data-cursor="Write">shanmukhnarayanachaganti<wbr>@gmail.com</a></p>
           <ul class="contact__links">
-            <li><a class="button" href="https://www.linkedin.com/in/shanmukhnarayanachaganti/" rel="me" data-magnetic data-cursor="Open"><span class="button__label">LinkedIn</span><span class="button__icon" aria-hidden="true">↗</span></a></li>
-            <li><a class="button" href="https://github.com/Shannu2555" rel="me" data-magnetic data-cursor="Open"><span class="button__label">GitHub</span><span class="button__icon" aria-hidden="true">↗</span></a></li>
-            <li><a class="button" href="/Shanmukh_Narayana_Chaganti_Resume.pdf" target="_blank" rel="noopener" data-magnetic data-cursor="Open"><span class="button__label">Résumé</span><span class="button__icon" aria-hidden="true">↗</span></a></li>
+            <li><a class="button" href="https://www.linkedin.com/in/shanmukhnarayanachaganti/" rel="me" data-magnetic data-cursor="Open"><svg class="icon icon--logo"><use href="#i-linkedin"/></svg><span class="button__label">LinkedIn</span><span class="button__icon" aria-hidden="true"><svg class="icon icon--ne"><use href="#i-arrow-up-right"/></svg></span></a></li>
+            <li><a class="button" href="https://github.com/Shannu2555" rel="me" data-magnetic data-cursor="Open"><svg class="icon icon--logo"><use href="#i-github"/></svg><span class="button__label">GitHub</span><span class="button__icon" aria-hidden="true"><svg class="icon icon--ne"><use href="#i-arrow-up-right"/></svg></span></a></li>
+            <li><a class="button" href="/Shanmukh_Narayana_Chaganti_Resume.pdf" target="_blank" rel="noopener" data-magnetic data-cursor="Open"><svg class="icon"><use href="#i-file-text"/></svg><span class="button__label">Résumé</span><span class="button__icon" aria-hidden="true"><svg class="icon icon--ne"><use href="#i-arrow-up-right"/></svg></span></a></li>
           </ul>
           <p class="contact__where">Shanmukh Narayana Chaganti · Bengaluru, India</p>
         </div>
       </div>
       <footer class="colophon">
-        <p>Every number on this page comes from the repositories linked beside it, and the studies replay those recorded runs. Three models are illustrations and say so: the spraying drone, the rover and the kart brake — on the rover, the part types I designed are marked. The digital-twin figure illustrates a method. The myCobot 280 Pi is built from Elephant Robotics’ published 3D model of the product, placed on the joint chain and limits of their open robot description, used under the three-clause Berkeley Software Distribution (BSD) licence (<a href="/models/LICENSE-mycobot_ros.txt">licence text</a>). The ABB IRB 2400 geometry comes from the ROS-Industrial support package, used under the Apache License 2.0 (<a href="/models/LICENSE-ros-industrial-abb.txt">licence text</a>).</p>
+        <p>Every number on this page comes from the repositories linked beside it, and the studies replay those recorded runs. Three models are illustrations and say so: the spraying drone, the rover and the kart brake — on the rover, the part types I designed are marked. The digital-twin figure illustrates a method. The myCobot 280 Pi is built from Elephant Robotics’ published 3D model of the product, placed on the joint chain and limits of their open robot description, used under the three-clause Berkeley Software Distribution (BSD) licence (<a href="/models/LICENSE-mycobot_ros.txt">licence text</a>). The ABB IRB 2400 geometry comes from the ROS-Industrial support package, used under the Apache License 2.0 (<a href="/models/LICENSE-ros-industrial-abb.txt">licence text</a>). Line icons are from Lucide, used under the Internet Systems Consortium (ISC) licence (<a href="/licenses/lucide.txt">licence text</a>); technology logos are from Simple Icons and belong to their owners. The mark and the engineering symbols were drawn for this site.</p>
         <p>Set in Archivo, Newsreader and Martian Mono · built with three.js, GSAP and Lenis · © 2026 Shanmukh Narayana Chaganti</p>
       </footer>
     </section>
@@ -803,7 +815,7 @@
     <div class="drive__top">
       <p class="drive__title" id="drive-title"><span class="pulse" aria-hidden="true"></span>Driving the rover</p>
       <p class="drive__keys"><span class="drive__fine">W A S D or arrow keys</span><span class="drive__touch">Drag the stick</span> · the suspension is solved live</p>
-      <button class="button button--small" type="button" data-drive-exit data-magnetic><span class="button__label">Back to the page</span><span class="button__icon" aria-hidden="true">Esc</span></button>
+      <button class="button button--small" type="button" data-drive-exit data-magnetic><span class="button__label">Back to the page</span><kbd class="button__key" aria-hidden="true">Esc</kbd></button>
     </div>
     <p class="drive__readout" data-drive-readout aria-live="off"></p>
     <div class="drive__stick" data-drive-stick aria-hidden="true"><span class="drive__knob" data-drive-knob></span></div>
@@ -819,11 +831,11 @@
         <h3 class="sheet__title" id="sheet-title" data-sheet-title></h3>
         <div class="sheet__body" data-sheet-body></div>
         <div class="sheet__nav">
-          <button class="button button--small" type="button" data-sheet-prev data-magnetic><span class="button__icon" aria-hidden="true">←</span><span class="button__label">Previous</span></button>
-          <button class="button button--small" type="button" data-sheet-next data-magnetic><span class="button__label">Next</span><span class="button__icon" aria-hidden="true">→</span></button>
+          <button class="button button--small" type="button" data-sheet-prev data-magnetic><span class="button__icon" aria-hidden="true"><svg class="icon icon--w"><use href="#i-arrow-left"/></svg></span><span class="button__label">Previous</span></button>
+          <button class="button button--small" type="button" data-sheet-next data-magnetic><span class="button__label">Next</span><span class="button__icon" aria-hidden="true"><svg class="icon icon--e"><use href="#i-arrow-right"/></svg></span></button>
         </div>
       </div>
-      <button class="sheet__close" type="button" data-sheet-close aria-label="Close">×</button>
+      <button class="sheet__close" type="button" data-sheet-close aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
     </article>
   </div>
 </body>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <title>Brand assets — Shanmukh Narayana Chaganti</title>
+  <!-- Rendered by tools/brand/render-brand.mjs through the dev server; not part of the site build. -->
+  <style>
+    :root {
+      --porcelain: #e9e6e0;
+      --porcelain-hi: #f7f5f1;
+      --ink: #121418;
+      --ink-3: #6b7078;
+      --signal: #ff4b1f;
+      --signal-ink: #c8310e;
+      --sans: "Archivo Variable", sans-serif;
+      --serif: "Newsreader Variable", serif;
+      --mono: "Martian Mono Variable", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body { background: #888; padding: 40px; display: grid; gap: 40px; justify-items: start; font-family: var(--sans); color: var(--ink); }
+    .mark { display: block; overflow: visible; }
+    .mark__cross { fill: none; stroke: var(--cross, var(--ink)); stroke-width: 3.2; }
+    .mark__ring { fill: none; stroke: var(--signal); stroke-width: 3.6; }
+
+    /* social card, 1200 × 630 */
+    #og { position: relative; width: 1200px; height: 630px; overflow: hidden; background: var(--porcelain) center / cover no-repeat; }
+    #og .copy { position: absolute; left: 64px; top: 58px; width: 640px; }
+    #og .kicker { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: #393d44; }
+    #og .name { margin-top: 30px; font-size: 76px; line-height: 0.96; font-weight: 300; font-stretch: 125%; letter-spacing: -0.02em; text-transform: uppercase; }
+    #og .name b { font-weight: 700; }
+    #og .name span { display: block; }
+    #og .name span:nth-child(2) { padding-left: 0.42em; }
+    #og .claim { margin-top: 30px; font-family: var(--serif); font-size: 36px; line-height: 1.12; font-weight: 340; letter-spacing: -0.01em; }
+    #og .claim em { color: var(--signal-ink); }
+    #og .url { position: absolute; left: 64px; bottom: 48px; font-family: var(--mono); font-size: 14px; letter-spacing: 0.08em; color: #393d44; }
+
+    /* horizontal lockup for the résumé and documents */
+    .lockup { display: inline-flex; align-items: center; gap: 0.62em; padding: 0.6em 0.8em; font-size: 40px; font-weight: 640; font-stretch: 114%; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+    .lockup .mark { width: 1.35em; height: 1.35em; }
+    #lockup-dark { color: #f3f1ec; --cross: #f3f1ec; }
+
+    /* brand sheet */
+    #sheet { width: 1600px; height: 860px; padding: 72px 80px; background: var(--porcelain-hi); display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; }
+    #sheet h2 { font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 18px; }
+    #sheet .hero-mark { position: relative; width: 520px; height: 520px; background:
+        repeating-linear-gradient(0deg, transparent 0 51px, rgba(18, 20, 24, 0.07) 51px 52px),
+        repeating-linear-gradient(90deg, transparent 0 51px, rgba(18, 20, 24, 0.07) 51px 52px); }
+    #sheet .hero-mark .mark { position: absolute; inset: 52px; width: 416px; height: 416px; }
+    #sheet .note { margin-top: 22px; max-width: 520px; font-size: 18px; line-height: 1.5; color: #393d44; }
+    #sheet .note em { font-family: var(--serif); font-size: 21px; color: var(--signal-ink); }
+    #sheet .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 44px; }
+    #sheet .swatch { border: 1px solid rgba(18, 20, 24, 0.12); border-radius: 10px; overflow: hidden; background: #fff; }
+    #sheet .swatch i { display: block; height: 92px; }
+    #sheet .swatch p { padding: 12px 14px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; line-height: 1.6; }
+    #sheet .sizes { display: flex; align-items: flex-end; gap: 34px; margin-bottom: 44px; }
+    #sheet .sizes figure { display: grid; justify-items: center; gap: 10px; font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+    #sheet .type p { margin-bottom: 14px; }
+    #sheet .type .a { font-size: 30px; font-weight: 640; font-stretch: 114%; letter-spacing: 0.08em; text-transform: uppercase; }
+    #sheet .type .b { font-family: var(--serif); font-size: 30px; font-style: italic; color: var(--signal-ink); }
+    #sheet .type .c { font-family: var(--mono); font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+    #sheet .dark { display: flex; align-items: center; gap: 18px; margin-top: 30px; padding: 22px 26px; border-radius: 12px; background: var(--ink); color: #f3f1ec; --cross: #f3f1ec; font-size: 22px; font-weight: 640; font-stretch: 114%; letter-spacing: 0.08em; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <section id="og">
+    <div class="copy">
+      <p class="kicker"><svg class="mark" data-mark width="26" height="26"></svg>Robotics and mechanical design · Bengaluru</p>
+      <h1 class="name"><span>Shanmukh</span><span>Narayana</span><span><b>Chaganti</b></span></h1>
+      <p class="claim">I build robots, then check<br><em>where they actually stopped.</em></p>
+    </div>
+    <p class="url">shanmukhnarayanachaganti.pages.dev</p>
+  </section>
+
+  <div id="lockup" class="lockup"><svg class="mark" data-mark></svg>Shanmukh Narayana Chaganti</div>
+  <div id="lockup-dark" class="lockup"><svg class="mark" data-mark></svg>Shanmukh Narayana Chaganti</div>
+
+  <section id="sheet">
+    <div>
+      <h2>The mark</h2>
+      <div class="hero-mark"><svg class="mark" data-mark></svg></div>
+      <p class="note">A registration cross, where the robot was told to stop, and a vermilion ring, where it <em>actually stopped</em> — offset by the measured error. Keep clear space of one ring radius around it. Printed or still, the ring always sits offset; it settles onto the cross only as an interaction on the site.</p>
+    </div>
+    <div>
+      <h2>Colour</h2>
+      <div class="swatches">
+        <div class="swatch"><i style="background:#121418"></i><p>Ink<br>#121418</p></div>
+        <div class="swatch"><i style="background:#ff4b1f"></i><p>Signal<br>#FF4B1F</p></div>
+        <div class="swatch"><i style="background:#c8310e"></i><p>Signal ink<br>#C8310E</p></div>
+        <div class="swatch"><i style="background:#e9e6e0"></i><p>Porcelain<br>#E9E6E0</p></div>
+      </div>
+      <h2>Sizes</h2>
+      <div class="sizes">
+        <figure><svg class="mark" data-mark width="16" height="16"></svg>16 px</figure>
+        <figure><svg class="mark" data-mark width="24" height="24"></svg>24 px</figure>
+        <figure><svg class="mark" data-mark width="48" height="48"></svg>48 px</figure>
+        <figure><svg class="mark" data-mark width="96" height="96"></svg>96 px</figure>
+      </div>
+      <h2>Type</h2>
+      <div class="type">
+        <p class="a">Archivo, wide</p>
+        <p class="b">Newsreader, italic</p>
+        <p class="c">Martian Mono, labels</p>
+      </div>
+      <div class="dark"><svg class="mark" data-mark width="30" height="30"></svg>Shanmukh Narayana Chaganti</div>
+    </div>
+  </section>
+
+  <script type="module">
+    import "@fontsource-variable/archivo/wdth.css";
+    import "@fontsource-variable/newsreader/opsz.css";
+    import "@fontsource-variable/newsreader/opsz-italic.css";
+    import "@fontsource-variable/martian-mono/wdth.css";
+    import { MARK } from "../icons/symbols.mjs";
+
+    for (const svg of document.querySelectorAll("[data-mark]")) {
+      svg.setAttribute("viewBox", MARK.viewBox);
+      svg.innerHTML = MARK.body;
+    }
+    const scene = new URLSearchParams(location.search).get("scene");
+    if (scene) document.querySelector("#og").style.backgroundImage = `url(${scene})`;
+    await document.fonts.ready;
+    window.brandReady = true;
+  </script>
+</body>
+</html>

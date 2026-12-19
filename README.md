@@ -31,6 +31,8 @@ whole workcell to its end at dusk.
 - `src/world/choreography.js` — where each place stands, the camera for each step (desktop and phone), the light for each chapter.
 - `src/world/stations/*.js` — one module per place (`arm`, `drone`, `sign`, `nav`, `rover`, `brake`, …). `legacy.js` runs the recorded-data figures in `src/scenes/` inside the shared world.
 - `tools/cad/` — the conversion pipelines for the two real robots: the myCobot 280 Pi STEP file and the IRB 2400 meshes, to compressed glTF.
+- `tools/icons/` — the icon system: Lucide line icons (ISC), technology logos from Simple Icons (CC0), and the engineering symbols and mark drawn for this site; `build-icons.mjs` writes them into the HTML as static SVG.
+- `tools/brand/` — the mark (a registration cross and the ring where the robot actually stopped) and `render-brand.mjs`, which renders the favicons, app icons, social card and a brand kit for documents.
 - `src/lost.js` and `404.html` — the not-found page.
 - `tools/build_data.py` — rebuilds `public/data/*.json` from the study repositories.
 

@@ -1,23 +1,34 @@
 // Small pointer interactions shared by the whole page:
-// magnetic buttons that lean toward the pointer, and glass panels that tilt in 3D with a
-// specular highlight following the pointer across their surface.
+// magnetic buttons that lean toward the pointer (a mark inside one also tips toward it in 3D),
+// and build plates that tilt in 3D with the pointer across their surface.
 
 const finePointer = () => window.matchMedia("(pointer: fine)").matches;
+const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
 export function bindMagnetic(root = document, { reduced = false } = {}) {
   if (reduced || !finePointer()) return;
   root.querySelectorAll("[data-magnetic]").forEach((el) => {
     const strength = el.classList.contains("hud__link") || el.classList.contains("hud__map") ? 0.22 : 0.32;
+    const mark = el.querySelector(":scope > .mark");
     const move = (event) => {
       const rect = el.getBoundingClientRect();
       const dx = event.clientX - (rect.left + rect.width / 2);
       const dy = event.clientY - (rect.top + rect.height / 2);
       el.style.setProperty("--tx", `${(dx * strength).toFixed(2)}px`);
       el.style.setProperty("--ty", `${(dy * strength).toFixed(2)}px`);
+      if (mark) {
+        const box = mark.getBoundingClientRect();
+        const mx = clamp((event.clientX - (box.left + box.width / 2)) / 48, -1, 1);
+        const my = clamp((event.clientY - (box.top + box.height / 2)) / 48, -1, 1);
+        mark.style.setProperty("--tilt-y", `${(mx * 28).toFixed(1)}deg`);
+        mark.style.setProperty("--tilt-x", `${(-my * 28).toFixed(1)}deg`);
+      }
     };
     const reset = () => {
       el.style.setProperty("--tx", "0px");
       el.style.setProperty("--ty", "0px");
+      mark?.style.setProperty("--tilt-x", "0deg");
+      mark?.style.setProperty("--tilt-y", "0deg");
     };
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerleave", reset);

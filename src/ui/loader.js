@@ -1,5 +1,6 @@
-// The opening screen: a vermilion line that grows with real loading progress (fonts, the
-// environment light, the first models), then lifts away with a curved, wave-like edge.
+﻿// The opening screen: a vermilion line that grows with real loading progress (fonts, the
+// environment light, the first models), and the mark whose ring is drawn by the same progress as
+// it travels in toward the cross, settles where it stopped, then lifts away with a curved edge.
 import { gsap } from "gsap";
 
 export class Loader {
@@ -10,6 +11,7 @@ export class Loader {
     this.spot = root?.querySelector("[data-loader-spot]");
     this.pct = root?.querySelector("[data-loader-pct]");
     this.label = root?.querySelector("[data-loader-task]");
+    this.mark = root?.querySelector("[data-loader-mark]");
     this.tasks = [];
     this.shown = 0;
     this.target = 0;
@@ -51,6 +53,7 @@ export class Loader {
     if (this.line) this.line.style.transform = `scaleX(${p.toFixed(4)})`;
     if (this.spot) this.spot.style.left = `${(p * 100).toFixed(2)}%`;
     if (this.pct) this.pct.textContent = String(Math.round(p * 100));
+    if (this.mark) this.mark.style.setProperty("--p", p.toFixed(4));
   }
 
   async finish() {
@@ -63,11 +66,15 @@ export class Loader {
       check();
     });
     gsap.ticker.remove(this.tick);
+    if (this.mark) this.mark.style.setProperty("--p", "1");
     document.body.classList.remove("is-loading");
     if (!this.root) return;
     if (this.reduced) {
       await gsap.to(this.root, { opacity: 0, duration: 0.25 });
     } else {
+      // the ring settles where it stopped before the screen lifts
+      this.mark?.classList.add("is-settled");
+      await new Promise((resolve) => setTimeout(resolve, 220));
       const frame = this.root.querySelector(".loader__frame");
       await gsap
         .timeline()

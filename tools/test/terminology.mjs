@@ -41,6 +41,7 @@ const TERMS = {
   "NPTEL": /National Programme on Technology Enhanced Learning \(NPTEL\)/i,
   "IIT": /Indian Institute of Technology \(IIT\)/i,
   "BSD": /Berkeley Software Distribution \(BSD\)/i,
+  "ISC": /Internet Systems Consortium \(ISC\)/i,
 };
 // names, products and universally understood forms that need no introduction
 const KNOWN = new Set(["3D", "2D", "PDF", "SOLIDWORKS", "CESS", "SPIDER-Q", "ESP32", "AT89C51", "MATLAB", "OK", "UNION", "RPM", "C++", "GSAP", "II", "I", "ROS", "ABB", "IRB"]);

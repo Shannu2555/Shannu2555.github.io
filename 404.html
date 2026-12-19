@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en-IN">
 <head>
   <meta charset="utf-8">
@@ -6,17 +6,20 @@
   <title>Localisation lost — Shanmukh Narayana Chaganti</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#E9E6E0">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <script type="module" src="/src/lost.js"></script>
 </head>
 <body class="lost">
   <canvas class="lost__world" data-lost-world aria-hidden="true"></canvas>
   <main class="lost__card">
-    <p class="lost__kicker"><span class="glyph" aria-hidden="true"></span>Error 404 · page not found</p>
+    <p class="lost__kicker"><svg class="mark mark--kicker" data-icon="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="mark__cross" d="M24 5V43M5 24H43"/><g class="mark__travel"><circle class="mark__ring" cx="28.5" cy="28.5" r="12" pathLength="1"/></g></svg>Error 404 · page not found</p>
     <h1 class="lost__title">Localisation <em>lost.</em></h1>
     <p class="lost__text">This address isn’t on the map. The particles below are guesses about where you are — move your pointer and they converge, the way a particle filter settles when the robot finally sees a landmark.</p>
     <p class="lost__actions">
-      <a class="button button--solid" href="/"><span class="button__label">Return to the workcell</span><span class="button__icon" aria-hidden="true">→</span></a>
+      <a class="button button--solid" href="/"><span class="button__label">Return to the workcell</span><span class="button__icon" aria-hidden="true"><svg class="icon icon--e" data-icon="arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span></a>
       <a class="button" href="/#contact"><span class="button__label">Contact</span></a>
     </p>
     <p class="lost__readout" data-lost-readout aria-live="polite">Particles spread · confidence 0&nbsp;%</p>
