@@ -41,13 +41,12 @@ function forward(q, outPos, outAxis) {
 
 const fp = new THREE.Vector3();
 const fa = new THREE.Vector3();
-const fp2 = new THREE.Vector3();
-const fa2 = new THREE.Vector3();
+const tilt = new THREE.Vector3();
 const DOWN = new THREE.Vector3(0, 0, -1);
 
 function errorVector(q, target, out) {
   forward(q, fp, fa);
-  const c = fa.clone().cross(DOWN);
+  const c = tilt.crossVectors(fa, DOWN);
   out[0] = (target.x - fp.x) * 30;
   out[1] = (target.y - fp.y) * 30;
   out[2] = (target.z - fp.z) * 30;
@@ -129,7 +128,7 @@ function terminalCanvas() {
 
 // ------------------------------------------------------------------ station
 export async function create(ctx, station) {
-  const { mats, tags, renderer, quality, reduced, pointer } = ctx;
+  const { mats, tags, renderer, quality, reduced } = ctx;
   const group = new THREE.Group();
   group.position.copy(station.center);
 
@@ -444,11 +443,6 @@ export async function create(ctx, station) {
 
   // ---------------------------------------------------------------- the program: spell a word, dot by dot
   const q = new Array(6).fill(0);
-  const ready = (() => {
-    const target = new THREE.Vector3();
-    const local = (world, out) => out.copy(world).sub(robotBase).applyAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2);
-    return { target, local };
-  })();
   const toBase = (world, out) => {
     // desk frame (y up) -> robot base frame (z up): x stays, y_base = -z_desk, z_base = y_desk
     out.set(world.x - robotBase.x, -(world.z - robotBase.z), world.y - robotBase.y);

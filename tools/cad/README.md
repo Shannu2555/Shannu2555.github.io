@@ -39,7 +39,12 @@ page's inverse kinematics use are the ones in that package's URDF.
 ```
 # copy abb_irb2400_support/meshes/irb2400/visual/*.dae into tools/cad/irb2400/meshes/
 cd tools/cad/irb2400
-npm i --no-save @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions meshoptimizer
+npm i --no-save three-mesh-bvh @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions meshoptimizer
 node convert-irb.mjs   # one node per URDF link, link frames kept (z up, metres), normals creased at 35°
+node bake-irb.mjs      # tessellate to 40 mm edges, bake per-link ambient occlusion into COLOR_0
 node pack-irb.mjs      # quantised + meshopt → abb_irb2400.glb (copy into public/models)
 ```
+
+The occlusion is baked per link (48 cosine-weighted rays per vertex against the link's own
+surfaces, 60 mm range), so it stays correct in every pose and costs nothing at run time. The page
+uses no screen-space occlusion: it was tried and rejected for grain and haloes.

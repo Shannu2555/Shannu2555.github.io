@@ -497,7 +497,9 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     const factory = STATION_MODULES[station.id];
     station.promise = (factory ? factory() : Promise.reject(new Error("no module")))
       .then((module) => module.create(context, station))
-      .then((instance) => {
+      .then(async (instance) => {
+        // compile its shaders in the background before it is first drawn, so it appears without a stall
+        if (instance.group) await renderer.compileAsync(instance.group, camera, scene).catch(() => {});
         station.instance = instance;
         if (instance.group) scene.add(instance.group);
         station.status = "ready";
@@ -585,13 +587,6 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
   rig.fov = rig.tFov;
   rig.shift.copy(rig.tShift);
 
-  // ---------------------------------------------------------------- post-processing (high tier: ambient occlusion)
-  let post = null;
-  if (quality.tier === "high" && !new URLSearchParams(location.search).has("nopost")) {
-    const { createPost } = await import("./post.js");
-    post = createPost(renderer, scene, camera, window.innerWidth, window.innerHeight);
-  }
-
   // ---------------------------------------------------------------- size
   let width = 0;
   let height = 0;
@@ -603,7 +598,6 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     width = w;
     height = h;
     renderer.setSize(w, h, false);
-    post?.setSize(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     applyJourney(journey.state);
@@ -621,14 +615,12 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     if (perf.ema > 24 && perf.dpr > 0.75) {
       perf.dpr = Math.max(0.75, perf.dpr - 0.25);
       renderer.setPixelRatio(perf.dpr);
-      post?.setPixelRatio(perf.dpr);
       perf.stableFor = 0;
     } else if (perf.ema < 12.5 && perf.dpr < quality.dprCap) {
       perf.stableFor += 1;
       if (perf.stableFor >= 3) {
         perf.dpr = Math.min(quality.dprCap, perf.dpr + 0.25);
         renderer.setPixelRatio(perf.dpr);
-        post?.setPixelRatio(perf.dpr);
         perf.stableFor = 0;
       }
     }
@@ -835,8 +827,7 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     for (const station of stations) {
       if (station.focus > 0.5 && station.instance?.render && station.instance.render(renderer, scene, camera, width, height)) return;
     }
-    if (post) post.render(dt, camera.position.distanceTo(rig.look), perf.ema);
-    else renderer.render(scene, camera);
+    renderer.render(scene, camera);
   };
   gsap.ticker.add(frame);
 

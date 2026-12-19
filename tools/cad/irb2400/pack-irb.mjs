@@ -1,4 +1,4 @@
-// Quantises and meshopt-compresses irb2400_raw.glb into abb_irb2400.glb (copy into public/models).
+﻿// Quantises and meshopt-compresses irb2400_baked.glb into abb_irb2400.glb (copy into public/models).
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { NodeIO } from "@gltf-transform/core";
@@ -16,7 +16,7 @@ const io = new NodeIO()
     "meshopt.encoder": MeshoptEncoder,
     "meshopt.decoder": MeshoptDecoder,
   });
-const document = await io.read(join(here, "irb2400_raw.glb"));
+const document = await io.read(join(here, "irb2400_baked.glb"));
 document
   .createExtension(EXTMeshoptCompression)
   .setRequired(true)

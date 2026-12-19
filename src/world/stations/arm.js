@@ -5,7 +5,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import { shadows } from "../materials.js";
+import { shadows, microSurface } from "../materials.js";
 
 // kinematics from the IRB 2400 URDF (abb_irb2400_support), metres
 const H1 = 0.615; // robot base to axis 2
@@ -110,7 +110,7 @@ function solve(wrist, dir, current, out) {
 
 // ------------------------------------------------------------------ station
 export async function create(ctx, station) {
-  const { mats, tags, pointer, rayToFloor, reduced } = ctx;
+  const { mats, tags, pointer, rayToFloor, reduced, quality } = ctx;
   const group = new THREE.Group();
   group.position.copy(station.center);
 
@@ -149,8 +149,11 @@ export async function create(ctx, station) {
     g.rotateX(-Math.PI / 2); // URDF z up → scene y up
     geometry[node.name] = g;
   });
-  // ABB graphite white: the shared two-coat industrial finish (satin under a clear coat on mid and high tiers)
-  const paint = mats.porcelain;
+  // ABB graphite white: the shared two-coat industrial finish (satin under a clear coat on mid and
+  // high tiers), multiplied by the ambient occlusion baked into each link's vertices
+  const paint = mats.porcelain.clone();
+  paint.vertexColors = true;
+  if (quality.tier === "high") microSurface(paint, { scale: 650, strength: 0.03, key: "paint" });
   const linkMesh = (name, material = paint) => {
     const m = new THREE.Mesh(geometry[name] || new THREE.BufferGeometry(), material);
     m.castShadow = true;

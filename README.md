@@ -27,7 +27,7 @@ whole workcell to its end at dusk.
 - `src/ui/text.js` — reveals: masked line splits, side-aware panel wipes, ruled rows, image shutters, drawn diagrams, counting numbers.
 - `src/ui/reel.js` — pinned horizontal gallery and the Flip sheet. `src/ui/hero-type.js` — variable-font proximity type.
 - `src/world/world.js` — the single WebGL renderer: quality tiers, adaptive resolution, sky, floor, the self-drawing line, map pins, callouts, lazy loading of each place, and camera tracking/override hooks for moving machines.
-- `src/world/studio.js` — the procedural studio cyclorama used as the environment map. `src/world/post.js` — ambient occlusion on the high tier, only while frame times leave headroom (`?nopost` turns it off).
+- `src/world/studio.js` — the procedural studio cyclorama used as the environment map. Ambient occlusion is baked into the two real robots' vertex colours offline (valid in every pose, free at run time); there is no screen-space occlusion pass.
 - `src/world/choreography.js` — where each place stands, the camera for each step (desktop and phone), the light for each chapter.
 - `src/world/stations/*.js` — one module per place (`arm`, `drone`, `sign`, `nav`, `rover`, `brake`, …). `legacy.js` runs the recorded-data figures in `src/scenes/` inside the shared world.
 - `tools/cad/` — the conversion pipelines for the two real robots: the myCobot 280 Pi STEP file and the IRB 2400 meshes, to compressed glTF.
