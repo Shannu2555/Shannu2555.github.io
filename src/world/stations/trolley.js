@@ -166,7 +166,7 @@ export function create(ctx, station) {
 
   const trolley = trolleyModel(mats);
   group.add(trolley);
-  const statusTag = tags.add({ title: "Works in simulation", note: "Gazebo, Navigation 2, pre-loaded store map", side: "left", object: (() => {
+  const statusTag = tags.add({ title: "Works in simulation", note: "Gazebo, Nav2, pre-loaded store map", side: "left", object: (() => {
     const o = new THREE.Object3D();
     o.position.set(0, 1.35, 0);
     trolley.add(o);

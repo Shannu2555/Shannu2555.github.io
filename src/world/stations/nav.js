@@ -129,7 +129,7 @@ export async function create(ctx, station) {
   }
   const describe = (name) => {
     const m = data.runs[name].metrics;
-    return `${name === "default" ? "Stock parameters" : "My tuning"} · mean ${m.final_err_mean_cm.toFixed(1)} centimetres · ${m.within_10cm} of 20 within 10 centimetres · route ${(m.total_time_s / 60).toFixed(1)} minutes`;
+    return `${name === "default" ? "Stock parameters" : "My tuning"} · mean ${m.final_err_mean_cm.toFixed(1)} cm · ${m.within_10cm} of 20 within 10 cm · route ${(m.total_time_s / 60).toFixed(1)} min`;
   };
   if (readout) readout.textContent = describe(config);
   control?.addEventListener("click", (event) => {
@@ -187,7 +187,7 @@ export async function create(ctx, station) {
       const g = goals[reached];
       tourTag.position.set(g.sx, 0.45, -g.sy);
       model.group.localToWorld(tourTag.position);
-      tags.set(tourTag, { title: `Goal ${String(g.n).padStart(2, "0")} · ${(g.err * 100).toFixed(1)} centimetres`, note: "Navigation 2 reported success" });
+      tags.set(tourTag, { title: `Goal ${String(g.n).padStart(2, "0")} · ${(g.err * 100).toFixed(1)} cm`, note: "Nav2 reported success" });
       return true;
     }
     return false;
@@ -260,12 +260,12 @@ export async function create(ctx, station) {
         const g = runs[config][hovered];
         local.set(item.holder.position.x, item.current.err * STEM_SCALE + 0.12, item.holder.position.z);
         hoverTag.position.copy(model.group.localToWorld(local));
-        tags.set(hoverTag, { title: `Goal ${String(g.n).padStart(2, "0")} · ${(g.err * 100).toFixed(1)} centimetres`, note: "Navigation 2 reported success" });
+        tags.set(hoverTag, { title: `Goal ${String(g.n).padStart(2, "0")} · ${(g.err * 100).toFixed(1)} cm`, note: "Nav2 reported success" });
       }
       tags.show(hoverTag, focusShow && hovered >= 0);
       local.set(worst.holder.position.x, worst.current.err * STEM_SCALE + 0.1, worst.holder.position.z);
       worstTag.position.copy(model.group.localToWorld(local));
-      tags.set(worstTag, { title: `${(worst.current.err * 100).toFixed(1)} centimetres`, note: "worst stop" });
+      tags.set(worstTag, { title: `${(worst.current.err * 100).toFixed(1)} cm`, note: "worst stop" });
       tags.show(worstTag, focusShow && hovered < 0);
       tags.show(tourTag, showTour && st.focus > 0.6 && hovered < 0);
       instance.wantsAim = hovered >= 0;

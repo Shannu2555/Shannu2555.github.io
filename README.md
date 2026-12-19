@@ -2,31 +2,34 @@
 
 Live site: **https://shanmukhnarayanachaganti.pages.dev/**
 
-One continuous three-dimensional scene behind the whole page. A vermilion line runs through every
-chapter; scrolling moves a single camera along it, from an industrial arm solving inverse
-kinematics, to a laboratory desk with a myCobot 280 Pi, across five robot studies replayed from
-recorded data, past the builds and the teams, and up over the whole workcell to its end at dusk.
+One continuous 3D scene behind the whole page. A vermilion line runs through every chapter;
+scrolling moves a single camera along it — from an industrial arm solving inverse kinematics,
+past a spraying drone that comes apart in the air, to a laboratory desk with a myCobot 280 Pi,
+across five robot studies replayed from recorded data, through a reel of hand-built prototypes,
+into a rock garden with a drivable rocker-bogie rover and a kart brake on a stand, and up over the
+whole workcell to its end at dusk.
 
 | Place | What it shows | Source |
 |---|---|---|
-| Arrival | A representative six-axis industrial arm, modelled for the site: closed-form inverse kinematics (spherical wrist), joint dynamics, a laser tool that lands where you point, and an exploded view with engineering callouts | modelled here; labelled as an illustration |
-| Laboratory desk | The sign-language-to-Braille project: the myCobot 280 Pi from the manufacturer's robot description, pressing Braille dots with numerical inverse kinematics on the published joint limits; a monitor showing the same motion in a PyBullet-style view; a draggable split between simulation and hardware | geometry: [elephantrobotics/mycobot_ros](https://github.com/elephantrobotics/mycobot_ros) (three-clause Berkeley Software Distribution licence, see `public/models/LICENSE-mycobot_ros.txt`) |
-| Study 01 | Warehouse map growing from the recorded mapping run, the 20-goal route, true stopping error for stock and tuned Navigation 2 | [ros2-amr-slam-nav2](https://github.com/Shannu2555/ros2-amr-slam-nav2) |
-| Study 02 | Cross-track error of nonlinear model predictive control and pure pursuit | [ros2-nmpc-diffdrive](https://github.com/Shannu2555/ros2-nmpc-diffdrive) |
-| Study 03 | Ground truth, wheel odometry and the extended Kalman filter as a space-time tower | [ros2-ekf-sensor-fusion](https://github.com/Shannu2555/ros2-ekf-sensor-fusion) |
-| Study 04 | Recorded laps of the camera line follower under the difficult-light field | [opencv-line-follower](https://github.com/Shannu2555/opencv-line-follower) |
-| Study 05 | Illustration of the digital-twin monitoring method (not trial data) | — |
-| Now, builds, experience, skills, record, contact | The trolley mission, light boxes, milestone pylons, a map with pins for every skill, and the line closing into the crosshair mark | — |
+| Arrival | Representative six-axis industrial arm: closed-form inverse kinematics (spherical wrist), joint dynamics, a laser tool that lands where you point, exploded view with callouts | modelled here; labelled as an illustration |
+| Systems | Agricultural spraying hexacopter over a crop field: twisted folding propellers, tank, pump, nozzles, spray; flies the row with the scroll, then separates into labelled subsystems | study model, labelled as not his project |
+| Laboratory desk | Sign language to Braille: myCobot 280 Pi from the manufacturer's robot description, Braille pressing with numerical inverse kinematics on the published joint limits, PyBullet-style monitor, draggable simulation/hardware split, SSH session | geometry: [elephantrobotics/mycobot_ros](https://github.com/elephantrobotics/mycobot_ros) (BSD 3-Clause, see `public/models/LICENSE-mycobot_ros.txt`) |
+| Study 01–05 | Nav2 stopping error, MPC vs pure pursuit, EKF tower, camera line following, digital-twin method | his repositories (linked on the page) |
+| Built by hand | Pinned horizontal reel of six builds; the camera trucks past backlit photographs in step; each build opens into a sheet with GSAP Flip | his photographs |
+| Experience | Typographic timeline, then a representative rocker-bogie rover (suspension solved from the terrain under each wheel, scroll-driven crossing, drive mode with keys or touch stick, motor casing exploded — his part types in vermilion) and a kart rear disc brake (scroll-scrubbed exploded view, hold-to-brake with heat) | representative models, labelled |
+| Skills, record, contact | Map pins lit by skill group, a typographic skills index, an editorial record, contact at night | — |
 
 ## How it is built
 
-- `index.html` — all content, in ten chapters; every `[data-cam]` step is a camera position.
-- `src/main.js` — fonts, Lenis smooth scrolling, the loader, cursor, magnetic buttons, glass tilt, text reveals.
-- `src/ui/journey.js` — turns scroll position into "between step i and i + 1", drives the heads-up bar and the map overlay.
-- `src/world/world.js` — the single WebGL renderer: quality tiers and adaptive resolution, environment light, sky, gridded floor with arrival ripples, the self-drawing line with distance markings, map pins, annotations, and lazy loading of each place.
-- `src/world/choreography.js` — where each place stands, the camera for each step (desktop and phone), and the light for each chapter.
-- `src/world/stations/*.js` — one module per place. `legacy.js` runs the recorded-data figures in `src/scenes/` inside the shared world.
-- `src/lost.js` and `404.html` — the not-found page (a particle filter that converges where you point).
+- `index.html` — all content, in ten chapters; every `[data-cam]` step is a camera position, and `[data-hold]` steps are pinned while their own progress scrubs an animation.
+- `src/main.js` — fonts, Lenis smooth scrolling, loader, cursor, magnetic buttons, glass tilt, reveals, the builds reel and the interactive hero type.
+- `src/ui/journey.js` — scroll position → "between step i and i + 1" plus progress through held steps; heads-up bar morph and the map overlay's iris.
+- `src/ui/text.js` — reveals: masked line splits, side-aware panel wipes, ruled rows, image shutters, drawn diagrams, counting numbers.
+- `src/ui/reel.js` — pinned horizontal gallery and the Flip sheet. `src/ui/hero-type.js` — variable-font proximity type.
+- `src/world/world.js` — the single WebGL renderer: quality tiers, adaptive resolution, sky, floor, the self-drawing line, map pins, callouts, lazy loading of each place, and camera tracking/override hooks for moving machines.
+- `src/world/choreography.js` — where each place stands, the camera for each step (desktop and phone), the light for each chapter.
+- `src/world/stations/*.js` — one module per place (`arm`, `drone`, `sign`, `nav`, `rover`, `brake`, …). `legacy.js` runs the recorded-data figures in `src/scenes/` inside the shared world.
+- `src/lost.js` and `404.html` — the not-found page.
 - `tools/build_data.py` — rebuilds `public/data/*.json` from the study repositories.
 
 ## Develop
@@ -35,10 +38,12 @@ recorded data, past the builds and the teams, and up over the whole workcell to 
 npm install
 npm run dev          # http://127.0.0.1:5173/
 npm run build
-node tools/test/check.mjs <url> <outDir> <résumé sha256>   # 33 functional checks
+node tools/test/check.mjs <url> <outDir> <résumé sha256>   # 41 functional checks
+node tools/test/terminology.mjs <url>                      # every abbreviation introduced before use
+node tools/test/skills-phone.mjs <url> <outDir>            # map pins clear of the panel on phones
 node tools/test/browsers.mjs <url>                         # Chrome, Firefox and WebKit
-node tools/test/abbreviations.mjs <url>                    # no short forms in visible text
 node tools/test/overflow-sweep.mjs <url>                   # 12 screen widths
+node tools/test/shots.mjs <url> <outDir> <w> <h> <mobile> cam[@progress] ...
 powershell -ExecutionPolicy Bypass -File tools\deploy.ps1  # Cloudflare Pages
 ```
 

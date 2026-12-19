@@ -9,12 +9,18 @@ export class Journey {
   constructor({ lenis, reduced = false }) {
     this.lenis = lenis;
     this.reduced = reduced;
-    this.steps = [...document.querySelectorAll("[data-cam]")].map((el) => ({
-      el,
-      id: el.getAttribute("data-cam"),
-      chapter: el.closest("[data-chapter]"),
-      anchor: 0,
-    }));
+    // A held step ([data-hold]) is pinned while the page scrolls past it: it becomes two
+    // anchors with the same camera, and the scroll between them is its own progress (0 to 1).
+    this.steps = [];
+    for (const el of document.querySelectorAll("[data-cam]")) {
+      const id = el.getAttribute("data-cam");
+      const chapter = el.closest("[data-chapter]");
+      if (el.hasAttribute("data-hold")) {
+        this.steps.push({ el, id, chapter, anchor: 0, hold: "start" }, { el, id, chapter, anchor: 0, hold: "end" });
+      } else {
+        this.steps.push({ el, id, chapter, anchor: 0 });
+      }
+    }
     this.chapters = [...document.querySelectorAll("[data-chapter]")];
     this.hudIndex = document.querySelector("[data-hud-index]");
     this.hudTitle = document.querySelector("[data-hud-title]");
@@ -37,6 +43,12 @@ export class Journey {
     for (const step of this.steps) {
       const rect = step.el.getBoundingClientRect();
       const top = rect.top + window.scrollY;
+      if (step.hold) {
+        // pinned from the moment its top meets the top of the screen until its bottom meets the bottom
+        const start = Math.min(max, Math.max(0, top));
+        step.anchor = step.hold === "start" ? start : Math.min(max, Math.max(start + 1, top + rect.height - viewport));
+        continue;
+      }
       // a step is "arrived" when its middle reaches the middle of the screen
       step.anchor = Math.min(max, Math.max(0, top + rect.height / 2 - viewport / 2));
       // a panel taller than the screen arrives with its top in view instead
@@ -64,8 +76,21 @@ export class Journey {
     const span = Math.max(1, b.anchor - a.anchor);
     const t = Math.min(1, Math.max(0, (scroll - a.anchor) / span));
     const progress = Math.min(1, Math.max(0, scroll / this.maxScroll));
-    this.state = { from: i, to: steps.indexOf(b), t, progress, scroll, steps };
+    // progress through every held step: 0 before it, 1 after it
+    const holds = this.holds || (this.holds = {});
+    for (let n = 0; n < steps.length; n++) {
+      const s = steps[n];
+      if (s.hold !== "start") continue;
+      const end = steps[n + 1];
+      holds[s.id] = Math.min(1, Math.max(0, (scroll - s.anchor) / Math.max(1, end.anchor - s.anchor)));
+    }
+    this.state = { from: i, to: steps.indexOf(b), t, progress, scroll, steps, holds };
     if (this.hudProgress) this.hudProgress.style.transform = `scaleX(${progress.toFixed(4)})`;
+    const compact = scroll > 80;
+    if (compact !== this.compact) {
+      this.compact = compact;
+      document.body.classList.toggle("is-scrolled", compact);
+    }
 
     const nearest = t < 0.5 ? a : b;
     const chapter = nearest.chapter;
@@ -125,12 +150,12 @@ export class Journey {
     if (!this.atlas || !list) return;
     const places = {
       hero: "Arrival · industrial arm",
-      profile: "The arm, pulled apart",
+      profile: "The arm and the drone, pulled apart",
       sign: "Laboratory desk · myCobot 280 Pi",
       studies: "Warehouse, tracks and twin",
       now: "Supermarket aisle",
-      builds: "Light boxes",
-      experience: "Along the line",
+      builds: "A reel of light boxes",
+      experience: "Rock garden and brake stand",
       skills: "Above everything",
       record: "Dusk",
       contact: "End of the line",
@@ -155,6 +180,11 @@ export class Journey {
 
   openAtlas() {
     if (!this.atlas) return;
+    const origin = this.openButton?.getBoundingClientRect();
+    if (origin) {
+      this.atlas.style.setProperty("--ox", `${(origin.left + origin.width / 2).toFixed(0)}px`);
+      this.atlas.style.setProperty("--oy", `${(origin.top + origin.height / 2).toFixed(0)}px`);
+    }
     this.atlas.hidden = false;
     this.lenis?.stop();
     requestAnimationFrame(() => this.atlas.classList.add("is-open"));
@@ -169,7 +199,7 @@ export class Journey {
     this.openButton?.setAttribute("aria-expanded", "false");
     setTimeout(() => {
       this.atlas.hidden = true;
-    }, this.reduced ? 0 : 420);
+    }, this.reduced ? 0 : 620);
   }
 
   setVeil(value) {

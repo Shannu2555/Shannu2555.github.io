@@ -2,6 +2,7 @@
 // matrix, the hand-landmark skeleton and the Braille cells.
 import { loadJSON } from "../data.js";
 import { renderCells, cleanWord } from "../braille.js";
+import { PLACE_NAMES } from "../places.js";
 
 async function fillParams() {
   const list = document.querySelector("[data-param-diff]");
@@ -60,10 +61,47 @@ function drawHand() {
   svg.innerHTML = `<g class="hand">${bones}${joints}</g><text x="8" y="232" class="hand-note">21 landmarks · one hand</text>`;
 }
 
+/**
+ * One button per skill group, built from the full list so the two never disagree. Choosing a
+ * group lights the places on the map where any of its skills was used, and names them in text.
+ */
+function buildSkillGroups() {
+  const holder = document.querySelector("[data-skill-groups]");
+  const readout = document.querySelector("[data-skill-places]");
+  if (!holder) return;
+  const groups = [...document.querySelectorAll("[data-skill-group]")].map((set) => {
+    const tokens = new Set();
+    set.querySelectorAll("[data-skill]").forEach((li) => {
+      for (const token of li.getAttribute("data-skill").split(/\s+/)) if (token) tokens.add(token);
+    });
+    const heading = set.querySelector("h3");
+    const name = heading ? [...heading.childNodes].filter((node) => node.nodeType === 3).map((node) => node.textContent).join("").trim() : "";
+    return { name, tokens: [...tokens] };
+  });
+  holder.innerHTML = groups.map((g, i) => `<button type="button" aria-pressed="false" data-group="${i}" data-magnetic>${g.name}</button>`).join("");
+  const order = Object.keys(PLACE_NAMES);
+  const idle = readout?.textContent || "";
+  holder.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-group]");
+    if (!button) return;
+    const on = button.getAttribute("aria-pressed") !== "true";
+    holder.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button && on)));
+    const group = on ? groups[Number(button.dataset.group)] : null;
+    const tokens = group ? group.tokens : [];
+    window.dispatchEvent(new CustomEvent("workcell:skills", { detail: { tokens } }));
+    if (readout) {
+      const names = order.filter((id) => tokens.includes(id)).map((id) => PLACE_NAMES[id]);
+      // the full list is read out; on small screens only the count is shown, so the map stays clear
+      readout.innerHTML = group ? `<b>${group.name}</b> · used at ${names.length} places<span class="readout__list">: ${names.join(" · ")}</span>` : idle;
+    }
+  });
+}
+
 export function fillPage() {
   fillParams().catch(console.error);
   fillMatrix().catch(console.error);
   drawHand();
+  buildSkillGroups();
   const input = document.querySelector("#spell-word");
   renderCells(document.querySelector("[data-cellmap]"), cleanWord(input?.value || "robot"), { letter: 0, dot: 1 });
 }

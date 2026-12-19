@@ -235,7 +235,7 @@ export default async function visionScene(stage) {
     ghost.geometry.setDrawRange(0, 0);
     const tr = replay.trace;
     if (readout) {
-      readout.textContent = `Replaying ${names[tr.ctrl]} at ${tr.speed.toFixed(2)} metres per second · ${tr.done ? "lap completed" : `left the line ${Math.round(tr.frac * 100)} % into the lap`}`;
+      readout.textContent = `Replaying ${names[tr.ctrl]} at ${tr.speed.toFixed(2)} m/s · ${tr.done ? "lap completed" : `left the line ${Math.round(tr.frac * 100)} % into the lap`}`;
     }
   }
   const onClick = (event) => {

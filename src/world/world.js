@@ -6,6 +6,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { STATIONS, LINE, CAMERAS, ATMOSPHERES, CAMERA_ATMOSPHERE } from "./choreography.js";
 import { materials } from "./materials.js";
 import { Tags } from "./tags.js";
+import { PLACE_NAMES } from "../places.js";
 
 const STATION_MODULES = {
   arm: () => import("./stations/arm.js"),
@@ -17,7 +18,9 @@ const STATION_MODULES = {
   twin: () => import("./stations/twin.js"),
   now: () => import("./stations/trolley.js"),
   builds: () => import("./stations/lightboxes.js"),
-  experience: () => import("./stations/milestones.js"),
+  drone: () => import("./stations/drone.js"),
+  experience: () => import("./stations/rover.js"),
+  brake: () => import("./stations/brake.js"),
   finale: () => import("./stations/finale.js"),
 };
 
@@ -295,7 +298,7 @@ async function createLine() {
     g.fillText(String(d), x + 8, y + cellH / 2);
     const w = g.measureText(String(d)).width;
     g.font = '400 17px "Martian Mono Variable", ui-monospace, monospace';
-    g.fillText("METRES", x + 18 + w, y + cellH / 2 + 5);
+    g.fillText("M", x + 14 + w, y + cellH / 2 + 5);
   });
   const texture = new THREE.CanvasTexture(atlas);
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -410,25 +413,15 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
   const tags = new Tags(tagLayer);
 
   // ---------------------------------------------------------------- map pins for the skills view
-  const PIN_NAMES = {
-    sign: "Sign language to Braille",
-    nav: "Study 01 · warehouse navigation",
-    track: "Study 02 · path tracking",
-    fusion: "Study 03 · sensor fusion",
-    vision: "Study 04 · camera line following",
-    twin: "Study 05 · digital twin guard",
-    now: "Now · self-driving trolley",
-    builds: "Built by hand",
-    experience: "Experience",
-  };
   const pinGroup = new THREE.Group();
   scene.add(pinGroup);
-  const pinPole = new THREE.CylinderGeometry(0.3, 0.3, 1, 12);
+  const pinPole = new THREE.CylinderGeometry(0.55, 0.55, 1, 12);
   pinPole.translate(0, 0.5, 0);
-  const pinHead = new THREE.SphereGeometry(1.8, 24, 16);
+  const pinHead = new THREE.SphereGeometry(3.2, 24, 16);
   const pinIdle = new THREE.MeshStandardMaterial({ color: "#3a3e45", roughness: 0.5 });
   const pinLit = new THREE.MeshStandardMaterial({ color: "#ff4b1f", roughness: 0.45, emissive: "#ff4b1f", emissiveIntensity: 0.35 });
-  const pins = Object.entries(PIN_NAMES).map(([id, name], index) => {
+  const pinDim = new THREE.MeshStandardMaterial({ color: "#8f969f", roughness: 0.6, transparent: true, opacity: 0.55 });
+  const pins = Object.entries(PLACE_NAMES).map(([id, name], index) => {
     const station = STATIONS[id];
     const pole = new THREE.Mesh(pinPole, pinIdle);
     const head = new THREE.Mesh(pinHead, pinIdle);
@@ -438,23 +431,15 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     pinGroup.add(holder);
     const anchor = new THREE.Object3D();
     holder.add(anchor);
-    const tag = tags.add({ title: name, side: index % 2 ? "left" : "right", object: anchor });
-    return { id, pole, head, holder, anchor, tag, lit: 0 };
+    const tag = tags.add({ title: name, side: index % 2 ? "left" : "right", tone: "pin", object: anchor });
+    return { id, name, pole, head, holder, anchor, tag, lit: 0, isLit: false };
   });
   pinGroup.visible = false;
   let litSkills = new Set();
-  const skillItems = [...document.querySelectorAll("[data-skill]")];
-  const lightSkills = (item) => {
-    skillItems.forEach((li) => li.classList.toggle("is-on", li === item));
-    litSkills = new Set((item?.getAttribute("data-skill") || "").split(/\s+/).filter(Boolean));
-  };
-  skillItems.forEach((li) => {
-    li.setAttribute("tabindex", "0");
-    li.addEventListener("pointerenter", () => lightSkills(li));
-    li.addEventListener("focus", () => lightSkills(li));
-    li.addEventListener("click", () => lightSkills(li.classList.contains("is-on") ? null : li));
+  // the skill-group buttons in the map panel say which places to light
+  window.addEventListener("workcell:skills", (event) => {
+    litSkills = new Set(event.detail?.tokens || []);
   });
-  document.querySelector(".skills__grid")?.addEventListener("pointerleave", () => lightSkills(null));
 
   // ---------------------------------------------------------------- pointer
   const pointer = { ndc: new THREE.Vector2(), over: false, down: false, moved: 0, type: "mouse", lastMove: 0 };
@@ -498,8 +483,9 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
 
   // ---------------------------------------------------------------- stations
   const context = { THREE, scene, camera, renderer, quality, reduced, tags, mats, pointer, rayToFloor, raycast, journey, cursor, line };
-  const stations = Object.entries(STATIONS).map(([id, config]) => ({
+  const stations = Object.entries(STATIONS).map(([id, config], slot) => ({
     id,
+    slot,
     ...config,
     center: new THREE.Vector3(...config.center),
     status: "idle",
@@ -586,6 +572,7 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
       station.fromId = fromId;
       station.toId = toId;
       station.t = state.t;
+      station.holds = state.holds || {};
     }
     const focusStation = camToStation.get(focusCam);
     if (focusStation && focusStation !== lastFocusStation) {
@@ -653,6 +640,11 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
 
   // ---------------------------------------------------------------- frame loop
   const clock = { time: 0 };
+  const trackOffset = new THREE.Vector3();
+  const desiredPos = new THREE.Vector3();
+  const desiredLook = new THREE.Vector3();
+  const desiredShift = new THREE.Vector2();
+  const zeroShift = new THREE.Vector2();
   const parallaxEnabled = !reduced && window.matchMedia("(pointer: fine)").matches;
   const lookTmp = new THREE.Vector3();
   let frameCount = 0;
@@ -663,12 +655,37 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     frameCount++;
     if (frameCount > 30 && quality.adaptive) adapt(deltaMs);
 
+    // stations may steer the camera: `track` shifts the pose to follow a moving machine,
+    // `view` replaces it (a chase camera while you drive the rover)
+    trackOffset.set(0, 0, 0);
+    let view = null;
+    let viewWeight = 0;
+    for (const station of stations) {
+      const instance = station.instance;
+      if (!instance || station.focus <= 0) continue;
+      if (instance.track) trackOffset.addScaledVector(instance.track, station.focus);
+      if (instance.view && instance.view.weight > 0 && instance.view.weight * station.focus > viewWeight) {
+        view = instance.view;
+        viewWeight = instance.view.weight * station.focus;
+      }
+    }
+    desiredPos.copy(rig.tPos).add(trackOffset);
+    desiredLook.copy(rig.tLook).add(trackOffset);
+    let desiredFov = rig.tFov;
+    desiredShift.copy(rig.tShift);
+    if (view) {
+      desiredPos.lerp(view.pos, viewWeight);
+      desiredLook.lerp(view.look, viewWeight);
+      desiredFov += ((view.fov || desiredFov) - desiredFov) * viewWeight;
+      desiredShift.lerp(view.shift || zeroShift, viewWeight);
+    }
+
     // camera follows the route with critically damped easing
-    const k = reduced ? 1 : 1 - Math.exp(-dt * 5.2);
-    rig.pos.lerp(rig.tPos, k);
-    rig.look.lerp(rig.tLook, k);
-    rig.fov += (rig.tFov - rig.fov) * k;
-    rig.shift.lerp(rig.tShift, k);
+    const k = reduced ? 1 : 1 - Math.exp(-dt * (view ? 7 : 5.2));
+    rig.pos.lerp(desiredPos, k);
+    rig.look.lerp(desiredLook, k);
+    rig.fov += (desiredFov - rig.fov) * k;
+    rig.shift.lerp(desiredShift, k);
     if (parallaxEnabled && pointer.type === "mouse") {
       rig.parallax.x += ((pointer.over ? pointer.ndc.x : 0) * 0.16 - rig.parallax.x) * (1 - Math.exp(-dt * 2.5));
       rig.parallax.y += ((pointer.over ? pointer.ndc.y : 0) * 0.08 - rig.parallax.y) * (1 - Math.exp(-dt * 2.5));
@@ -737,13 +754,20 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
       const visible = distance < station.radius + atmosphere.fogFar + 10 || station.focus > 0 || focusCam === "skills";
       if (instance.group) instance.group.visible = visible;
       if (visible && instance.update) {
-        instance.update(dt, clock.time, station);
+        // places far from the camera that are not the subject animate at a quarter of the rate
+        station.pendingDt = (station.pendingDt || 0) + dt;
+        const background = station.focus === 0 && distance > 60;
+        if (!background || (frameCount + station.slot) % 4 === 0) {
+          instance.update(Math.min(0.2, station.pendingDt), clock.time, station);
+          station.pendingDt = 0;
+        }
         if (instance.wantsAim) aim = true;
       }
     }
     cursor?.setAim(aim && pointer.over);
 
-    // skills view: pins rise above every place; the ones a hovered skill points to light up
+    // skills map: pins rise above every place; the ones the chosen skill group points to light up.
+    // They sink again for the full list, so nothing sits under the cards.
     const steps = journeyState.steps || journey.steps;
     const fromId = steps?.[journeyState.from]?.id;
     const toId = steps?.[journeyState.to]?.id;
@@ -751,20 +775,26 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     pinGroup.visible = skillsWeight > 0.01;
     if (pinGroup.visible) {
       const rise = skillsWeight * skillsWeight * (3 - 2 * skillsWeight);
+      const choosing = litSkills.size > 0;
       for (const pin of pins) {
         const lit = litSkills.has(pin.id);
+        pin.isLit = lit;
         pin.lit += ((lit ? 1 : 0) - pin.lit) * (1 - Math.exp(-dt * 8));
-        const height = (12 + pin.lit * 10) * rise;
+        const height = (16 + pin.lit * 14) * rise;
         pin.pole.scale.set(1, Math.max(0.001, height), 1);
         pin.head.position.y = height;
-        pin.head.scale.setScalar(Math.max(0.001, rise * (1 + pin.lit * 0.5)));
-        pin.pole.material = lit ? pinLit : pinIdle;
-        pin.head.material = lit ? pinLit : pinIdle;
-        pin.anchor.position.y = height + 2.5;
-        tags.show(pin.tag, skillsWeight > 0.6 && (litSkills.size === 0 || lit));
+        pin.head.scale.setScalar(Math.max(0.001, rise * (1 + pin.lit * 0.4)));
+        const material = lit ? pinLit : choosing ? pinDim : pinIdle;
+        pin.pole.material = material;
+        pin.head.material = material;
+        pin.anchor.position.y = height + 4;
+        tags.show(pin.tag, skillsWeight > 0.6 && (!choosing || lit));
       }
     } else {
-      for (const pin of pins) tags.show(pin.tag, false);
+      for (const pin of pins) {
+        pin.isLit = false;
+        tags.show(pin.tag, false);
+      }
     }
 
     // keep annotations clear of the glass panel that is on screen
@@ -797,6 +827,7 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     quality,
     stations,
     perf,
+    pins,
     ensure: (id) => ensure(stations.find((s) => s.id === id)),
   };
   window.__world = api;

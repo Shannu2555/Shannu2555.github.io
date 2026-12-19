@@ -435,7 +435,7 @@ export async function create(ctx, station) {
     tags.add({ title: "myCobot 280 Pi", note: "Six joints; a Raspberry Pi 4 Model B inside the base.", side: "right", object: anchor(group, robotBase.x + 0.05, DESK_TOP + 0.32, robotBase.z) }),
     tags.add({ title: "Braille plate", note: "The arm visits only the raised dots.", side: "right", object: anchor(group, plateCentre.x + 0.1, plateCentre.y + 0.01, plateCentre.z) }),
     tags.add({ title: "Web camera", note: "Watches the hand.", side: "left", object: anchor(monitor, -0.04, 0.53, 0.02) }),
-    tags.add({ title: "Laptop", note: "Secure Shell session to the robot.", side: "left", object: anchor(laptop, -0.1, 0.2, -0.1) }),
+    tags.add({ title: "Laptop", note: "SSH session to the robot.", side: "left", object: anchor(laptop, -0.1, 0.2, -0.1) }),
     tags.add({ title: "Monitor", note: "The same motion, simulated.", side: "left", object: anchor(monitor, -0.22, 0.45, 0.02) }),
   ];
 
@@ -519,7 +519,7 @@ export async function create(ctx, station) {
     g.fillRect(0, 0, terminal.width, 30);
     g.fillStyle = "#f0e5ea";
     g.font = '500 15px "Martian Mono Variable", ui-monospace, monospace';
-    g.fillText("Secure Shell · Raspberry Pi in the robot base", 14, 20);
+    g.fillText("SSH · Raspberry Pi in the robot base", 14, 20);
     g.font = '400 15px "Martian Mono Variable", ui-monospace, monospace';
     const lines = [
       ["#9fe0b0", "Connected to the myCobot 280 Pi"],

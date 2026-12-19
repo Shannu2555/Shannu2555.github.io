@@ -107,7 +107,7 @@ export default async function fusionScene(stage) {
   const series = [
     { key: "truth", column: 0, color: COLORS.vermilion, radius: 0.026, name: "Ground truth" },
     { key: "wheel", column: 1, color: "#a9bdeb", radius: 0.017, name: "Wheel odometry" },
-    { key: "fused", column: 3, color: "#2f63e0", radius: 0.024, name: "Extended Kalman filter · wheels and inertial measurement unit" },
+    { key: "fused", column: 3, color: "#2f63e0", radius: 0.024, name: "EKF · wheels and IMU" },
   ];
   let built = null;
   const nowGroup = new THREE.Group();
@@ -218,11 +218,11 @@ export default async function fusionScene(stage) {
       const label = errLabels[n];
       label.position.copy(pos[k]).add(root.position);
       label.position.y = pos[k].y + 0.18;
-      label.el.innerHTML = `${n === 0 ? "Wheels" : "Fused"} <b>${dist.toFixed(2)} metres</b> off`;
+      label.el.innerHTML = `${n === 0 ? "Wheels" : "Fused"} <b>${dist.toFixed(2)} m</b> off`;
       label.el.style.borderColor = n === 0 ? "#6d86c4" : COLORS.blue;
     });
     const lap = Math.min(5, Math.floor((f / (built.n - 1)) * 5) + 1);
-    if (readout) readout.textContent = `Lap ${lap} of 5 · ${(f / run.hz).toFixed(0)} seconds`;
+    if (readout) readout.textContent = `Lap ${lap} of 5 · ${(f / run.hz).toFixed(0)} s`;
     if (slider && !clock.scrubbing) slider.value = String(Math.round((t / built.duration) * 1000));
   }
 

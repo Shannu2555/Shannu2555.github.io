@@ -1,0 +1,34 @@
+// HUD morph, map iris and the rover casing close-up.
+import { chromium } from "playwright";
+const out = process.argv[2] || "../ui-shots";
+const browser = await chromium.launch({ channel: "chrome", headless: true, args: ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto("http://127.0.0.1:5173/?dpr=1", { waitUntil: "domcontentloaded" });
+await page.waitForFunction(() => document.body.classList.contains("is-ready"), null, { timeout: 60000 });
+await page.waitForTimeout(3000);
+await page.mouse.move(300, 300);
+await page.mouse.move(330, 330, { steps: 6 });
+await page.waitForTimeout(500);
+await page.screenshot({ path: `${out}/hero-type.png` });
+await page.evaluate(() => window.scrollTo(0, 400));
+await page.waitForTimeout(1500);
+await page.screenshot({ path: `${out}/hud-compact.png` });
+await page.click("[data-atlas-open]");
+await page.waitForTimeout(260);
+await page.screenshot({ path: `${out}/atlas-opening.png` });
+await page.waitForTimeout(900);
+await page.screenshot({ path: `${out}/atlas-open.png` });
+await page.keyboard.press("Escape");
+await page.waitForTimeout(800);
+await page.evaluate(() => {
+  const j = window.__journey;
+  j.measure();
+  const s = j.steps.find((x) => x.id === "odyssey" && x.hold === "start");
+  const e = j.steps.find((x) => x.id === "odyssey" && x.hold === "end");
+  window.scrollTo(0, s.anchor + 0.35 * (e.anchor - s.anchor));
+});
+await page.waitForTimeout(5000);
+await page.click("[data-rover-casing]");
+await page.waitForTimeout(3000);
+await page.screenshot({ path: `${out}/rover-casing-closeup.png` });
+await browser.close();

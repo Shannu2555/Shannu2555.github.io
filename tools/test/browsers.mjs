@@ -20,7 +20,7 @@ for (const [name, launch] of engines) {
   const scene = await page.evaluate(() => (window.__world ? "WebGL scene" : document.body.classList.contains("no-webgl") ? "fallback (no WebGL)" : "none"));
   await page.waitForTimeout(2500);
   await page.screenshot({ path: `${outDir}/${name}-hero.png` });
-  for (const cam of ["sign-sim", "nav", "contact"]) {
+  for (const cam of ["systems", "sign-sim", "nav", "builds", "odyssey", "vegam", "contact"]) {
     await page.evaluate((id) => {
       const el = document.querySelector(`[data-cam="${id}"]`);
       const r = el.getBoundingClientRect();

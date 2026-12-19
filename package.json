@@ -1,13 +1,14 @@
-﻿{
+{
   "name": "ground-truth-portfolio",
   "version": "1.0.0",
-  "description": "Portfolio of Shanmukh Narayana Chaganti: one continuous three-dimensional workcell with live inverse kinematics, a myCobot 280 Pi from simulation to hardware, and robot studies replayed from recorded data.",
+  "description": "Portfolio of Shanmukh Narayana Chaganti: one continuous 3D workcell — live inverse kinematics, a myCobot 280 Pi from PyBullet to the real robot over SSH, robot studies replayed from recorded data, a drivable rocker-bogie rover, a kart brake and a spraying drone taken apart.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "data": "python tools/build_data.py",
-    "test": "node tools/test/check.mjs"
+    "test": "node tools/test/check.mjs",
+    "test:terms": "node tools/test/terminology.mjs"
   },
   "author": "Shanmukh Narayana Chaganti",
   "license": "UNLICENSED",

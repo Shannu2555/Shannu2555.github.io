@@ -16,14 +16,25 @@ const record = (name, ok, detail = "") => {
 };
 const browser = await chromium.launch({ channel: "chrome", headless: true, args: ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] });
 
-async function goTo(page, cam) {
-  await page.evaluate((id) => {
-    const el = document.querySelector(`[data-cam="${id}"]`);
-    const r = el.getBoundingClientRect();
-    window.scrollTo(0, r.top + window.scrollY + r.height / 2 - window.innerHeight / 2);
-  }, cam);
-  await page.waitForTimeout(1800);
+// scrolls to a step's anchor; for a held step, to a given progress through it
+async function goTo(page, cam, progress = 0.5, wait = 1800) {
+  await page.evaluate(
+    ({ id, progress }) => {
+      const j = window.__journey;
+      j.measure();
+      const start = j.steps.find((s) => s.id === id && (s.hold === "start" || !s.hold));
+      let y = start.anchor;
+      if (start.hold) {
+        const end = j.steps.find((s) => s.id === id && s.hold === "end");
+        y = start.anchor + progress * (end.anchor - start.anchor);
+      }
+      window.scrollTo(0, y);
+    },
+    { id: cam, progress },
+  );
+  await page.waitForTimeout(wait);
 }
+const shownTags = (page) => page.$$eval(".tag", (els) => els.filter((e) => !e.hidden && Number(e.style.opacity) > 0.3).map((e) => e.textContent.trim()));
 const text = (page, selector) => page.$eval(selector, (el) => el.textContent.trim());
 
 // ------------------------------------------------------------------ desktop
@@ -86,6 +97,19 @@ const explodeLabel = await text(page, "[data-explode-label]");
 record("anatomy view explodes the arm with callouts and can reassemble it", tagsShown >= 6 && explodeLabel === "Take it apart", `${tagsShown} callouts · button now “${explodeLabel}”`);
 await page.screenshot({ path: `${outDir}/desktop-anatomy.png` });
 
+// the drone flies the row, then comes apart in the air; the button can take it apart too
+await goTo(page, "systems", 0.12, 3200);
+const sprayVisible = await page.evaluate(() => window.__world.stations.find((s) => s.id === "drone").status === "ready");
+const droneTagsBefore = (await shownTags(page)).length;
+await goTo(page, "systems", 0.62, 2600);
+const droneTags = await shownTags(page);
+await page.screenshot({ path: `${outDir}/desktop-drone-exploded.png` });
+await goTo(page, "systems", 0.12, 2200);
+await page.click("[data-drone-explode]");
+await page.waitForTimeout(1600);
+const droneByButton = (await shownTags(page)).length;
+record("drone flies assembled, separates into labelled subsystems on scroll and by button", sprayVisible && droneTagsBefore === 0 && droneTags.length >= 8 && droneByButton >= 8, `${droneTags.length} callouts on scroll · ${droneByButton} by button`);
+
 // sign language to Braille
 await goTo(page, "sign-intro");
 const signReady = await page.evaluate(() => window.__world.stations.find((s) => s.id === "sign").status);
@@ -126,7 +150,7 @@ await goTo(page, "track");
 await page.click('[data-control="tracking-path"] [data-value="eight"]');
 await page.waitForTimeout(1600);
 const tracking = await text(page, "[data-tracking-readout]");
-record("study 02 replays the figure-eight", /seconds · error now: pure pursuit/.test(tracking), tracking);
+record("study 02 replays the figure-eight", /s · error now: pure pursuit/.test(tracking), tracking);
 await goTo(page, "fusion");
 await page.click('[data-control="fusion-floor"] [data-value="floor"]');
 await page.click('[data-control="fusion-view"] [data-value="plan"]');
@@ -147,13 +171,88 @@ await page.waitForTimeout(6000);
 const twin = await text(page, "[data-twin-log]");
 record("study 05 pairing by arrival raises false alerts", /Alert/.test(twin), twin.slice(0, 120));
 
-// skills light the map
-await goTo(page, "skills");
-await page.hover('[data-skill="sign"]');
-await page.waitForTimeout(800);
-const lit = await page.$eval('[data-skill="sign"]', (li) => li.classList.contains("is-on"));
-record("hovering a skill lights the places it was used", lit);
+// the builds reel: scrolled sideways, and each build opens into a sheet with Flip
+await goTo(page, "builds", 0.02, 2400);
+const countStart = await text(page, "[data-reel-count]");
+await goTo(page, "builds", 0.98, 2400);
+const countEnd = await text(page, "[data-reel-count]");
+await page.screenshot({ path: `${outDir}/desktop-builds.png` });
+await goTo(page, "builds", 0.5, 1600);
+const plateButtons = await page.$$("[data-plate-open]");
+const middlePlate = await page.evaluate(() => [...document.querySelectorAll(".plate")].findIndex((p) => p.classList.contains("is-current")));
+await plateButtons[middlePlate].click();
+await page.waitForTimeout(1400);
+const sheetOpen = await page.$eval("[data-sheet]", (el) => !el.hidden && el.classList.contains("is-open"));
+const sheetTitle = await text(page, "[data-sheet-title]");
+const sheetBody = await text(page, "[data-sheet-body]");
+await page.screenshot({ path: `${outDir}/desktop-build-sheet.png` });
+await page.click("[data-sheet-next]");
+await page.waitForTimeout(1200);
+const nextTitle = await text(page, "[data-sheet-title]");
+await page.keyboard.press("Escape");
+await page.waitForTimeout(1300);
+const sheetClosed = await page.$eval("[data-sheet]", (el) => el.hidden);
+const picturesHome = await page.$$eval(".plate", (plates) => plates.every((p) => p.querySelector(".plate__media:not(.is-ghost)") && !p.querySelector(".is-ghost")));
+record("builds reel travels sideways with the scroll", countStart === "01" && countEnd === "06", `${countStart} → ${countEnd}`);
+record("a build opens into a sheet, steps to the next and closes back into the reel", sheetOpen && sheetTitle.length > 10 && sheetBody.length > 40 && nextTitle !== sheetTitle && sheetClosed && picturesHome, `“${sheetTitle}” → “${nextTitle}”`);
+
+// experience: the rover crosses the yard with the scroll, opens its motor casing and can be driven
+await goTo(page, "odyssey", 0.1, 3200);
+const roverStart = await page.evaluate(() => window.__world.stations.find((s) => s.id === "experience").instance.track.x);
+await goTo(page, "odyssey", 0.8, 2400);
+const roverLater = await page.evaluate(() => window.__world.stations.find((s) => s.id === "experience").instance.track.x);
+const overview = await shownTags(page);
+record("the rover drives across the yard as the page scrolls, camera tracking it", roverLater - roverStart > 3, `camera offset ${roverStart.toFixed(2)} → ${roverLater.toFixed(2)} m · ${overview.length} callouts`);
+await page.click("[data-rover-casing]");
+await page.waitForTimeout(1800);
+const casingTags = await shownTags(page);
+record("the motor casing comes apart with my parts labelled", casingTags.some((t) => t.startsWith("Motor casing")) && casingTags.some((t) => t.startsWith("Mount clamp")), casingTags.map((t) => t.split(" ").slice(0, 2).join(" ")).join(" · "));
+await page.screenshot({ path: `${outDir}/desktop-rover-casing.png` });
+await page.click("[data-rover-casing]");
+await page.click("[data-rover-drive]");
+await page.waitForTimeout(900);
+const driving = await page.evaluate(() => document.body.classList.contains("is-driving"));
+await page.keyboard.down("KeyW");
+await page.waitForTimeout(1400);
+await page.keyboard.down("KeyA");
+await page.waitForTimeout(700);
+const driveReadout = await text(page, "[data-drive-readout]");
+await page.screenshot({ path: `${outDir}/desktop-rover-driving.png` });
+await page.keyboard.up("KeyA");
+await page.keyboard.up("KeyW");
+await page.keyboard.press("Escape");
+await page.waitForTimeout(1600);
+const stopped = await page.evaluate(() => !document.body.classList.contains("is-driving"));
+const speed = parseFloat((driveReadout.match(/Speed\s*([\d.]+)/) || [])[1] || "0");
+record("drive mode steers the rover with the keyboard and hands back the page", driving && speed > 0.2 && stopped, driveReadout.replace(/\s+/g, " ").slice(0, 90));
+
+// the kart brake: scroll takes it apart; holding the brake stops and heats the disc
+await goTo(page, "vegam", 0.05, 3200);
+const rpmBefore = parseFloat((await text(page, "[data-brake-readout]")).match(/([\d.]+)\s*rpm/)?.[1] || "0");
+const hold = await page.$("[data-brake-hold]");
+const box = await hold.boundingBox();
+await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+await page.mouse.down();
+await page.waitForTimeout(1500);
+const rpmBraking = parseFloat((await text(page, "[data-brake-readout]")).match(/([\d.]+)\s*rpm/)?.[1] || "0");
+await page.mouse.up();
+await goTo(page, "vegam", 0.55, 2400);
+const brakeTags = await shownTags(page);
+await page.screenshot({ path: `${outDir}/desktop-brake-exploded.png` });
+record("holding the brake stops the disc; scrolling explodes the assembly with callouts", rpmBefore > 50 && rpmBraking < rpmBefore * 0.3 && brakeTags.length >= 6, `${rpmBefore} → ${rpmBraking} rpm · ${brakeTags.length} callouts`);
+
+// skills: a group lights the places on the map where it was used
+await goTo(page, "skills", 0.5, 3000);
+await page.click('[data-skill-groups] button:has-text("Perception")');
+await page.waitForTimeout(1200);
+const litPins = await page.evaluate(() => window.__world.pins.filter((p) => p.isLit).map((p) => p.id));
+const placesText = await text(page, "[data-skill-places]");
+record("choosing a skill group lights the places it was used", litPins.length >= 3 && litPins.includes("sign") && litPins.includes("vision") && /Perception/.test(placesText), `${litPins.join(" ")} · ${placesText.slice(0, 60)}`);
 await page.screenshot({ path: `${outDir}/desktop-skills.png` });
+
+// heads-up bar compacts once the page moves
+const compact = await page.evaluate(() => document.body.classList.contains("is-scrolled"));
+record("heads-up bar morphs into its compact form after the opening", compact);
 
 // everything else loads
 await goTo(page, "contact");

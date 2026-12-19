@@ -11,6 +11,8 @@ import { bindMagnetic, bindTilt } from "./ui/interact.js";
 import { setupText } from "./ui/text.js";
 import { Journey } from "./ui/journey.js";
 import { fillPage } from "./ui/content.js";
+import { setupReel } from "./ui/reel.js";
+import { setupHeroType } from "./ui/hero-type.js";
 
 document.documentElement.classList.add("js");
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -26,13 +28,15 @@ if (lenis) {
 const loader = new Loader(document.querySelector("[data-loader]"), { reduced });
 const cursor = new Cursor(document.querySelector("[data-cursor]"));
 const journey = new Journey({ lenis, reduced });
+window.__journey = journey;
 const onScroll = () => journey.update(window.scrollY);
 if (lenis) lenis.on("scroll", onScroll);
 else window.addEventListener("scroll", onScroll, { passive: true });
 
+fillPage();
+setupReel({ journey, lenis, reduced });
 bindMagnetic(document, { reduced });
 bindTilt(document, { reduced });
-fillPage();
 
 // ------------------------------------------------------------------ fonts, then text animation set-up
 const fontsReady = loader.track("Setting the type", document.fonts.ready, 1);
@@ -71,6 +75,7 @@ const worldTask = loader.track(
   document.body.classList.add("is-ready");
   lenis?.start();
   text.intro();
+  setupHeroType({ reduced });
   if (location.hash && location.hash.length > 1) {
     const target = document.querySelector(location.hash);
     if (target) setTimeout(() => journey.scrollTo(target), 300);
