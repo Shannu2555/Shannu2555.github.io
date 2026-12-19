@@ -1,25 +1,27 @@
-// A representative six-axis industrial arm, modelled module by module, with closed-form
-// inverse kinematics (spherical wrist: position and orientation solve separately), joint
-// dynamics, a laser tool that lands where the visitor points, and an exploded view with
-// engineering annotations.
+// The opening robot: an ABB IRB 2400, built from ABB's visual geometry as published in the
+// ROS-Industrial support package (Apache-2.0), on its real link lengths and joint limits. Its
+// wrist axes meet at one point, so the inverse kinematics solve in closed form every frame;
+// a laser tool lands where the visitor points, and the arm separates link by link with callouts.
 import * as THREE from "three";
-import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { shadows, mergeStatic } from "../materials.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { shadows } from "../materials.js";
 
-// kinematic dimensions in metres
-const H1 = 0.68; // floor of the robot to joint 2
-const A1 = 0.16; // joint 2 ahead of the joint 1 axis
-const A2 = 0.7; // upper arm, joint 2 to joint 3
-const A3 = 0.045; // forearm axis above joint 3
-const D4 = 0.66; // joint 3 to the wrist centre, along the forearm
-const D6 = 0.115; // wrist centre to the flange face
-const TOOL = 0.16; // flange face to the laser emitter
-const ROLL_AT = 0.34; // where joint 4 splits the forearm
+// kinematics from the IRB 2400 URDF (abb_irb2400_support), metres
+const H1 = 0.615; // robot base to axis 2
+const A1 = 0.1; // axis 2 ahead of axis 1
+const A2 = 0.705; // lower arm, axis 2 to axis 3
+const A3 = 0.135; // forearm axis above axis 3
+const ROLL_AT = 0.258; // axis 4 along the forearm
+const D4 = 0.755; // axis 3 to the wrist centre, along the forearm
+const D6 = 0.085; // wrist centre to the flange
+const TOOL = 0.16; // flange to the laser emitter
 const PLINTH = 0.1;
 const L3 = Math.hypot(D4, A3);
 const PHI3 = Math.atan2(A3, D4);
 const DEG = Math.PI / 180;
-const LIMITS = [[-170, 170], [-60, 85], [-75, 150], [-185, 185], [-125, 125], [-350, 350]].map(([a, b]) => [a * DEG, b * DEG]);
+// joint limits as published for the IRB 2400 (radians)
+const LIMITS = [[-3.1416, 3.1416], [-1.7453, 1.9199], [-1.0472, 1.1345], [-3.49, 3.49], [-2.0944, 2.0944], [-6.9813, 6.9813]];
 const DISPLAY_POSE = [0.5, -0.04, -0.12, 0.0, 0.9, 0.0];
 const JOINT_NAMES = ["Base", "Shoulder", "Elbow", "Forearm roll", "Wrist pitch", "Flange roll"];
 
@@ -33,117 +35,10 @@ function cyl(r1, r2, length, axis = "y", segments = 48) {
   geometryCache.set(key, g);
   return g;
 }
-function box(w, h, d, r = 0.02) {
-  return new RoundedBoxGeometry(w, h, d, 4, r);
-}
 function mesh(geometry, material, x = 0, y = 0, z = 0) {
   const m = new THREE.Mesh(geometry, material);
   m.position.set(x, y, z);
   return m;
-}
-
-/** Tapered outline of a cast link: two circles joined by their outer tangents. */
-function linkGeometry(r0, r1, length, depth) {
-  const sinB = (r0 - r1) / length;
-  const b = Math.asin(sinB);
-  const shape = new THREE.Shape();
-  shape.moveTo(r0 * Math.cos(b), r0 * Math.sin(b));
-  shape.lineTo(r1 * Math.cos(b), length + r1 * Math.sin(b));
-  shape.absarc(0, length, r1, b, Math.PI - b, false);
-  shape.lineTo(-r0 * Math.cos(b), r0 * Math.sin(b));
-  shape.absarc(0, 0, r0, Math.PI - b, Math.PI * 2 + b, false);
-  const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: 0.014, bevelSize: 0.014, bevelSegments: 4, curveSegments: 48 });
-  g.translate(0, 0, -depth / 2);
-  g.computeVertexNormals();
-  return g;
-}
-
-function boltCircle(material, radius, count, boltRadius, axis, offset) {
-  const group = new THREE.Group();
-  const g = cyl(boltRadius, boltRadius, 0.012, axis, 12);
-  for (let i = 0; i < count; i++) {
-    const a = (i / count) * Math.PI * 2;
-    const b = mesh(g, material);
-    if (axis === "z") b.position.set(Math.cos(a) * radius, Math.sin(a) * radius, offset);
-    else if (axis === "x") b.position.set(offset, Math.cos(a) * radius, Math.sin(a) * radius);
-    else b.position.set(Math.cos(a) * radius, offset, Math.sin(a) * radius);
-    group.add(b);
-  }
-  return group;
-}
-
-// ------------------------------------------------------------------ cable that follows the joints
-class Cable {
-  constructor(material, segments = 36, radial = 10, radius = 0.018) {
-    this.segments = segments;
-    this.radial = radial;
-    this.radius = radius;
-    const count = (segments + 1) * radial;
-    this.geometry = new THREE.BufferGeometry();
-    this.positions = new Float32Array(count * 3);
-    this.normals = new Float32Array(count * 3);
-    this.geometry.setAttribute("position", new THREE.BufferAttribute(this.positions, 3).setUsage(THREE.DynamicDrawUsage));
-    this.geometry.setAttribute("normal", new THREE.BufferAttribute(this.normals, 3).setUsage(THREE.DynamicDrawUsage));
-    const index = [];
-    for (let i = 0; i < segments; i++) {
-      for (let r = 0; r < radial; r++) {
-        const a = i * radial + r;
-        const b = i * radial + ((r + 1) % radial);
-        const c = (i + 1) * radial + r;
-        const d = (i + 1) * radial + ((r + 1) % radial);
-        index.push(a, c, b, b, c, d);
-      }
-    }
-    this.geometry.setIndex(index);
-    this.mesh = new THREE.Mesh(this.geometry, material);
-    this.mesh.castShadow = true;
-    this.mesh.frustumCulled = false;
-    this.curve = new THREE.CatmullRomCurve3([new THREE.Vector3(), new THREE.Vector3(1, 0, 0), new THREE.Vector3(2, 0, 0), new THREE.Vector3(3, 0, 0)], false, "centripetal");
-    this.t = new THREE.Vector3();
-    this.n = new THREE.Vector3(0, 1, 0);
-    this.bn = new THREE.Vector3();
-    this.p = new THREE.Vector3();
-    this.prevT = new THREE.Vector3();
-    this.axis = new THREE.Vector3();
-  }
-
-  update(points) {
-    this.curve.points.forEach((p, i) => p.copy(points[i]));
-    for (let i = 0; i <= this.segments; i++) {
-      const u = i / this.segments;
-      this.curve.getPointAt(u, this.p);
-      this.curve.getTangentAt(u, this.t).normalize();
-      if (i === 0) {
-        this.n.set(0, 1, 0);
-        if (Math.abs(this.n.dot(this.t)) > 0.9) this.n.set(1, 0, 0);
-        this.n.sub(this.axis.copy(this.t).multiplyScalar(this.n.dot(this.t))).normalize();
-      } else {
-        this.axis.crossVectors(this.prevT, this.t);
-        const s = this.axis.length();
-        if (s > 1e-6) this.n.applyAxisAngle(this.axis.normalize(), Math.asin(Math.min(1, s)));
-        this.n.sub(this.axis.copy(this.t).multiplyScalar(this.n.dot(this.t))).normalize();
-      }
-      this.prevT.copy(this.t);
-      this.bn.crossVectors(this.t, this.n);
-      for (let r = 0; r < this.radial; r++) {
-        const a = (r / this.radial) * Math.PI * 2;
-        const cx = Math.cos(a);
-        const sx = Math.sin(a);
-        const nx = cx * this.n.x + sx * this.bn.x;
-        const ny = cx * this.n.y + sx * this.bn.y;
-        const nz = cx * this.n.z + sx * this.bn.z;
-        const k = (i * this.radial + r) * 3;
-        this.positions[k] = this.p.x + nx * this.radius;
-        this.positions[k + 1] = this.p.y + ny * this.radius;
-        this.positions[k + 2] = this.p.z + nz * this.radius;
-        this.normals[k] = nx;
-        this.normals[k + 1] = ny;
-        this.normals[k + 2] = nz;
-      }
-    }
-    this.geometry.attributes.position.needsUpdate = true;
-    this.geometry.attributes.normal.needsUpdate = true;
-  }
 }
 
 // ------------------------------------------------------------------ closed-form inverse kinematics
@@ -214,7 +109,7 @@ function solve(wrist, dir, current, out) {
 }
 
 // ------------------------------------------------------------------ station
-export function create(ctx, station) {
+export async function create(ctx, station) {
   const { mats, tags, pointer, rayToFloor, reduced } = ctx;
   const group = new THREE.Group();
   group.position.copy(station.center);
@@ -229,159 +124,82 @@ export function create(ctx, station) {
   const tickGeometry = new THREE.PlaneGeometry(0.004, 0.05);
   tickGeometry.rotateX(-Math.PI / 2);
   const tickMaterial = new THREE.MeshBasicMaterial({ color: "#6b7078" });
-  const ticks = new THREE.Group();
+  const ticks = new THREE.InstancedMesh(tickGeometry, tickMaterial, 72);
+  const tickMatrix = new THREE.Matrix4();
+  const tickQuaternion = new THREE.Quaternion();
+  const yAxisTick = new THREE.Vector3(0, 1, 0);
   for (let i = 0; i < 72; i++) {
     const a = (i / 72) * Math.PI * 2;
-    const t = mesh(tickGeometry, tickMaterial, Math.cos(a) * 1.21, PLINTH + 0.0015, Math.sin(a) * 1.21);
-    t.rotation.y = -a + Math.PI / 2;
-    t.scale.z = i % 6 === 0 ? 1.8 : 1;
-    ticks.add(t);
+    tickQuaternion.setFromAxisAngle(yAxisTick, -a + Math.PI / 2);
+    tickMatrix.compose(new THREE.Vector3(Math.cos(a) * 1.21, PLINTH + 0.0015, Math.sin(a) * 1.21), tickQuaternion, new THREE.Vector3(1, 1, i % 6 === 0 ? 1.8 : 1));
+    ticks.setMatrixAt(i, tickMatrix);
   }
   group.add(plinth, ring, ticks);
 
-  // the robot sits on the plinth; everything below is in its own frame (x forward, y up)
+  // ---------------------------------------------------------------- the robot from ABB's geometry
+  const loader = new GLTFLoader();
+  loader.setMeshoptDecoder(MeshoptDecoder);
+  const gltf = await loader.loadAsync("/models/abb_irb2400.glb");
+  gltf.scene.updateMatrixWorld(true);
+  const geometry = {};
+  gltf.scene.traverse((node) => {
+    if (!node.isMesh) return;
+    const g = node.geometry.clone();
+    g.applyMatrix4(node.matrixWorld); // undoes the quantisation transform
+    g.rotateX(-Math.PI / 2); // URDF z up → scene y up
+    geometry[node.name] = g;
+  });
+  // ABB graphite white: the shared two-coat industrial finish (satin under a clear coat on mid and high tiers)
+  const paint = mats.porcelain;
+  const linkMesh = (name, material = paint) => {
+    const m = new THREE.Mesh(geometry[name] || new THREE.BufferGeometry(), material);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    return m;
+  };
+
+  // the robot sits on the plinth; its own frame has x forward and y up
   const robot = new THREE.Group();
   robot.position.y = PLINTH;
   robot.rotation.y = 0.35;
   group.add(robot);
-
-  const parts = []; // { object, base, offset } for the exploded view
-  const part = (object, offset = [0, 0, 0]) => {
-    parts.push({ object, base: object.position.clone(), offset: new THREE.Vector3(...offset) });
-    return object;
-  };
-
-  // base casting and mounting plate
-  const baseGroup = part(new THREE.Group());
-  robot.add(baseGroup);
-  baseGroup.add(mesh(box(0.66, 0.04, 0.66, 0.018), mats.graphite, 0, 0.02, 0));
-  const boltGeometry = cyl(0.022, 0.022, 0.024, "y", 6);
-  for (const [x, z] of [[0.27, 0.27], [-0.27, 0.27], [0.27, -0.27], [-0.27, -0.27]]) baseGroup.add(mesh(boltGeometry, mats.steel, x, 0.052, z));
-  const castingProfile = [
-    new THREE.Vector2(0, 0.04), new THREE.Vector2(0.305, 0.04), new THREE.Vector2(0.305, 0.075), new THREE.Vector2(0.285, 0.1),
-    new THREE.Vector2(0.24, 0.17), new THREE.Vector2(0.232, 0.24), new THREE.Vector2(0.25, 0.275), new THREE.Vector2(0.255, 0.3), new THREE.Vector2(0, 0.3),
-  ];
-  const casting = mesh(new THREE.LatheGeometry(castingProfile, 72), mats.porcelain);
-  baseGroup.add(casting);
-  const connector = part(new THREE.Group(), [-0.2, 0, 0]);
-  connector.position.set(-0.245, 0.15, 0);
-  connector.add(mesh(box(0.06, 0.11, 0.17, 0.012), mats.graphite));
-  connector.add(mesh(cyl(0.024, 0.024, 0.04, "x", 24), mats.anodised, -0.04, 0.02, -0.04));
-  connector.add(mesh(cyl(0.024, 0.024, 0.04, "x", 24), mats.anodised, -0.04, 0.02, 0.04));
-  connector.add(mesh(cyl(0.026, 0.026, 0.006, "x", 24), mats.signal, -0.062, 0.02, 0.04));
-  baseGroup.add(connector);
-
-  // joint 1: turret
-  const turret = new THREE.Group();
-  turret.position.y = 0.3;
+  const baseLink = linkMesh("base_link");
+  robot.add(baseLink);
+  const turret = new THREE.Group(); // axis 1
   robot.add(turret);
-  const turretRing = mesh(cyl(0.258, 0.258, 0.045, "y", 72), mats.graphite, 0, 0.0225, 0);
-  turret.add(turretRing);
-  const turretBody = part(mesh(box(0.46, 0.3, 0.42, 0.07), mats.porcelain, -0.005, 0.2, 0), [0, 0.1, 0]);
-  turret.add(turretBody);
-  const j1Motor = part(new THREE.Group(), [-0.24, 0.02, 0]);
-  j1Motor.position.set(-0.2, 0.17, 0);
-  j1Motor.add(mesh(cyl(0.072, 0.072, 0.24, "y", 40), mats.anodised));
-  j1Motor.add(mesh(cyl(0.06, 0.06, 0.05, "y", 40), mats.graphite, 0, 0.145, 0));
-  j1Motor.add(mesh(cyl(0.074, 0.074, 0.012, "y", 40), mats.signal, 0, -0.08, 0));
-  turret.add(j1Motor);
-
-  // joint 2: shoulder reducer housing and motor
-  const shoulderZ = 0;
-  const shoulder = part(new THREE.Group(), [0, 0, 0.24]);
-  shoulder.position.set(A1, H1 - 0.3, shoulderZ);
-  shoulder.add(mesh(cyl(0.175, 0.175, 0.47, "z", 72), mats.graphite));
-  const capGeometry = cyl(0.152, 0.152, 0.022, "z", 72);
-  shoulder.add(mesh(capGeometry, mats.porcelain, 0, 0, 0.245), mesh(capGeometry, mats.porcelain, 0, 0, -0.245));
-  shoulder.add(boltCircle(mats.steel, 0.12, 8, 0.009, "z", 0.258));
-  turret.add(shoulder);
-  const j2Motor = part(new THREE.Group(), [0, 0, -0.3]);
-  j2Motor.position.set(A1, H1 - 0.3, -0.36);
-  j2Motor.add(mesh(cyl(0.088, 0.088, 0.22, "z", 48), mats.anodised));
-  j2Motor.add(mesh(cyl(0.072, 0.072, 0.06, "z", 48), mats.graphite, 0, 0, -0.14));
-  j2Motor.add(mesh(cyl(0.09, 0.09, 0.012, "z", 48), mats.signal, 0, 0, 0.1));
-  turret.add(j2Motor);
-  const pivotA = new THREE.Object3D();
-  pivotA.position.set(-0.24, 0.3, 0.27);
-  turret.add(pivotA);
-  turret.add(mesh(box(0.08, 0.08, 0.06, 0.012), mats.graphite, -0.24, 0.3, 0.255));
-
-  // upper arm (joint 2 rotates it)
-  const upper = new THREE.Group();
-  upper.position.set(A1, H1 - 0.3, shoulderZ);
+  const turretLink = linkMesh("link_1");
+  turret.add(turretLink);
+  const upper = new THREE.Group(); // axis 2 turns the lower arm
+  upper.position.set(A1, H1, 0);
   turret.add(upper);
-  const upperBody = part(mesh(linkGeometry(0.15, 0.112, A2, 0.2), mats.porcelain), [0.0, 0.0, 0.0]);
-  upper.add(upperBody);
-  const stripe = mesh(box(0.032, 0.36, 0.006, 0.003), mats.signal, 0.0, 0.33, 0.115);
-  upper.add(stripe);
-  const pivotB = new THREE.Object3D();
-  pivotB.position.set(-0.075, 0.3, 0.27);
-  upper.add(pivotB);
-  upper.add(mesh(box(0.07, 0.07, 0.07, 0.012), mats.graphite, -0.075, 0.3, 0.22));
-  const clampU = new THREE.Object3D();
-  clampU.position.set(-0.11, 0.42, -0.13);
-  upper.add(clampU);
-  upper.add(mesh(box(0.05, 0.05, 0.05, 0.01), mats.graphite, -0.1, 0.42, -0.115));
-
-  // joint 3 elbow
-  const elbow = part(new THREE.Group(), [0, 0, 0.22]);
-  elbow.position.set(0, A2, 0);
-  elbow.add(mesh(cyl(0.128, 0.128, 0.3, "z", 64), mats.graphite));
-  elbow.add(mesh(cyl(0.11, 0.11, 0.02, "z", 64), mats.porcelain, 0, 0, 0.158), mesh(cyl(0.11, 0.11, 0.02, "z", 64), mats.porcelain, 0, 0, -0.158));
-  elbow.add(boltCircle(mats.steel, 0.085, 6, 0.008, "z", 0.17));
-  upper.add(elbow);
-
-  // forearm (joint 3 rotates it)
-  const forearm = new THREE.Group();
+  const lowerArm = linkMesh("link_2");
+  upper.add(lowerArm);
+  const forearm = new THREE.Group(); // axis 3
   forearm.position.set(0, A2, 0);
   upper.add(forearm);
-  const rear = part(new THREE.Group(), [-0.16, 0.02, 0]);
-  rear.add(mesh(box(0.31, 0.22, 0.25, 0.055), mats.porcelain, -0.13, A3, 0));
-  const motorGeometry = cyl(0.046, 0.046, 0.075, "x", 36);
-  const motorCap = cyl(0.04, 0.04, 0.02, "x", 36);
-  for (const [y, z] of [[0.05, -0.062], [0.05, 0.062], [-0.055, 0]]) {
-    rear.add(mesh(motorGeometry, mats.anodised, -0.32, A3 + y, z));
-    rear.add(mesh(motorCap, mats.graphite, -0.367, A3 + y, z));
-  }
-  forearm.add(rear);
-  const anchorRear = new THREE.Object3D();
-  anchorRear.position.set(-0.2, A3 + 0.12, 0);
-  forearm.add(anchorRear);
-  const forearmTube = part(mesh(cyl(0.088, 0.088, ROLL_AT - 0.05, "x", 56), mats.porcelain, (ROLL_AT + 0.05) / 2, A3, 0), [0.03, 0, 0]);
-  forearm.add(forearmTube);
-  forearm.add(mesh(cyl(0.091, 0.091, 0.016, "x", 56), mats.graphite, ROLL_AT - 0.008, A3, 0));
-
-  // joint 4: forearm roll
-  const roll = new THREE.Group();
+  const housing = linkMesh("link_3");
+  forearm.add(housing);
+  const roll = new THREE.Group(); // axis 4
   roll.position.set(ROLL_AT, A3, 0);
   forearm.add(roll);
-  const wristReach = D4 - ROLL_AT;
-  const outer = part(new THREE.Group(), [0.06, 0, 0]);
-  outer.add(mesh(cyl(0.068, 0.08, wristReach - 0.06, "x", 56), mats.porcelain, (wristReach - 0.06) / 2, 0, 0));
-  const plate = box(0.13, 0.11, 0.026, 0.01);
-  outer.add(mesh(plate, mats.porcelain, wristReach - 0.015, 0, 0.074), mesh(plate, mats.porcelain, wristReach - 0.015, 0, -0.074));
-  roll.add(outer);
-
-  // joint 5: wrist pitch
-  const pitch = new THREE.Group();
-  pitch.position.set(wristReach, 0, 0);
+  const tube = linkMesh("link_4");
+  roll.add(tube);
+  const pitch = new THREE.Group(); // axis 5
+  pitch.position.set(D4 - ROLL_AT, 0, 0);
   roll.add(pitch);
-  const wristParts = part(new THREE.Group(), [0.1, 0, 0]);
-  wristParts.add(mesh(cyl(0.05, 0.05, 0.174, "z", 48), mats.graphite));
-  wristParts.add(mesh(cyl(0.046, 0.05, D6 - 0.02, "x", 48), mats.porcelain, (D6 - 0.02) / 2, 0, 0));
-  pitch.add(wristParts);
+  const wristLink = linkMesh("link_5");
+  pitch.add(wristLink);
   const wristCentre = new THREE.Object3D();
   pitch.add(wristCentre);
-
-  // joint 6: flange and laser tool
-  const flange = new THREE.Group();
+  const flange = new THREE.Group(); // axis 6
   flange.position.set(D6, 0, 0);
-  wristParts.add(flange);
-  const flangeParts = part(new THREE.Group(), [0.06, 0, 0]);
-  flangeParts.add(mesh(cyl(0.052, 0.052, 0.014, "x", 48), mats.aluminium, -0.007, 0, 0));
-  flangeParts.add(boltCircle(mats.ink, 0.037, 6, 0.0045, "x", 0.001));
-  flange.add(flangeParts);
-  const tool = part(new THREE.Group(), [0.1, 0, 0]);
+  pitch.add(flange);
+  const flangeLink = linkMesh("link_6", mats.anodised);
+  flange.add(flangeLink);
+
+  // the laser pointer tool on the flange
+  const tool = new THREE.Group();
+  flange.add(tool);
   tool.add(mesh(cyl(0.03, 0.03, 0.02, "x", 32), mats.anodised, 0.01, 0, 0));
   tool.add(mesh(cyl(0.026, 0.026, 0.11, "x", 32), mats.graphite, 0.075, 0, 0));
   tool.add(mesh(cyl(0.0275, 0.0275, 0.012, "x", 32), mats.signal, 0.105, 0, 0));
@@ -391,37 +209,11 @@ export function create(ctx, station) {
   const tip = new THREE.Object3D();
   tip.position.set(TOOL, 0, 0);
   tool.add(tip);
-  flange.add(tool);
+  shadows(tool);
 
-  // counterbalance cylinder between turret and upper arm
-  const counter = new THREE.Group();
-  const counterBodyGeometry = cyl(0.046, 0.046, 0.3, "z", 40);
-  counterBodyGeometry.translate(0, 0, 0.15);
-  const counterRodGeometry = cyl(0.017, 0.017, 0.34, "z", 24);
-  counterRodGeometry.translate(0, 0, -0.17);
-  const counterBody = mesh(counterBodyGeometry, mats.porcelain);
-  const counterBand = mesh(cyl(0.048, 0.048, 0.03, "z", 40), mats.graphite, 0, 0, 0.05);
-  const counterRod = mesh(counterRodGeometry, mats.steel);
-  counter.add(counterBody, counterBand, counterRod);
-  robot.add(counter);
-  const counterExplode = new THREE.Vector3(0, 0.03, 0.2);
-
-  // cable dress pack
-  const cable = new Cable(mats.rubber);
-  robot.add(cable.mesh);
-  const anchorBase = new THREE.Object3D();
-  anchorBase.position.set(-0.21, 0.3, -0.16);
-  turret.add(anchorBase);
-
-  shadows(group);
   plinth.castShadow = false;
   ring.castShadow = false;
-  ticks.traverse((o) => (o.castShadow = false));
-
-  // merge static sub-parts (bolts, caps, housings) per material, never across moving nodes
-  const moving = new Set([robot, turret, upper, forearm, roll, pitch, flange, counter, counterRod, cable.mesh, ...parts.map((p) => p.object)]);
-  mergeStatic(ticks, moving);
-  for (const node of [robot, ...moving]) if (node !== cable.mesh && node !== counterRod) mergeStatic(node, moving);
+  ticks.castShadow = false;
 
   // the laser beam and its spot
   const beamGeometry = new THREE.CylinderGeometry(0.0032, 0.0032, 1, 10, 1, true);
@@ -457,21 +249,29 @@ export function create(ctx, station) {
   laser.add(beam, beamGlow, spot, reticle);
   ctx.scene.add(laser);
 
-  // ---------------------------------------------------------------- annotations
+  // ---------------------------------------------------------------- annotations, one per link
+  const centreOf = (m) => {
+    m.geometry.computeBoundingBox();
+    return m.geometry.boundingBox.getCenter(new THREE.Vector3());
+  };
+  const topOf = (m) => {
+    m.geometry.computeBoundingBox();
+    const box = m.geometry.boundingBox;
+    return new THREE.Vector3((box.min.x + box.max.x) / 2, box.max.y, (box.min.z + box.max.z) / 2);
+  };
   const tagDefs = [
-    [baseGroup, "Base casting", "Bolted to the floor; it carries every reaction force.", "left", [0, 0.16, 0]],
-    [j1Motor, "Joint 1 servomotor", "Turns the whole arm about the vertical axis.", "left", [0, 0.05, 0]],
-    [shoulder, "Cycloidal reducer · joint 2", "Stiff, shock-tolerant reduction where the torque is highest.", "right", [0, 0, 0.26]],
-    [counter, "Counterbalance cylinder", "Carries the upper arm’s weight so the joint 2 motor doesn’t have to.", "right", [0, 0, 0.18]],
-    [elbow, "Reducer · joint 3", "The elbow: the forearm’s whole load passes through here.", "right", [0, 0, 0.17]],
-    [rear, "Wrist motor pack", "Three servomotors drive joints 4, 5 and 6 through shafts in the forearm.", "left", [-0.36, A3, 0]],
-    [wristCentre, "Spherical wrist", "Joints 4, 5 and 6 meet at one point, so position and orientation solve separately.", "right", [0, 0, 0]],
-    [flangeParts, "Tool flange", "A bolt circle that takes any end effector.", "left", [0, 0.06, 0]],
-    [tip, "Laser pointer tool", "Marks the point the inverse kinematics is solving for.", "right", [0, 0, 0]],
+    [baseLink, "Base", "Bolted to the floor; axis 1 turns on top of it.", "left", centreOf(baseLink)],
+    [turretLink, "Axis 1 · turret", "Swings the whole arm about the vertical.", "left", centreOf(turretLink)],
+    [lowerArm, "Lower arm", "705 mm between axes 2 and 3.", "right", centreOf(lowerArm)],
+    [housing, "Upper arm housing", "Axis 3 pivots here; the forearm starts 135 mm above it.", "right", topOf(housing)],
+    [tube, "Axis 4 · forearm roll", "Turns the forearm tube and everything beyond it.", "left", centreOf(tube)],
+    [wristLink, "Axis 5 · wrist", "Axes 4, 5 and 6 meet at one point, so position and orientation solve separately.", "right", new THREE.Vector3(0, 0, 0)],
+    [flangeLink, "Axis 6 · tool flange", "Takes the end effector.", "left", centreOf(flangeLink)],
+    [tip, "Laser pointer tool", "Marks the point the inverse kinematics is solving for.", "right", new THREE.Vector3(0, 0, 0)],
   ];
   const anatomyTags = tagDefs.map(([object, title, note, side, offset]) => {
     const anchor = new THREE.Object3D();
-    anchor.position.set(...offset);
+    anchor.position.copy(offset);
     object.add(anchor);
     return tags.add({ title, note, side, object: anchor, group: "anatomy" });
   });
@@ -517,9 +317,6 @@ export function create(ctx, station) {
   const tipWorld = new THREE.Vector3();
   const toolDir = new THREE.Vector3();
   const hit = new THREE.Vector3();
-  const a = new THREE.Vector3();
-  const b = new THREE.Vector3();
-  const cablePoints = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
   const quat = new THREE.Quaternion();
   const yAxis = new THREE.Vector3(0, 1, 0);
   let readoutClock = 0;
@@ -598,34 +395,15 @@ export function create(ctx, station) {
       }
       apply();
 
-      // exploded view: every module slides out along its own direction
-      for (const p of parts) p.object.position.copy(p.base).addScaledVector(p.offset, e);
-      upper.position.set(A1, H1 - 0.3 + 0.12 * e, shoulderZ);
-      forearm.position.set(0, A2 + 0.1 * e, 0);
-      roll.position.set(ROLL_AT + 0.08 * e, A3, 0);
-      pitch.position.set(wristReach + 0.07 * e, 0, 0);
-      flange.position.set(D6 + 0.04 * e, 0, 0);
-
-      // counterbalance cylinder follows its two pivots
+      // exploded view: each link separates from the one before it along the chain
+      turret.position.y = 0.12 * e;
+      upper.position.set(A1, H1 + 0.16 * e, 0);
+      forearm.position.set(0, A2 + 0.14 * e, 0);
+      roll.position.set(ROLL_AT + 0.12 * e, A3, 0);
+      pitch.position.set(D4 - ROLL_AT + 0.1 * e, 0, 0);
+      flange.position.set(D6 + 0.07 * e, 0, 0);
+      tool.position.x = 0.08 * e;
       group.updateMatrixWorld(true);
-      pivotA.getWorldPosition(a);
-      pivotB.getWorldPosition(b);
-      robot.worldToLocal(a);
-      robot.worldToLocal(b);
-      a.addScaledVector(counterExplode, e);
-      b.addScaledVector(counterExplode, e);
-      counter.position.copy(a);
-      counter.lookAt(robot.localToWorld(tmp.copy(b)));
-      counterRod.position.z = a.distanceTo(b);
-
-      // cable from the turret, along the upper arm, to the wrist motor pack
-      anchorBase.getWorldPosition(cablePoints[0]);
-      clampU.getWorldPosition(cablePoints[1]);
-      anchorRear.getWorldPosition(cablePoints[3]);
-      cablePoints[2].copy(cablePoints[1]).lerp(cablePoints[3], 0.5).add(tmp.set(0, 0.12, 0));
-      for (const p of cablePoints) robot.worldToLocal(p);
-      cable.update(cablePoints);
-      cable.mesh.visible = e < 0.2;
 
       // laser from the real tool pose to wherever it actually lands
       tip.getWorldPosition(tipWorld);

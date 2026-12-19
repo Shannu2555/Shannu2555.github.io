@@ -3,7 +3,7 @@
 Live site: **https://shanmukhnarayanachaganti.pages.dev/**
 
 One continuous 3D scene behind the whole page. A vermilion line runs through every chapter;
-scrolling moves a single camera along it — from an industrial arm solving inverse kinematics,
+scrolling moves a single camera along it — from an ABB IRB 2400 solving inverse kinematics,
 past a spraying drone that comes apart in the air, to a laboratory desk with a myCobot 280 Pi,
 across five robot studies replayed from recorded data, through a reel of hand-built prototypes,
 into a rock garden with a drivable rocker-bogie rover and a kart brake on a stand, and up over the
@@ -11,9 +11,9 @@ whole workcell to its end at dusk.
 
 | Place | What it shows | Source |
 |---|---|---|
-| Arrival | Representative six-axis industrial arm: closed-form inverse kinematics (spherical wrist), joint dynamics, a laser tool that lands where you point, exploded view with callouts | modelled here; labelled as an illustration |
+| Arrival | ABB IRB 2400 six-axis industrial robot on its real link lengths and joint limits: closed-form inverse kinematics (spherical wrist), servo-like joint dynamics, a laser tool that lands where you point, exploded view with one callout per link | geometry: [ros-industrial/abb](https://github.com/ros-industrial/abb) `abb_irb2400_support` (Apache-2.0, see `public/models/LICENSE-ros-industrial-abb.txt`); converted by `tools/cad/irb2400/` |
 | Systems | Agricultural spraying hexacopter over a crop field: twisted folding propellers, tank, pump, nozzles, spray; flies the row with the scroll, then separates into labelled subsystems | study model, labelled as not his project |
-| Laboratory desk | Sign language to Braille: myCobot 280 Pi from the manufacturer's robot description, Braille pressing with numerical inverse kinematics on the published joint limits, PyBullet-style monitor, draggable simulation/hardware split, SSH session | geometry: [elephantrobotics/mycobot_ros](https://github.com/elephantrobotics/mycobot_ros) (BSD 3-Clause, see `public/models/LICENSE-mycobot_ros.txt`) |
+| Laboratory desk | Sign language to Braille: myCobot 280 Pi from Elephant Robotics' official 3D model (STEP), registered to the joint chain of their robot description; Braille pressing with numerical inverse kinematics on the published joint limits, PyBullet-style monitor, draggable simulation/hardware split, SSH session | geometry: [Elephant Robotics product drawings](https://docs.elephantrobotics.com/docs/mycobot_280_pi_en/3-FunctionsAndApplications/8.SupportingResources/8.2-ProductDrawings/), converted by `tools/cad/`; joint chain: [elephantrobotics/mycobot_ros](https://github.com/elephantrobotics/mycobot_ros) (BSD 3-Clause, see `public/models/LICENSE-mycobot_ros.txt`) |
 | Study 01–05 | Nav2 stopping error, MPC vs pure pursuit, EKF tower, camera line following, digital-twin method | his repositories (linked on the page) |
 | Built by hand | Pinned horizontal reel of six builds; the camera trucks past backlit photographs in step; each build opens into a sheet with GSAP Flip | his photographs |
 | Experience | Typographic timeline, then a representative rocker-bogie rover (suspension solved from the terrain under each wheel, scroll-driven crossing, drive mode with keys or touch stick, motor casing exploded — his part types in vermilion) and a kart rear disc brake (scroll-scrubbed exploded view, hold-to-brake with heat) | representative models, labelled |
@@ -22,13 +22,15 @@ whole workcell to its end at dusk.
 ## How it is built
 
 - `index.html` — all content, in ten chapters; every `[data-cam]` step is a camera position, and `[data-hold]` steps are pinned while their own progress scrubs an animation.
-- `src/main.js` — fonts, Lenis smooth scrolling, loader, cursor, magnetic buttons, glass tilt, reveals, the builds reel and the interactive hero type.
+- `src/main.js` — fonts, Lenis smooth scrolling, loader, cursor, magnetic buttons, build-plate tilt, reveals, the builds reel and the interactive hero type.
 - `src/ui/journey.js` — scroll position → "between step i and i + 1" plus progress through held steps; heads-up bar morph and the map overlay's iris.
 - `src/ui/text.js` — reveals: masked line splits, side-aware panel wipes, ruled rows, image shutters, drawn diagrams, counting numbers.
 - `src/ui/reel.js` — pinned horizontal gallery and the Flip sheet. `src/ui/hero-type.js` — variable-font proximity type.
 - `src/world/world.js` — the single WebGL renderer: quality tiers, adaptive resolution, sky, floor, the self-drawing line, map pins, callouts, lazy loading of each place, and camera tracking/override hooks for moving machines.
+- `src/world/studio.js` — the procedural studio cyclorama used as the environment map. `src/world/post.js` — ambient occlusion on the high tier, only while frame times leave headroom (`?nopost` turns it off).
 - `src/world/choreography.js` — where each place stands, the camera for each step (desktop and phone), the light for each chapter.
 - `src/world/stations/*.js` — one module per place (`arm`, `drone`, `sign`, `nav`, `rover`, `brake`, …). `legacy.js` runs the recorded-data figures in `src/scenes/` inside the shared world.
+- `tools/cad/` — the conversion pipelines for the two real robots: the myCobot 280 Pi STEP file and the IRB 2400 meshes, to compressed glTF.
 - `src/lost.js` and `404.html` — the not-found page.
 - `tools/build_data.py` — rebuilds `public/data/*.json` from the study repositories.
 
@@ -49,4 +51,4 @@ powershell -ExecutionPolicy Bypass -File tools\deploy.ps1  # Cloudflare Pages
 
 Add `?quality=low|mid|high` or `?dpr=1` to the address to force a rendering tier or pixel ratio.
 
-© 2026 Shanmukh Narayana Chaganti. The myCobot 280 Pi meshes remain under their original licence.
+© 2026 Shanmukh Narayana Chaganti. Third-party robot geometry — the myCobot 280 Pi (Elephant Robotics) and the IRB 2400 (ABB, via ROS-Industrial) — remains under its original terms and licences.

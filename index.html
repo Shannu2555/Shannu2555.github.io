@@ -136,11 +136,11 @@
         <article class="panel panel--left">
           <p class="panel__label"><span>01</span>Anatomy</p>
           <h2 class="panel__title" data-split="lines">Read a machine <em>as an assembly.</em></h2>
-          <p>The arm beside you is a representative six-axis industrial robot I modelled for this page, pulled apart into the modules you would design, source and assemble. Its wrist axes meet at one point, so position and orientation solve separately: the inverse kinematics (IK) run in closed form, live, every frame.</p>
+          <p>The arm beside you is an ABB IRB 2400, a six-axis industrial robot, built from ABB’s own geometry on its real link lengths and joint limits, then pulled apart link by link. Its wrist axes meet at one point, so position and orientation solve separately: the inverse kinematics (IK) run in closed form, live, every frame.</p>
           <div class="panel__actions">
             <button class="button button--small" type="button" data-explode aria-pressed="true" data-magnetic><span class="button__label" data-explode-label>Assemble it</span></button>
           </div>
-          <p class="scope"><span class="scope__mark" aria-hidden="true"></span>An illustrative model, not a product I designed. Every labelled module is a real component type found in arms of this class.</p>
+          <p class="scope"><span class="scope__mark" aria-hidden="true"></span>ABB’s robot, shown for its kinematics — not a machine I designed. Geometry from the ROS-Industrial support package for the IRB 2400.</p>
         </article>
       </div>
       <div class="step step--hold" data-cam="systems" data-hold>
@@ -792,7 +792,7 @@
         </div>
       </div>
       <footer class="colophon">
-        <p>Every number on this page comes from the repositories linked beside it, and the studies replay those recorded runs. Four models are illustrations and say so: the industrial arm, the spraying drone, the rover and the kart brake — on the rover, the part types I designed are marked. The digital-twin figure illustrates a method. The myCobot 280 Pi geometry and joint limits come from Elephant Robotics’ open robot description, used under the three-clause Berkeley Software Distribution (BSD) licence (<a href="/models/LICENSE-mycobot_ros.txt">licence text</a>).</p>
+        <p>Every number on this page comes from the repositories linked beside it, and the studies replay those recorded runs. Three models are illustrations and say so: the spraying drone, the rover and the kart brake — on the rover, the part types I designed are marked. The digital-twin figure illustrates a method. The myCobot 280 Pi is built from Elephant Robotics’ published 3D model of the product, placed on the joint chain and limits of their open robot description, used under the three-clause Berkeley Software Distribution (BSD) licence (<a href="/models/LICENSE-mycobot_ros.txt">licence text</a>). The ABB IRB 2400 geometry comes from the ROS-Industrial support package, used under the Apache License 2.0 (<a href="/models/LICENSE-ros-industrial-abb.txt">licence text</a>).</p>
         <p>Set in Archivo, Newsreader and Martian Mono · built with three.js, GSAP and Lenis · © 2026 Shanmukh Narayana Chaganti</p>
       </footer>
     </section>

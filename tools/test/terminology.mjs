@@ -43,7 +43,7 @@ const TERMS = {
   "BSD": /Berkeley Software Distribution \(BSD\)/i,
 };
 // names, products and universally understood forms that need no introduction
-const KNOWN = new Set(["3D", "2D", "PDF", "SOLIDWORKS", "CESS", "SPIDER-Q", "ESP32", "AT89C51", "MATLAB", "OK", "UNION", "RPM", "C++", "GSAP", "II", "I", "ROS"]);
+const KNOWN = new Set(["3D", "2D", "PDF", "SOLIDWORKS", "CESS", "SPIDER-Q", "ESP32", "AT89C51", "MATLAB", "OK", "UNION", "RPM", "C++", "GSAP", "II", "I", "ROS", "ABB", "IRB"]);
 
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });

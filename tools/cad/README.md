@@ -29,3 +29,17 @@ What `convert.mjs` does:
 6. Writes one node per link, one primitive per finish, quantised and meshopt-compressed; the
    URDF's flat mounting plate (`g_base`) is carried across because the STEP has no plate.
 
+# ABB IRB 2400 → web
+
+The opening robot is ABB's IRB 2400, built from the visual meshes in the ROS-Industrial support
+package `abb_irb2400_support` (https://github.com/ros-industrial/abb, Apache License 2.0; licence
+text in `public/models/LICENSE-ros-industrial-abb.txt`). The link lengths and joint limits the
+page's inverse kinematics use are the ones in that package's URDF.
+
+```
+# copy abb_irb2400_support/meshes/irb2400/visual/*.dae into tools/cad/irb2400/meshes/
+cd tools/cad/irb2400
+npm i --no-save @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions meshoptimizer
+node convert-irb.mjs   # one node per URDF link, link frames kept (z up, metres), normals creased at 35°
+node pack-irb.mjs      # quantised + meshopt → abb_irb2400.glb (copy into public/models)
+```

@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+// Converts the ROS-Industrial ABB IRB 2400 visual meshes (Collada, Apache-2.0) to one GLB with a
+// node per URDF link, geometry in that link's frame (z up, metres), normals creased at 35°.
+import * as THREE from "three";
+import { ColladaLoader } from "three/addons/loaders/ColladaLoader.js";
+import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+import { mergeGeometries, mergeVertices, toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+const links = ["base_link", "link_1", "link_2", "link_3", "link_4", "link_5", "link_6"];
+const loader = new ColladaLoader();
+const out = new THREE.Scene();
+const report = {};
+for (const name of links) {
+  const collada = await loader.loadAsync(`/meshes/${name}.dae`);
+  // Collada loader turns Z_UP into Y_UP with a rotation on the root; undo it so the link frame stays z up
+  collada.scene.rotation.set(0, 0, 0);
+  collada.scene.updateMatrixWorld(true);
+  const parts = [];
+  collada.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    let g = o.geometry.clone();
+    g.applyMatrix4(o.matrixWorld);
+    for (const key of Object.keys(g.attributes)) if (key !== "position") g.deleteAttribute(key);
+    g = g.index ? g.toNonIndexed() : g;
+    parts.push(g);
+  });
+  let merged = mergeGeometries(parts, false);
+  merged = toCreasedNormals(merged, THREE.MathUtils.degToRad(35));
+  merged = mergeVertices(merged, 1e-6);
+  merged.computeBoundingBox();
+  report[name] = { triangles: merged.index.count / 3, min: merged.boundingBox.min.toArray().map((v) => +v.toFixed(3)), max: merged.boundingBox.max.toArray().map((v) => +v.toFixed(3)) };
+  const mesh = new THREE.Mesh(merged, new THREE.MeshStandardMaterial({ name: name === "link_6" ? "flange" : "paint" }));
+  mesh.name = name;
+  out.add(mesh);
+}
+const exporter = new GLTFExporter();
+const glb = await exporter.parseAsync(out, { binary: true });
+window.result = { report, bytes: Array.from(new Uint8Array(glb)) };
+window.done = true;
+</script>
+</body>
+</html>
