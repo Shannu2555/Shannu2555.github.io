@@ -6,7 +6,6 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { BRAILLE, cleanWord, renderCells } from "../../braille.js";
 import { shadows } from "../materials.js";
@@ -119,24 +118,6 @@ function inverse(target, seed) {
 // ------------------------------------------------------------------ small helpers
 function box(w, h, d, r, material) {
   return new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, r), material);
-}
-
-function dequantise(mesh) {
-  const source = mesh.geometry;
-  const position = source.attributes.position;
-  const array = new Float32Array(position.count * 3);
-  for (let i = 0; i < position.count; i++) {
-    array[i * 3] = position.getX(i);
-    array[i * 3 + 1] = position.getY(i);
-    array[i * 3 + 2] = position.getZ(i);
-  }
-  let geometry = new THREE.BufferGeometry();
-  geometry.setAttribute("position", new THREE.BufferAttribute(array, 3));
-  if (source.index) geometry.setIndex(source.index.clone());
-  mesh.updateMatrix();
-  geometry.applyMatrix4(mesh.matrix);
-  geometry = toCreasedNormals(geometry, THREE.MathUtils.degToRad(38));
-  return geometry;
 }
 
 function terminalCanvas() {
@@ -272,17 +253,32 @@ export async function create(ctx, station) {
   mouse.position.set(-0.55, DESK_TOP + 0.008, 0.3);
   group.add(keyboard, mouse);
 
-  // ---------------------------------------------------------------- the robot from the manufacturer's geometry
+  // ---------------------------------------------------------------- the robot from the manufacturer's own 3D model
+  // Elephant Robotics' official myCobot 280 Pi STEP, converted offline (tools/cad): every body is
+  // assigned to its URDF link, internal parts are culled, ambient occlusion is baked per link
+  // into vertex colours, and the light version serves phones and tablets.
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
-  const gltf = await loader.loadAsync("/models/mycobot_280_pi.glb");
-  const geometries = {};
+  const file = quality.tier === "high" ? "/models/mycobot_280_pi_official.glb" : "/models/mycobot_280_pi_official_lite.glb";
+  const gltf = await loader.loadAsync(file);
+  gltf.scene.updateMatrixWorld(true);
+  const parts = {}; // link name → [{ geometry, kind }]
   gltf.scene.traverse((node) => {
-    if (node.isMesh) geometries[node.name || node.parent?.name] = dequantise(node);
+    if (!node.isMesh) return;
+    const link = node.parent && node.parent !== gltf.scene ? node.parent.name : node.name;
+    const geometry = node.geometry.clone();
+    geometry.applyMatrix4(node.matrixWorld); // undoes the quantisation transform
+    (parts[link] = parts[link] || []).push({ geometry, kind: node.material?.name || "shell" });
   });
-  const shell = new THREE.MeshPhysicalMaterial({ color: "#f2f1ee", roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.35 });
-  const baseMaterial = new THREE.MeshStandardMaterial({ color: "#2c2f35", roughness: 0.55, metalness: 0.2 });
-  const flangeMaterial = new THREE.MeshStandardMaterial({ color: "#b9bec5", roughness: 0.35, metalness: 0.6 });
+  // physically based finishes: satin injection-moulded shells, the grey end flange, the
+  // black LED-matrix module, nickel-plated connectors and the anodised mounting plate
+  const finishes = {
+    shell: new THREE.MeshPhysicalMaterial({ color: "#f2f0eb", roughness: 0.4, clearcoat: 0.22, clearcoatRoughness: 0.38, vertexColors: true }),
+    flange: new THREE.MeshPhysicalMaterial({ color: "#d3d4d4", roughness: 0.46, clearcoat: 0.1, vertexColors: true }),
+    module: new THREE.MeshPhysicalMaterial({ color: "#1a1c20", roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.2, vertexColors: true }),
+    metal: new THREE.MeshStandardMaterial({ color: "#c9cbce", roughness: 0.27, metalness: 1, vertexColors: true }),
+    plate: new THREE.MeshStandardMaterial({ color: "#2a2d33", roughness: 0.42, metalness: 0.65, vertexColors: true }),
+  };
   const pointerMaterial = new THREE.MeshStandardMaterial({ color: "#e4607f", roughness: 0.45 });
   const capMaterial = new THREE.MeshStandardMaterial({ color: "#3dbb6e", roughness: 0.45 });
 
@@ -294,13 +290,15 @@ export async function create(ctx, station) {
     const root = new THREE.Group();
     root.rotation.x = -Math.PI / 2;
     const meshFor = (name) => {
-      const geometry = geometries[name];
-      if (!geometry) return new THREE.Group();
-      const material = sim ? (name === "g_base" || name === "joint6_flange" ? simDark : simShell) : name === "g_base" ? baseMaterial : name === "joint6_flange" ? flangeMaterial : shell;
-      const m = new THREE.Mesh(geometry, material);
-      m.castShadow = !sim;
-      m.receiveShadow = !sim;
-      return m;
+      const holder = new THREE.Group();
+      for (const { geometry, kind } of parts[name] || []) {
+        const material = sim ? (kind === "shell" ? simShell : simDark) : finishes[kind] || finishes.shell;
+        const m = new THREE.Mesh(geometry, material);
+        m.castShadow = !sim;
+        m.receiveShadow = !sim;
+        holder.add(m);
+      }
+      return holder;
     };
     root.add(meshFor("g_base"), meshFor("joint1"));
     const rotors = [];

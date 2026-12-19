@@ -1,0 +1,87 @@
+﻿<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#f2f0ec;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+// Articulates the official model and the URDF visual model with the same joint angles and
+// overlays them (URDF in translucent red) to check that every body rides on the right link.
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+const JOINTS = [
+  { xyz: [0, 0, 0.13956], rpy: [0, 0, 0], link: "joint2" },
+  { xyz: [0, 0, -0.001], rpy: [0, 1.5708, -1.5708], link: "joint3" },
+  { xyz: [-0.1104, 0, 0], rpy: [0, 0, 0], link: "joint4" },
+  { xyz: [-0.096, 0, 0.06462], rpy: [0, 0, -1.5708], link: "joint5" },
+  { xyz: [0, -0.07318, -0.001], rpy: [1.5708, -1.5708, 0], link: "joint6" },
+  { xyz: [0, 0.0456, 0], rpy: [-1.5708, 0, 0], link: "joint6_flange" },
+];
+const params = new URLSearchParams(location.search);
+const q = (params.get("q") || "0.6,-0.7,0.9,-0.6,0.8,1.2").split(",").map(Number);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#f2f0ec");
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const sun = new THREE.DirectionalLight("#ffffff", 2);
+sun.position.set(1, 2, 1.5);
+scene.add(sun);
+const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);
+const official = await loader.loadAsync(params.get("file") || "/cad/mycobot_280_pi_official.glb");
+const urdf = await loader.loadAsync("/models/mycobot_280_pi_urdf_reference.glb");
+function linkMeshes(gltf) {
+  const out = {};
+  gltf.scene.updateMatrixWorld(true);
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    const name = o.name && out[o.name] === undefined && ["g_base", "joint1", "joint2", "joint3", "joint4", "joint5", "joint6", "joint6_flange"].includes(o.name) ? o.name : o.parent?.name;
+    const g = o.geometry.clone();
+    g.applyMatrix4(o.matrixWorld);
+    (out[name] = out[name] || []).push({ geometry: g, material: o.material });
+  });
+  return out;
+}
+function build(parts, override) {
+  const root = new THREE.Group();
+  root.rotation.x = -Math.PI / 2;
+  const add = (parent, name) => (parts[name] || []).forEach((p) => parent.add(new THREE.Mesh(p.geometry, override || p.material)));
+  add(root, "joint1");
+  let parent = root;
+  JOINTS.forEach((j, i) => {
+    const frame = new THREE.Group();
+    frame.position.set(...j.xyz);
+    frame.rotation.set(j.rpy[0], j.rpy[1], j.rpy[2], "ZYX");
+    const rotor = new THREE.Group();
+    rotor.rotation.z = q[i];
+    frame.add(rotor);
+    add(rotor, j.link);
+    parent.add(frame);
+    parent = rotor;
+  });
+  return root;
+}
+const a = build(linkMeshes(official), params.get("plain") ? new THREE.MeshStandardMaterial({ color: "#eeeeea", roughness: 0.45 }) : null);
+scene.add(a);
+if (!params.get("solo")) {
+  const b = build(linkMeshes(urdf), new THREE.MeshBasicMaterial({ color: "#ff2a00", transparent: true, opacity: 0.28, depthWrite: false }));
+  scene.add(b);
+}
+const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.01, 20);
+window.view = (az, el, d, ty = 0.2) => {
+  camera.position.set(d * Math.cos(el) * Math.sin(az), ty + d * Math.sin(el), d * Math.cos(el) * Math.cos(az));
+  camera.lookAt(0, ty, 0);
+  renderer.render(scene, camera);
+};
+window.ready = true;
+</script>
+</body>
+</html>
+

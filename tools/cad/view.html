@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#f2f0ec;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+const params = new URLSearchParams(location.search);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#f2f0ec");
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const sun = new THREE.DirectionalLight("#ffffff", 1.8);
+sun.position.set(1, 2, 1.5);
+scene.add(sun, new THREE.HemisphereLight("#ffffff", "#b8b2a8", 0.6));
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.01, 20);
+const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);
+const gltf = await loader.loadAsync(params.get("file") || "/cad/preview.glb");
+const root = gltf.scene;
+if (params.get("colors") === "step") {
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const c = o.parent?.userData?.color || o.userData?.color;
+    o.material = new THREE.MeshStandardMaterial({ color: c ? new THREE.Color(c[0], c[1], c[2]) : new THREE.Color("#c03030"), roughness: 0.5 });
+  });
+}
+root.rotation.x = -Math.PI / 2; // z up → y up
+scene.add(root);
+const box = new THREE.Box3().setFromObject(root);
+const centre = box.getCenter(new THREE.Vector3());
+const size = box.getSize(new THREE.Vector3()).length();
+window.view = (az, el, zoom = 1, target = null) => {
+  const t = target ? new THREE.Vector3(...target) : centre;
+  const d = size * 1.25 / zoom;
+  camera.position.set(t.x + d * Math.cos(el) * Math.sin(az), t.y + d * Math.sin(el), t.z + d * Math.cos(el) * Math.cos(az));
+  camera.lookAt(t);
+  renderer.render(scene, camera);
+};
+window.ready = true;
+</script>
+</body>
+</html>
