@@ -8,7 +8,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { BRAILLE, cleanWord, renderCells } from "../../braille.js";
-import { shadows } from "../materials.js";
+import { shadows, microSurface } from "../materials.js";
 
 // joints exactly as published in elephantrobotics/mycobot_ros (mycobot_280_pi.urdf)
 const JOINTS = [
@@ -279,6 +279,11 @@ export async function create(ctx, station) {
     metal: new THREE.MeshStandardMaterial({ color: "#c9cbce", roughness: 0.27, metalness: 1, vertexColors: true }),
     plate: new THREE.MeshStandardMaterial({ color: "#2a2d33", roughness: 0.42, metalness: 0.65, vertexColors: true }),
   };
+  if (quality.tier !== "low") {
+    microSurface(finishes.shell, { scale: 1100, strength: 0.022, key: "moulded" });
+    microSurface(finishes.flange, { scale: 1100, strength: 0.03, key: "moulded" });
+    microSurface(finishes.plate, { scale: 2400, strength: 0.05, key: "anodised" });
+  }
   const pointerMaterial = new THREE.MeshStandardMaterial({ color: "#e4607f", roughness: 0.45 });
   const capMaterial = new THREE.MeshStandardMaterial({ color: "#3dbb6e", roughness: 0.45 });
 

@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { shadows, mergeStatic } from "../materials.js";
+import { shadows, mergeStatic, microSurface } from "../materials.js";
 
 // ------------------------------------------------------------------ dimensions (metres)
 const R = 0.13; // wheel radius
@@ -234,6 +234,7 @@ export function create(ctx, station) {
   const stone = new THREE.MeshStandardMaterial({ color: "#8e7a68", roughness: 0.9, metalness: 0, flatShading: true });
   const composite = new THREE.MeshPhysicalMaterial({ color: "#e9e5de", roughness: 0.5, metalness: 0, clearcoat: 0.25, clearcoatRoughness: 0.5 });
   const lens = new THREE.MeshPhysicalMaterial({ color: "#0d1016", roughness: 0.05, metalness: 0.2, clearcoat: 1 });
+  if (quality.tier !== "low") microSurface(composite, { scale: 1300, strength: 0.045, key: "composite" });
 
   // ---------------------------------------------------------------- the yard
   const segments = quality.tier === "low" ? 90 : quality.tier === "mid" ? 130 : 170;

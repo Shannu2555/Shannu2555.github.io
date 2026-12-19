@@ -5,7 +5,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { shadows } from "../materials.js";
+import { shadows, microSurface } from "../materials.js";
 
 const Y0 = 0.78; // axle height
 const XD = 0.34; // disc mid-plane along the axle, outboard of the right bearing
@@ -108,13 +108,19 @@ export function create(ctx, station) {
   group.position.copy(station.center);
   group.rotation.y = -0.35;
 
-  const castIron = new THREE.MeshStandardMaterial({ color: "#8d9196", roughness: 0.38, metalness: 0.92, emissive: new THREE.Color("#000000") });
+  // ground steel braking faces read bright and finely streaked, like a machined rotor
+  const castIron = new THREE.MeshStandardMaterial({ color: "#aeb2b7", roughness: 0.3, metalness: 1, emissive: new THREE.Color("#000000") });
   const friction = new THREE.MeshStandardMaterial({ color: "#3b3631", roughness: 0.95, metalness: 0.1 });
   const caliperPaint = new THREE.MeshPhysicalMaterial({ color: "#23262c", roughness: 0.32, metalness: 0.65, clearcoat: 0.6, clearcoatRoughness: 0.25 });
   const chrome = new THREE.MeshStandardMaterial({ color: "#d9dde2", roughness: 0.12, metalness: 1.0 });
   const braided = new THREE.MeshStandardMaterial({ color: "#7e848b", roughness: 0.55, metalness: 0.8 });
   const reservoirMaterial = new THREE.MeshPhysicalMaterial({ color: "#f3efe6", roughness: 0.25, transmission: quality.tier === "high" ? 0.6 : 0, transparent: true, opacity: 0.82, thickness: 0.01 });
   const fluid = new THREE.MeshStandardMaterial({ color: "#d39a2e", roughness: 0.3, metalness: 0 });
+  if (quality.tier !== "low") {
+    microSurface(castIron, { scale: 2600, strength: 0.05, key: "ground" });
+    microSurface(caliperPaint, { scale: 700, strength: 0.03, key: "paint" });
+    microSurface(friction, { scale: 1600, strength: 0.2, key: "pad" });
+  }
 
   // ---------------------------------------------------------------- stand
   const stand = new THREE.Group();

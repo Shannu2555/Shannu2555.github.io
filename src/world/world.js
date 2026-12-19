@@ -2,7 +2,7 @@
 // vermilion line, the camera route and the stations that load as the camera approaches.
 import * as THREE from "three";
 import { gsap } from "gsap";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { studioEnvironment } from "./studio.js";
 import { STATIONS, LINE, CAMERAS, ATMOSPHERES, CAMERA_ATMOSPHERE } from "./choreography.js";
 import { materials } from "./materials.js";
 import { Tags } from "./tags.js";
@@ -384,11 +384,7 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
   const mats = materials(quality);
 
   const envTask = (async () => {
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envScene = new RoomEnvironment();
-    scene.environment = pmrem.fromScene(envScene, 0.035).texture;
-    envScene.traverse((o) => o.geometry?.dispose?.());
-    pmrem.dispose();
+    scene.environment = studioEnvironment(renderer);
   })();
   loader?.track("Lighting the studio", envTask, 1);
 
@@ -589,6 +585,13 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
   rig.fov = rig.tFov;
   rig.shift.copy(rig.tShift);
 
+  // ---------------------------------------------------------------- post-processing (high tier: ambient occlusion)
+  let post = null;
+  if (quality.tier === "high" && !new URLSearchParams(location.search).has("nopost")) {
+    const { createPost } = await import("./post.js");
+    post = createPost(renderer, scene, camera, window.innerWidth, window.innerHeight);
+  }
+
   // ---------------------------------------------------------------- size
   let width = 0;
   let height = 0;
@@ -600,6 +603,7 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     width = w;
     height = h;
     renderer.setSize(w, h, false);
+    post?.setSize(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     applyJourney(journey.state);
@@ -617,12 +621,14 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     if (perf.ema > 24 && perf.dpr > 0.75) {
       perf.dpr = Math.max(0.75, perf.dpr - 0.25);
       renderer.setPixelRatio(perf.dpr);
+      post?.setPixelRatio(perf.dpr);
       perf.stableFor = 0;
     } else if (perf.ema < 12.5 && perf.dpr < quality.dprCap) {
       perf.stableFor += 1;
       if (perf.stableFor >= 3) {
         perf.dpr = Math.min(quality.dprCap, perf.dpr + 0.25);
         renderer.setPixelRatio(perf.dpr);
+        post?.setPixelRatio(perf.dpr);
         perf.stableFor = 0;
       }
     }
@@ -649,11 +655,30 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
   const lookTmp = new THREE.Vector3();
   let frameCount = 0;
 
-  const frame = (_time, deltaMs) => {
+  // render only when it is seen: nothing while an overlay covers the scene, and about a
+  // third of the frames once the visitor has been idle for a while
+  const atlasElement = document.querySelector("[data-atlas]");
+  let lastActivity = performance.now();
+  const touch = () => {
+    lastActivity = performance.now();
+  };
+  for (const type of ["scroll", "pointermove", "pointerdown", "keydown", "wheel", "touchstart"]) window.addEventListener(type, touch, { passive: true });
+  let skipped = 0;
+  let pendingMs = 0;
+
+  const frame = (_time, rawDeltaMs) => {
+    const covered = document.body.classList.contains("has-sheet") || (atlasElement && !atlasElement.hidden && atlasElement.classList.contains("is-open"));
+    if (covered) return;
+    pendingMs += rawDeltaMs;
+    const idle = performance.now() - lastActivity > 8000 && !pointer.down && !document.body.classList.contains("is-driving");
+    if (idle && (skipped = (skipped + 1) % 3) !== 0) return;
+    const deltaMs = pendingMs;
+    pendingMs = 0;
     const dt = Math.min(0.05, deltaMs / 1000);
     clock.time += dt;
     frameCount++;
-    if (frameCount > 30 && quality.adaptive) adapt(deltaMs);
+    // resolution adapts to real frame times only, not to the deliberately slower idle frames
+    if (frameCount > 30 && quality.adaptive && !idle) adapt(deltaMs);
 
     // stations may steer the camera: `track` shifts the pose to follow a moving machine,
     // `view` replaces it (a chase camera while you drive the rover)
@@ -810,7 +835,8 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     for (const station of stations) {
       if (station.focus > 0.5 && station.instance?.render && station.instance.render(renderer, scene, camera, width, height)) return;
     }
-    renderer.render(scene, camera);
+    if (post) post.render(dt, camera.position.distanceTo(rig.look));
+    else renderer.render(scene, camera);
   };
   gsap.ticker.add(frame);
 

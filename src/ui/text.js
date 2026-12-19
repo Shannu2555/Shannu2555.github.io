@@ -89,11 +89,11 @@ function wipe(el) {
   const side = el.classList.contains("panel--right") ? "right" : el.classList.contains("panel--left") ? "left" : "up";
   el.dataset.wipe = side;
   el.classList.add("is-wiping");
-  const from = side === "left" ? "inset(0 100% 0 0 round 22px)" : side === "right" ? "inset(0 0 0 100% round 22px)" : "inset(100% 0 0 0 round 22px)";
+  const from = side === "left" ? "inset(0 100% 0 0 round 16px)" : side === "right" ? "inset(0 0 0 100% round 16px)" : "inset(100% 0 0 0 round 16px)";
   const animation = el.animate(
     [
       { clipPath: from, opacity: 0.4 },
-      { clipPath: "inset(0 0 0 0 round 22px)", opacity: 1 },
+      { clipPath: "inset(0 0 0 0 round 16px)", opacity: 1 },
     ],
     { duration: 1150, easing: "cubic-bezier(0.77, 0, 0.18, 1)" },
   );

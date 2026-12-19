@@ -5,7 +5,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { shadows, mergeStatic } from "../materials.js";
+import { shadows, mergeStatic, microSurface } from "../materials.js";
 
 const ARM = 0.74; // centre to motor axis
 const PROP = 0.34; // propeller radius
@@ -102,6 +102,47 @@ function plantGeometry() {
   return g;
 }
 
+/** A 2 × 2 twill weave as a normal map: alternating bundles, each slightly domed. */
+function weaveNormal() {
+  const size = 128;
+  const height = new Float32Array(size * size);
+  const cell = size / 4;
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const cx = Math.floor(x / cell);
+      const cy = Math.floor(y / cell);
+      const along = ((cx + cy) & 1) === 0; // twill: the over/under pattern shifts each row
+      const u = (x % cell) / cell;
+      const v = (y % cell) / cell;
+      const dome = along ? Math.sin(Math.PI * v) : Math.sin(Math.PI * u);
+      const fibres = 0.08 * Math.sin((along ? u : v) * Math.PI * 14);
+      height[y * size + x] = dome * 0.9 + fibres;
+    }
+  }
+  const data = new Uint8Array(size * size * 4);
+  const at = (x, y) => height[((y + size) % size) * size + ((x + size) % size)];
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const dx = at(x + 1, y) - at(x - 1, y);
+      const dy = at(x, y + 1) - at(x, y - 1);
+      const n = new THREE.Vector3(-dx * 2.2, -dy * 2.2, 1).normalize();
+      const i = (y * size + x) * 4;
+      data[i] = (n.x * 0.5 + 0.5) * 255;
+      data[i + 1] = (n.y * 0.5 + 0.5) * 255;
+      data[i + 2] = (n.z * 0.5 + 0.5) * 255;
+      data[i + 3] = 255;
+    }
+  }
+  const texture = new THREE.DataTexture(data, size, size);
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.generateMipmaps = true;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  texture.anisotropy = 4;
+  texture.needsUpdate = true;
+  return texture;
+}
+
 function softDot() {
   const c = document.createElement("canvas");
   c.width = c.height = 64;
@@ -170,7 +211,9 @@ export function create(ctx, station) {
   group.position.copy(station.center);
 
   const shell = new THREE.MeshPhysicalMaterial({ color: "#eeebe5", roughness: 0.38, metalness: 0, clearcoat: 0.5, clearcoatRoughness: 0.3 });
-  const carbon = new THREE.MeshStandardMaterial({ color: "#1f2227", roughness: 0.42, metalness: 0.35 });
+  if (quality.tier !== "low") microSurface(shell, { scale: 700, strength: 0.03, key: "paint" });
+  const carbon = new THREE.MeshPhysicalMaterial({ color: "#1c1e22", roughness: 0.42, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.12, normalMap: weaveNormal(), normalScale: new THREE.Vector2(0.35, 0.35) });
+  carbon.normalMap.repeat.set(10, 36);
   const prop = new THREE.MeshStandardMaterial({ color: "#16181c", roughness: 0.5, metalness: 0.2, side: THREE.DoubleSide });
   const tankMaterial = new THREE.MeshPhysicalMaterial({ color: "#f4f2ec", roughness: 0.4, metalness: 0, transmission: quality.tier === "high" ? 0.5 : 0, transparent: true, opacity: 0.8, thickness: 0.02 });
   const liquid = new THREE.MeshStandardMaterial({ color: "#7fb0c4", roughness: 0.2, metalness: 0, transparent: true, opacity: 0.85 });

@@ -116,7 +116,7 @@
     <!-- ============================================================ 01 · PROFILE -->
     <section class="chapter" id="profile" data-chapter="profile" data-title="Profile" aria-labelledby="profile-title">
       <div class="step" data-cam="profile">
-        <article class="panel panel--left" data-tilt>
+        <article class="panel panel--left">
           <p class="panel__label"><span>01</span>Profile</p>
           <h2 class="panel__title" id="profile-title" data-split="lines">Mechanical first. <em>Then I make it move.</em></h2>
           <p>I’m a mechanical engineering student specialising in robotics and AI. I like the whole chain: a part in SOLIDWORKS or Fusion 360, the fabrication, the wiring, the control code in Python, C++ and the Robot Operating System 2 (ROS&nbsp;2) — and then the measurement that tells me whether it worked.</p>
@@ -133,7 +133,7 @@
         </article>
       </div>
       <div class="step" data-cam="anatomy">
-        <article class="panel panel--left" data-tilt>
+        <article class="panel panel--left">
           <p class="panel__label"><span>01</span>Anatomy</p>
           <h2 class="panel__title" data-split="lines">Read a machine <em>as an assembly.</em></h2>
           <p>The arm beside you is a representative six-axis industrial robot I modelled for this page, pulled apart into the modules you would design, source and assemble. Its wrist axes meet at one point, so position and orientation solve separately: the inverse kinematics (IK) run in closed form, live, every frame.</p>
@@ -145,7 +145,7 @@
       </div>
       <div class="step step--hold" data-cam="systems" data-hold>
         <div class="hold__pin">
-          <article class="panel panel--left" data-tilt>
+          <article class="panel panel--left">
             <p class="panel__label"><span>01</span>Systems</p>
             <h2 class="panel__title" data-split="lines">Then read it <em>as a system.</em></h2>
             <p>Machines are easier to reason about as subsystems with clear interfaces. Here is an agricultural spraying drone, split the way I would split it for a design review: propulsion, airframe, spraying, power and sensing. Keep scrolling: it flies the row, then comes apart in the air.</p>
@@ -163,7 +163,7 @@
         </div>
       </div>
       <div class="step" data-cam="method">
-        <article class="panel panel--left panel--wide" data-tilt>
+        <article class="panel panel--left panel--wide">
           <p class="panel__label"><span>01</span>How I work</p>
           <h2 class="panel__title" data-split="lines">A status message is a claim. <em>I check it.</em></h2>
           <ol class="principles">
@@ -178,7 +178,7 @@
     <!-- ============================================================ 02 · SIGN LANGUAGE TO BRAILLE -->
     <section class="chapter chapter--feature" id="sign-language" data-chapter="sign" data-title="Sign language to Braille" aria-labelledby="sign-title">
       <div class="step" data-cam="sign-intro">
-        <article class="panel panel--left" data-tilt>
+        <article class="panel panel--left">
           <p class="panel__label"><span>02</span>Featured project · Assistive robotics · Sep–Nov 2025</p>
           <h2 class="panel__title" id="sign-title" data-split="lines">From a hand sign <em>to something you can feel.</em></h2>
           <p>With my team, I connected hand-sign recognition to a robot arm. A recognised American Sign Language (ASL) letter becomes a six-dot Braille pattern, and a myCobot 280 Pi presses each raised dot. We rehearsed every motion in PyBullet simulation, then ran it on the physical robot over Secure Shell (SSH).</p>
@@ -195,7 +195,7 @@
         </article>
       </div>
       <div class="step" data-cam="sign-see">
-        <article class="panel panel--left" data-tilt>
+        <article class="panel panel--left">
           <p class="panel__label"><span>02 · 1</span>See the sign</p>
           <h3 class="panel__title panel__title--small" data-split="lines">A web camera watches <em>the hand.</em></h3>
           <p>OpenCV reads the camera frames and MediaPipe hand tracking finds 21 landmarks per hand, from the wrist to every fingertip. The recognition step turns them into a letter.</p>
@@ -206,7 +206,7 @@
         </article>
       </div>
       <div class="step" data-cam="sign-braille">
-        <article class="panel panel--left" data-tilt>
+        <article class="panel panel--left">
           <p class="panel__label"><span>02 · 2</span>Map it to Braille</p>
           <h3 class="panel__title panel__title--small" data-split="lines">Six dots, <em>only the raised ones.</em></h3>
           <p>Every letter maps to a six-dot Braille cell. Dots 1, 2 and 3 run down the left column, 4, 5 and 6 down the right. The arm visits only the dots that are raised for that letter.</p>
@@ -214,7 +214,7 @@
         </article>
       </div>
       <div class="step" data-cam="sign-sim">
-        <article class="panel panel--left" data-tilt>
+        <article class="panel panel--left">
           <p class="panel__label"><span>02 · 3</span>Rehearse in simulation</p>
           <h3 class="panel__title panel__title--small" data-split="lines">First, <em>in PyBullet.</em></h3>
           <p>We loaded the arm’s Unified Robot Description Format (URDF) model — the manufacturer’s description of its links and joints — into PyBullet and simulated the motion to every raised dot before touching hardware.</p>
@@ -222,7 +222,7 @@
         </article>
       </div>
       <div class="step" data-cam="sign-real">
-        <article class="panel panel--left" data-tilt>
+        <article class="panel panel--left">
           <p class="panel__label"><span>02 · 4</span>Run it on the real arm</p>
           <h3 class="panel__title panel__title--small" data-split="lines">Then, <em>on the hardware.</em></h3>
           <p>The myCobot 280 Pi carries a Raspberry Pi 4 Model B in its base. We connected to it over SSH, ran the motion code on the robot, and the physical arm pressed the same dots it had pressed in simulation.</p>
@@ -233,7 +233,7 @@
         </article>
       </div>
       <div class="step step--tall" data-cam="sign-try">
-        <article class="panel panel--left panel--console" data-tilt="soft">
+        <article class="panel panel--left panel--console">
           <p class="panel__label"><span>02 · 5</span>Try it</p>
           <h3 class="panel__title panel__title--small">Type a word. <em>Watch it pressed.</em></h3>
           <form class="spell" data-spell-form>
@@ -268,7 +268,7 @@
     <!-- ============================================================ 03 · FIELD STUDIES -->
     <section class="chapter" id="studies" data-chapter="studies" data-title="Field studies" aria-labelledby="studies-title">
       <div class="step" data-cam="studies">
-        <article class="panel panel--left" data-tilt>
+        <article class="panel panel--left">
           <p class="panel__label"><span>03</span>Field studies</p>
           <h2 class="panel__title" id="studies-title" data-split="lines">Five questions I asked <em>of my own robots.</em></h2>
           <p>Each figure ahead replays the recorded run from its repository, and every number is measured against ground truth. Each study ends with how far the result goes.</p>
@@ -285,7 +285,7 @@
       <!-- ---------------------------------------------------------- STUDY 01 -->
       <article class="study" id="study-01" aria-labelledby="s1-title">
         <div class="step" data-cam="nav">
-          <div class="panel panel--left" data-tilt="soft">
+          <div class="panel panel--left">
             <p class="panel__label"><span>Study 01</span>Warehouse navigation · Nov 2026</p>
             <h3 class="panel__title panel__title--small" id="s1-title">Nav2 said “arrived.” <em>Where did the robot stop?</em></h3>
             <p>I wrote a 2D simulator for a differential-drive warehouse robot and mapped a 12&nbsp;×&nbsp;8&nbsp;m floor with simultaneous localisation and mapping (SLAM). Then I sent it to 20 pick locations using adaptive Monte Carlo localisation (AMCL) and Nav2 — once with stock parameters, once with mine.</p>
@@ -304,7 +304,7 @@
           </div>
         </div>
         <div class="step" data-cam="nav-detail">
-          <div class="panel panel--left" data-tilt="soft">
+          <div class="panel panel--left">
             <p class="panel__label"><span>Study 01</span>What I changed</p>
             <blockquote class="pull">“Nav2 wasn’t lying. It was just happy with 25&nbsp;cm.”</blockquote>
             <ul class="diff" data-param-diff></ul>
@@ -317,7 +317,7 @@
       <!-- ---------------------------------------------------------- STUDY 02 -->
       <article class="study" id="study-02" aria-labelledby="s2-title">
         <div class="step" data-cam="track">
-          <div class="panel panel--right" data-tilt="soft">
+          <div class="panel panel--right">
             <p class="panel__label"><span>Study 02</span>Path tracking · Oct 2026</p>
             <h3 class="panel__title panel__title--small" id="s2-title">Can a robot stay closer <em>to a square path?</em></h3>
             <p>I built a nonlinear controller using model predictive control (MPC), solved with CasADi and the Interior Point Optimizer (IPOPT), and raced it against my pure pursuit controller: the same robot, the same paths, the same 0.35&nbsp;m/s.</p>
@@ -345,7 +345,7 @@
       <!-- ---------------------------------------------------------- STUDY 03 -->
       <article class="study" id="study-03" aria-labelledby="s3-title">
         <div class="step" data-cam="fusion">
-          <div class="panel panel--left" data-tilt="soft">
+          <div class="panel panel--left">
             <p class="panel__label"><span>Study 03</span>Sensor fusion · Oct 2026</p>
             <h3 class="panel__title panel__title--small" id="s3-title">When the wheels slip, <em>does the gyroscope help?</em></h3>
             <p>I gave a robot slightly mismatched wheels and an icy corner, drove five laps of a rounded square in Gazebo and compared every position estimate with ground truth. Height is time: 187&nbsp;s, five laps.</p>
@@ -375,7 +375,7 @@
       <!-- ---------------------------------------------------------- STUDY 04 -->
       <article class="study" id="study-04" aria-labelledby="s4-title">
         <div class="step" data-cam="vision">
-          <div class="panel panel--right" data-tilt="soft">
+          <div class="panel panel--right">
             <p class="panel__label"><span>Study 04</span>Camera line following · Nov 2026</p>
             <h3 class="panel__title panel__title--small" id="s4-title">When a shadow crosses <em>the line.</em></h3>
             <p>I built a camera simulator for a TurtleBot3-style robot, warped the image to a bird’s-eye view with OpenCV and fitted the line with random sample consensus (RANSAC). Four steering setups, three tracks, two kinds of lighting, three speeds, three seeds: 216 runs.</p>
@@ -407,7 +407,7 @@
       <!-- ---------------------------------------------------------- STUDY 05 -->
       <article class="study" id="study-05" aria-labelledby="s5-title">
         <div class="step" data-cam="twin">
-          <div class="panel panel--left" data-tilt="soft">
+          <div class="panel panel--left">
             <p class="panel__label"><span>Study 05</span>Digital Twin Guard for Autonomous Mobile Robots · Nov 2026</p>
             <h3 class="panel__title panel__title--small" id="s5-title">Checking a robot’s motion <em>against its digital twin.</em></h3>
             <p>In ROS&nbsp;2 and C++, I gave a simulated mobile robot and its digital twin the same intended motion, then checked where their accounts disagreed. I paired readings by timestamp: comparing different moments of the same turn would make ordinary motion look like an attack.</p>
@@ -429,7 +429,7 @@
       </article>
 
       <div class="step step--short" data-cam="also">
-        <aside class="panel panel--right panel--note" id="also" aria-labelledby="also-title" data-tilt="soft">
+        <aside class="panel panel--right panel--note" id="also" aria-labelledby="also-title">
           <p class="panel__label" id="also-title"><span>Also</span>Dynamic route planning in disaster zones · Sep–Nov 2025</p>
           <p>A system for finding safe, efficient routes through a disaster zone as roads are reported blocked or damaged, updated in real time, with route-planning and resource-allocation algorithms combined so that supplies get through faster.</p>
         </aside>
@@ -439,7 +439,7 @@
     <!-- ============================================================ 04 · NOW -->
     <section class="chapter" id="now" data-chapter="now" data-title="Now building" aria-labelledby="now-title">
       <div class="step" data-cam="now">
-        <article class="panel panel--right" data-tilt="soft">
+        <article class="panel panel--right">
           <p class="panel__label"><span>04</span>Now · final-year project</p>
           <h2 class="panel__title" id="now-title" data-split="lines">A shopping trolley <em>that drives itself.</em></h2>
           <p>With Sri Sowndariya and Vursha Ramesh: a self-driving supermarket trolley and a mobile app that builds your list, plans the route and shows the trolley live. Phase I was evaluated on 3 Dec 2026.</p>
@@ -566,7 +566,7 @@
     <!-- ============================================================ 06 · EXPERIENCE -->
     <section class="chapter" id="experience" data-chapter="experience" data-title="Experience" aria-labelledby="experience-title">
       <div class="step" data-cam="experience">
-        <article class="panel panel--left panel--roles" data-tilt="soft">
+        <article class="panel panel--left panel--roles">
           <p class="panel__label"><span>06</span>Experience</p>
           <h2 class="panel__title" id="experience-title" data-split="lines">Most of what I know about fabrication <em>I learned next to other people.</em></h2>
           <ol class="roles">
@@ -609,7 +609,7 @@
 
       <div class="step step--hold" data-cam="odyssey" data-hold id="odyssey">
         <div class="hold__pin">
-          <article class="panel panel--left" data-tilt="soft" aria-labelledby="odyssey-title">
+          <article class="panel panel--left" aria-labelledby="odyssey-title">
             <p class="panel__label"><span>06</span>Team Odyssey · May 2025 – Feb 2026</p>
             <h3 class="panel__title panel__title--small" id="odyssey-title" data-split="lines">A motor casing <em>at every wheel.</em></h3>
             <p>On our university rover team I designed the motor casings and their mounts in Fusion 360, helped fabricate them and fitted them to the rover. Each casing holds a wheel’s drive motor and carries that wheel’s load into the suspension.</p>
@@ -626,7 +626,7 @@
 
       <div class="step step--hold" data-cam="vegam" data-hold id="vegam">
         <div class="hold__pin">
-          <article class="panel panel--left" data-tilt="soft" aria-labelledby="vegam-title">
+          <article class="panel panel--left" aria-labelledby="vegam-title">
             <p class="panel__label"><span>06</span>Team Vegam · Jul–Oct 2024</p>
             <h3 class="panel__title panel__title--small" id="vegam-title" data-split="lines">Stopping a kart <em>is a hydraulic problem.</em></h3>
             <p>For the FMAE Formula Kart Design Challenge I helped design, assemble and test the braking subsystem of our kart, number 56. The pedal pushes a master cylinder; line pressure drives the caliper pistons, which squeeze the pads onto a disc on the rear axle.</p>
@@ -649,7 +649,7 @@
     <!-- ============================================================ 07 · SKILLS -->
     <section class="chapter" id="skills" data-chapter="skills" data-title="Skills" aria-labelledby="skills-title">
       <div class="step step--map" data-cam="skills">
-        <article class="panel panel--left panel--map" data-tilt="soft">
+        <article class="panel panel--left panel--map">
           <p class="panel__label"><span>07</span>Skills, mapped</p>
           <h2 class="panel__title panel__title--small" id="skills-title" data-split="lines">Every skill points to <em>where I used it.</em></h2>
           <p class="panel__more">The camera has risen above the whole workcell. Choose a group and the places where I used it light up on the map.</p>
@@ -778,7 +778,7 @@
     <!-- ============================================================ 09 · CONTACT -->
     <section class="chapter chapter--contact" id="contact" data-chapter="contact" data-title="Contact" aria-labelledby="contact-title">
       <div class="step step--contact" data-cam="contact">
-        <div class="contact" data-tilt="soft">
+        <div class="contact">
           <img class="contact__portrait" src="/img/portrait.webp" alt="Portrait of Shanmukh Narayana Chaganti." width="900" height="900" loading="lazy" decoding="async">
           <p class="panel__label"><span>09</span>End of the line</p>
           <h2 class="contact__title" id="contact-title" data-split="lines">I’m looking for robotics and mechanical design roles. <em>Write to me.</em></h2>

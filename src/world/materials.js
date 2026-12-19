@@ -19,6 +19,75 @@ export const PALETTE = {
 
 let cache = null;
 
+/**
+ * Micro-surface for physically based materials: a bump from a 3D value-noise field evaluated in
+ * the object's own coordinates (so it neither stretches with UVs nor swims as parts move).
+ * `scale` is features per metre, `strength` the slope it adds to the normal. Paint gets a faint
+ * orange peel, anodising and castings a fine grain, rubber a coarse one.
+ */
+export function microSurface(material, { scale = 800, strength = 0.03, key = "micro" } = {}) {
+  const previous = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    previous?.call(material, shader, renderer);
+    shader.uniforms.uMicroScale = { value: scale };
+    shader.uniforms.uMicroStrength = { value: strength };
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vMicroPos;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvMicroPos = transformed;");
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+        varying vec3 vMicroPos;
+        uniform mat4 modelMatrix;
+        uniform float uMicroScale;
+        uniform float uMicroStrength;
+        float microHash(vec3 p) {
+          p = fract(p * 0.3183099 + 0.1);
+          p *= 17.0;
+          return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+        }
+        // value noise with its analytic gradient (quintic fade)
+        vec4 microNoise(vec3 x) {
+          vec3 i = floor(x);
+          vec3 f = fract(x);
+          vec3 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+          vec3 du = 30.0 * f * f * (f * (f - 2.0) + 1.0);
+          float a = microHash(i + vec3(0, 0, 0));
+          float b = microHash(i + vec3(1, 0, 0));
+          float c = microHash(i + vec3(0, 1, 0));
+          float d = microHash(i + vec3(1, 1, 0));
+          float e = microHash(i + vec3(0, 0, 1));
+          float f1 = microHash(i + vec3(1, 0, 1));
+          float g = microHash(i + vec3(0, 1, 1));
+          float h = microHash(i + vec3(1, 1, 1));
+          float k0 = a, k1 = b - a, k2 = c - a, k3 = e - a, k4 = a - b - c + d, k5 = a - c - e + g, k6 = a - b - e + f1, k7 = -a + b + c - d + e - f1 - g + h;
+          float v = k0 + k1 * u.x + k2 * u.y + k3 * u.z + k4 * u.x * u.y + k5 * u.y * u.z + k6 * u.z * u.x + k7 * u.x * u.y * u.z;
+          vec3 grad = du * vec3(k1 + k4 * u.y + k6 * u.z + k7 * u.y * u.z, k2 + k5 * u.z + k4 * u.x + k7 * u.z * u.x, k3 + k6 * u.x + k5 * u.y + k7 * u.x * u.y);
+          return vec4(v, grad);
+        }`,
+      )
+      .replace(
+        "#include <normal_fragment_maps>",
+        `#include <normal_fragment_maps>
+        {
+          vec3 p = vMicroPos * uMicroScale;
+          // two octaves; fade with screen-space footprint so distant surfaces do not shimmer
+          float footprint = length(fwidth(p));
+          float fade = 1.0 - smoothstep(0.35, 1.2, footprint);
+          vec3 g = microNoise(p).yzw + 0.5 * microNoise(p * 2.13 + 7.1).yzw;
+          vec3 gv = normalize(mat3(viewMatrix) * mat3(modelMatrix) * g + 1e-6);
+          float amount = uMicroStrength * fade * length(g);
+          normal = normalize(normal - amount * (gv - dot(gv, normal) * normal));
+        }`,
+      );
+  };
+  const previousKey = material.customProgramCacheKey?.bind(material);
+  material.customProgramCacheKey = () => `${previousKey ? previousKey() : ""}|${key}:${scale}:${strength}`;
+  material.needsUpdate = true;
+  return material;
+}
+
 export function materials(quality) {
   if (cache) return cache;
   const physical = quality?.tier !== "low";
@@ -45,6 +114,17 @@ export function materials(quality) {
       : new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.1, transparent: true, opacity: 0.25 }),
     wood: new THREE.MeshStandardMaterial({ color: PALETTE.wood, roughness: 0.7, metalness: 0 }),
   };
+  // surface finish, on the tiers that can afford a per-pixel noise
+  if (quality?.tier !== "low") {
+    microSurface(cache.porcelain, { scale: 650, strength: 0.03, key: "paint" });
+    microSurface(cache.signal, { scale: 650, strength: 0.03, key: "paint" });
+    microSurface(cache.porcelainMatte, { scale: 1400, strength: 0.05, key: "matte" });
+    microSurface(cache.graphite, { scale: 2200, strength: 0.05, key: "anodised" });
+    microSurface(cache.anodised, { scale: 2600, strength: 0.04, key: "anodised" });
+    microSurface(cache.aluminium, { scale: 1800, strength: 0.06, key: "bead" });
+    microSurface(cache.steel, { scale: 3200, strength: 0.035, key: "steel" });
+    microSurface(cache.rubber, { scale: 900, strength: 0.16, key: "rubber" });
+  }
   return cache;
 }
 
@@ -75,7 +155,7 @@ export function mergeStatic(container, moving = new Set()) {
         const bucket = buckets.get(child.material) || { geometries: [], meshes: [], cast: child.castShadow, receive: child.receiveShadow };
         relative.multiplyMatrices(inverse, child.matrixWorld);
         let geometry = child.geometry.index ? child.geometry.toNonIndexed() : child.geometry.clone();
-        for (const name of Object.keys(geometry.attributes)) if (name !== "position" && name !== "normal") geometry.deleteAttribute(name);
+        for (const name of Object.keys(geometry.attributes)) if (name !== "position" && name !== "normal" && name !== "uv") geometry.deleteAttribute(name);
         if (!geometry.attributes.normal) geometry.computeVertexNormals();
         geometry.applyMatrix4(relative);
         bucket.geometries.push(geometry);
@@ -92,6 +172,8 @@ export function mergeStatic(container, moving = new Set()) {
       bucket.geometries.forEach((g) => g.dispose());
       continue;
     }
+    // texture coordinates survive only if every merged piece has them
+    if (!bucket.geometries.every((g) => g.attributes.uv)) bucket.geometries.forEach((g) => g.attributes.uv && g.deleteAttribute("uv"));
     const merged = new THREE.Mesh(mergeGeometries(bucket.geometries, false), material);
     merged.castShadow = bucket.cast;
     merged.receiveShadow = bucket.receive;
