@@ -3,6 +3,7 @@
 // wrist axes meet at one point, so the inverse kinematics solve in closed form every frame;
 // a laser tool lands where the visitor points, and the arm separates link by link with callouts.
 import * as THREE from "three";
+import { PALETTE } from "../../palette.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { shadows, microSurface } from "../materials.js";
@@ -120,10 +121,10 @@ export async function create(ctx, station) {
   plinth.receiveShadow = true;
   const ringGeometry = new THREE.RingGeometry(1.155, 1.17, 160);
   ringGeometry.rotateX(-Math.PI / 2);
-  const ring = mesh(ringGeometry, new THREE.MeshBasicMaterial({ color: "#ff4b1f", toneMapped: false }), 0, PLINTH + 0.0015, 0);
+  const ring = mesh(ringGeometry, new THREE.MeshBasicMaterial({ color: PALETTE.brass, toneMapped: false }), 0, PLINTH + 0.0015, 0);
   const tickGeometry = new THREE.PlaneGeometry(0.004, 0.05);
   tickGeometry.rotateX(-Math.PI / 2);
-  const tickMaterial = new THREE.MeshBasicMaterial({ color: "#6b7078" });
+  const tickMaterial = new THREE.MeshBasicMaterial({ color: PALETTE.ink4 });
   const ticks = new THREE.InstancedMesh(tickGeometry, tickMaterial, 72);
   const tickMatrix = new THREE.Matrix4();
   const tickQuaternion = new THREE.Quaternion();
@@ -205,7 +206,7 @@ export async function create(ctx, station) {
   flange.add(tool);
   tool.add(mesh(cyl(0.03, 0.03, 0.02, "x", 32), mats.anodised, 0.01, 0, 0));
   tool.add(mesh(cyl(0.026, 0.026, 0.11, "x", 32), mats.graphite, 0.075, 0, 0));
-  tool.add(mesh(cyl(0.0275, 0.0275, 0.012, "x", 32), mats.signal, 0.105, 0, 0));
+  tool.add(mesh(cyl(0.0275, 0.0275, 0.012, "x", 32), mats.accent, 0.105, 0, 0));
   tool.add(mesh(cyl(0.012, 0.026, 0.03, "x", 32), mats.anodised, 0.145, 0, 0));
   const emitter = mesh(cyl(0.008, 0.008, 0.004, "x", 20), mats.emitter, TOOL, 0, 0);
   tool.add(emitter);
@@ -225,7 +226,7 @@ export async function create(ctx, station) {
   beam.frustumCulled = false;
   const glowGeometry = new THREE.CylinderGeometry(0.012, 0.012, 1, 12, 1, true);
   glowGeometry.translate(0, 0.5, 0);
-  const beamGlow = new THREE.Mesh(glowGeometry, new THREE.MeshBasicMaterial({ color: "#ff4b1f", transparent: true, opacity: 0.14, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+  const beamGlow = new THREE.Mesh(glowGeometry, new THREE.MeshBasicMaterial({ color: "#ffb547", transparent: true, opacity: 0.14, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
   beamGlow.frustumCulled = false;
   const spotTexture = (() => {
     const c = document.createElement("canvas");
@@ -233,9 +234,9 @@ export async function create(ctx, station) {
     const g = c.getContext("2d");
     const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
     grad.addColorStop(0, "rgba(255,255,255,1)");
-    grad.addColorStop(0.12, "rgba(255,120,80,0.95)");
-    grad.addColorStop(0.4, "rgba(255,75,31,0.35)");
-    grad.addColorStop(1, "rgba(255,75,31,0)");
+    grad.addColorStop(0.12, "rgba(255,206,120,0.95)");
+    grad.addColorStop(0.4, "rgba(255,181,71,0.35)");
+    grad.addColorStop(1, "rgba(255,181,71,0)");
     g.fillStyle = grad;
     g.fillRect(0, 0, 128, 128);
     const texture = new THREE.CanvasTexture(c);
@@ -247,7 +248,7 @@ export async function create(ctx, station) {
   const spot = new THREE.Mesh(spotGeometry, new THREE.MeshBasicMaterial({ map: spotTexture, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
   const reticleGeometry = new THREE.RingGeometry(0.085, 0.092, 64);
   reticleGeometry.rotateX(-Math.PI / 2);
-  const reticle = new THREE.Mesh(reticleGeometry, new THREE.MeshBasicMaterial({ color: "#ff4b1f", transparent: true, opacity: 0.85, depthWrite: false, toneMapped: false }));
+  const reticle = new THREE.Mesh(reticleGeometry, new THREE.MeshBasicMaterial({ color: "#ffb547", transparent: true, opacity: 0.85, depthWrite: false, toneMapped: false }));
   const laser = new THREE.Group();
   laser.add(beam, beamGlow, spot, reticle);
   ctx.scene.add(laser);
@@ -431,13 +432,9 @@ export async function create(ctx, station) {
         beamGlow.scale.set(1, length, 1);
         spot.position.copy(tmp).setY(tmp.y + 0.004);
         reticle.position.copy(tmp).setY(tmp.y + 0.005);
-        const pulse = reduced ? 1 : 0.85 + 0.15 * Math.sin(time * 9);
-        spot.scale.setScalar(pulse);
-        reticle.scale.setScalar(1 + (reduced ? 0 : 0.25 * Math.sin(time * 2.4)));
       } else {
         laser.visible = false;
       }
-      mats.emitter.color.setRGB(1, 0.42 + 0.1 * Math.sin(time * 12), 0.24);
 
       instance.wantsAim = heroWeight > 0.5 && e < 0.25;
       for (const tag of anatomyTags) tags.show(tag, anatomy > 0.55 && e > 0.6);

@@ -2,6 +2,7 @@
 // mast drives the simulated multi-stop mission from the project — dairy, checkout, home —
 // along an aisle of shelves. It shows the mission described, not measured results.
 import * as THREE from "three";
+import { PALETTE } from "../../palette.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { shadows } from "../materials.js";
@@ -54,7 +55,7 @@ function trolleyModel(mats) {
   wires.push(rod(new THREE.Vector3(-0.34, 0.1, -0.2), new THREE.Vector3(-0.4, 0.98, -0.25), 0.013));
   wires.push(rod(new THREE.Vector3(-0.34, 0.1, 0.2), new THREE.Vector3(-0.4, 0.98, 0.25), 0.013));
   const frame = new THREE.Mesh(mergeGeometries(wires), mats.steel);
-  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.56, 16), mats.signal);
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.56, 16), mats.accent);
   handle.rotation.x = Math.PI / 2;
   handle.position.set(-0.42, 1.0, 0);
   group.add(frame, handle);
@@ -89,7 +90,7 @@ function shelf(mats, length, seed) {
   const frame = new THREE.Mesh(new THREE.BoxGeometry(length, 1.7, 0.05), mats.porcelainMatte);
   frame.position.set(0, 0.85, -0.22);
   group.add(frame);
-  const productColours = ["#ff4b1f", "#2e5bff", "#f2c14e", "#1f7a4d", "#ece9e3", "#15171b", "#a9bdeb", "#e4607f"];
+  const productColours = [PALETTE.brass, PALETTE.prussian, "#d9b45a", PALETTE.verdigris, "#ecece8", PALETTE.ink, PALETTE.prussianPale, PALETTE.madder];
   let rng = seed;
   const random = () => {
     rng = (rng * 16807) % 2147483647;
@@ -145,7 +146,7 @@ export function create(ctx, station) {
     const b = routePoints[i + 1];
     dashes.push(new THREE.Vector3(a.x, 0.006, a.z), new THREE.Vector3(b.x, 0.006, b.z));
   }
-  const routeLine = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(dashes), new THREE.LineBasicMaterial({ color: "#2e5bff", transparent: true, opacity: 0.7 }));
+  const routeLine = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(dashes), new THREE.LineBasicMaterial({ color: PALETTE.prussian, transparent: true, opacity: 0.7 }));
   group.add(routeLine);
 
   const stops = [
@@ -155,13 +156,13 @@ export function create(ctx, station) {
   ];
   const stopTags = stops.map((stop) => {
     const p = route.getPointAt(stop.u);
-    const ring = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.36, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#2e5bff", transparent: true, opacity: 0.85 }));
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.36, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: PALETTE.prussian, transparent: true, opacity: 0.85 }));
     ring.position.set(p.x, 0.007, p.z);
     group.add(ring);
     const anchor = new THREE.Object3D();
     anchor.position.set(p.x, 0.4, p.z);
     group.add(anchor);
-    return { ...stop, tag: tags.add({ title: stop.name, note: "Mission stop", side: "right", tone: "cobalt", object: anchor }) };
+    return { ...stop, tag: tags.add({ title: stop.name, note: "Mission stop", side: "right", tone: "intent", object: anchor }) };
   });
 
   const trolley = trolleyModel(mats);

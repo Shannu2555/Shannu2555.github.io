@@ -4,6 +4,7 @@
 // simulation, and the scene can be split down the middle: simulation on one side, hardware on
 // the other.
 import * as THREE from "three";
+import { PALETTE } from "../../palette.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
@@ -397,13 +398,13 @@ export async function create(ctx, station) {
   const BONES = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12], [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [0, 17], [17, 18], [18, 19], [19, 20]];
   const hand = new THREE.Group();
   const handPoints = HAND.map(([x, y], n) => new THREE.Vector3((x - 106) * 0.0011, (214 - y) * 0.0011, Math.sin(n * 1.7) * 0.006));
-  const jointMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0042, 12, 8), new THREE.MeshBasicMaterial({ color: "#2e5bff", transparent: true, opacity: 0.95, toneMapped: false }), 21);
+  const jointMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0042, 12, 8), new THREE.MeshBasicMaterial({ color: PALETTE.prussian, transparent: true, opacity: 0.95, toneMapped: false }), 21);
   handPoints.forEach((p, n) => jointMesh.setMatrixAt(n, dm.makeTranslation(p.x, p.y, p.z)));
   const boneGeometry = new THREE.BufferGeometry().setFromPoints(BONES.flatMap(([a, b]) => [handPoints[a], handPoints[b]]));
-  const boneLines = new THREE.LineSegments(boneGeometry, new THREE.LineBasicMaterial({ color: "#2e5bff", transparent: true, opacity: 0.8 }));
-  const handFrame = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.29), new THREE.MeshBasicMaterial({ color: "#2e5bff", transparent: true, opacity: 0.06, depthWrite: false, side: THREE.DoubleSide }));
+  const boneLines = new THREE.LineSegments(boneGeometry, new THREE.LineBasicMaterial({ color: PALETTE.prussian, transparent: true, opacity: 0.8 }));
+  const handFrame = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.29), new THREE.MeshBasicMaterial({ color: PALETTE.prussian, transparent: true, opacity: 0.06, depthWrite: false, side: THREE.DoubleSide }));
   handFrame.position.set(0, 0.12, -0.01);
-  const frameEdges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(0.26, 0.29)), new THREE.LineBasicMaterial({ color: "#2e5bff", transparent: true, opacity: 0.6 }));
+  const frameEdges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(0.26, 0.29)), new THREE.LineBasicMaterial({ color: PALETTE.prussian, transparent: true, opacity: 0.6 }));
   frameEdges.position.copy(handFrame.position);
   hand.add(handFrame, frameEdges, boneLines, jointMesh);
   hand.position.set(-0.2, DESK_TOP + 0.2, 0.2);
@@ -527,7 +528,7 @@ export async function create(ctx, station) {
       g.fillStyle = colour;
       g.fillText(text, 14, 58 + n * 28);
     });
-    g.fillStyle = "#ff8a5c";
+    g.fillStyle = PALETTE.brassLight;
     g.fillRect(14, 58 + lines.length * 28 - 14, 10, 18);
     terminalTexture.needsUpdate = true;
   }
@@ -551,7 +552,7 @@ export async function create(ctx, station) {
         dots.setMatrixAt(index, dm);
         simDots.setMatrixAt(index, dm);
         const isNow = status.letter === c && status.dot === d;
-        dotColour.set(isNow ? "#ff4b1f" : pressed.has(index) ? "#ffb59c" : "#ffffff");
+        dotColour.set(isNow ? PALETTE.brass : pressed.has(index) ? PALETTE.brassPale : "#ffffff");
         dots.setColorAt(index, dotColour);
       }
     }

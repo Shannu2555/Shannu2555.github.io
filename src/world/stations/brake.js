@@ -3,6 +3,7 @@
 // Scrolling takes it apart along its assembly directions; holding the brake squeezes the
 // pads, stops the spinning disc and heats it.
 import * as THREE from "three";
+import { PALETTE } from "../../palette.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { shadows, microSurface } from "../materials.js";
@@ -258,7 +259,7 @@ export function create(ctx, station) {
   pushPoint.position.set(0, masterY - 0.06, 0);
   pedal.add(pushPoint);
 
-  const lineMaterial = new THREE.MeshStandardMaterial({ color: "#7e848b", roughness: 0.55, metalness: 0.8, emissive: new THREE.Color("#ff4b1f"), emissiveIntensity: 0 });
+  const lineMaterial = new THREE.MeshStandardMaterial({ color: "#7e848b", roughness: 0.55, metalness: 0.8, emissive: new THREE.Color(PALETTE.brass), emissiveIntensity: 0 });
   void braided;
   const line = new THREE.Mesh(new THREE.BufferGeometry(), lineMaterial);
   group.add(line);

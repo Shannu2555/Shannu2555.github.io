@@ -109,8 +109,8 @@ export function Studies() {
             {" "}
             <p className="readout" data-goals-readout="" aria-live="polite">Stock parameters · mean 21.0 cm</p>
             <p className="legend">
-              <span className="key key--signal">True stop error, drawn ×4</span>
-              <span className="key key--cobalt">Goal tolerance</span>
+              <span className="key key--deviation">True stop error, drawn ×4</span>
+              <span className="key key--verified">Goal tolerance</span>
             </p>
           </div>
         </div>
@@ -200,7 +200,7 @@ export function Studies() {
             <p className="legend">
               <span className="key key--signal">MPC</span>
               <span className="key key--steel">Pure pursuit</span>
-              <span className="key key--cobalt">Reference</span>
+              <span className="key key--intent">Reference</span>
             </p>
             <p className="scope">
               <span className="scope__mark" aria-hidden="true" />
@@ -276,7 +276,7 @@ export function Studies() {
             <p className="legend">
               <span className="key key--signal">Ground truth</span>
               <span className="key key--pale">Wheel odometry</span>
-              <span className="key key--cobalt">EKF · wheels and gyroscope</span>
+              <span className="key key--intent">EKF · wheels and gyroscope</span>
             </p>
             <p className="scope">
               <span className="scope__mark" aria-hidden="true" />

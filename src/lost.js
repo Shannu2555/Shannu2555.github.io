@@ -5,6 +5,7 @@ import "@fontsource-variable/newsreader/opsz-italic.css";
 import "@fontsource-variable/martian-mono/wdth.css";
 import "./styles.css";
 import * as THREE from "three";
+import { PALETTE } from "./palette.js";
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canvas = document.querySelector("[data-lost-world]");
@@ -18,9 +19,9 @@ function start() {
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
   camera.position.set(0, 9.5, 8.5);
   camera.lookAt(0, 0, 0.6);
-  scene.add(new THREE.HemisphereLight("#ffffff", "#c9c1b5", 2.2));
+  scene.add(new THREE.HemisphereLight("#ffffff", "#a3ada8", 2.2));
 
-  const grid = new THREE.GridHelper(24, 48, "#b9b2a6", "#d8d2c8");
+  const grid = new THREE.GridHelper(24, 48, "#9fa9a5", "#c3ccc8");
   grid.material.transparent = true;
   grid.material.opacity = 0.55;
   scene.add(grid);
@@ -28,7 +29,7 @@ function start() {
   const COUNT = 520;
   const arrow = new THREE.ConeGeometry(0.06, 0.2, 3);
   arrow.rotateZ(-Math.PI / 2);
-  const particles = new THREE.InstancedMesh(arrow, new THREE.MeshBasicMaterial({ color: "#2e5bff", transparent: true, opacity: 0.75 }), COUNT);
+  const particles = new THREE.InstancedMesh(arrow, new THREE.MeshBasicMaterial({ color: PALETTE.prussian, transparent: true, opacity: 0.75 }), COUNT);
   scene.add(particles);
   const state = Array.from({ length: COUNT }, () => ({
     x: (Math.random() - 0.5) * 16,
@@ -36,7 +37,7 @@ function start() {
     heading: Math.random() * Math.PI * 2,
   }));
   const target = new THREE.Vector3(0, 0, 0);
-  const marker = new THREE.Mesh(new THREE.RingGeometry(0.28, 0.33, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#ff4b1f", transparent: true, opacity: 0 }));
+  const marker = new THREE.Mesh(new THREE.RingGeometry(0.28, 0.33, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: PALETTE.brass, transparent: true, opacity: 0 }));
   marker.position.y = 0.01;
   scene.add(marker);
 

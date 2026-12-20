@@ -1,9 +1,10 @@
 ﻿// The one continuous scene behind the whole page: renderer, light, sky, floor, the
-// vermilion line, the camera route and the stations that load as the camera approaches.
+// the line, the camera route and the stations that load as the camera approaches.
 import * as THREE from "three";
 import { gsap } from "gsap";
 import { studioEnvironment } from "./studio.js";
 import { STATIONS, LINE, CAMERAS, ATMOSPHERES, CAMERA_ATMOSPHERE } from "./choreography.js";
+import { PALETTE } from "../palette.js";
 import { materials } from "./materials.js";
 import { Tags } from "./tags.js";
 import { PLACE_NAMES } from "../places.js";
@@ -104,16 +105,16 @@ function createSky() {
 // ------------------------------------------------------------------ studio floor with grid and ripples
 function createFloor() {
   const uniforms = {
-    uGridColor: { value: new THREE.Color("#8d877d") },
+    uGridColor: { value: new THREE.Color("#7f8a86") },
     uGridStrength: { value: 0.32 },
     uCam: { value: new THREE.Vector3() },
     uWaveOrigin: { value: new THREE.Vector2() },
     uWaveAge: { value: 10 },
-    uWaveColor: { value: new THREE.Color("#ff4b1f") },
+    uWaveColor: { value: new THREE.Color(PALETTE.brass) },
   };
   // the floor is drawn with a depth bias away from the camera, so plates and slabs that rest on it
   // (their tops at y = 0) always win instead of fighting it in the depth buffer
-  const material = new THREE.MeshStandardMaterial({ color: "#ddd8cf", roughness: 0.9, metalness: 0, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 4 });
+  const material = new THREE.MeshStandardMaterial({ color: "#bcc6c2", roughness: 0.9, metalness: 0, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 4 });
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
@@ -207,7 +208,7 @@ async function createLine() {
     uReveal: { value: 8 },
     uTime: { value: 0 },
     uIntensity: { value: 1 },
-    uColor: { value: new THREE.Color("#ff4b1f") },
+    uColor: { value: new THREE.Color(PALETTE.prussian) },
     fogColor: { value: new THREE.Color() },
     fogNear: { value: 1 },
     fogFar: { value: 100 },
@@ -298,7 +299,7 @@ async function createLine() {
   atlas.width = columns * cellW;
   atlas.height = Math.ceil(marks.length / columns) * cellH;
   const g = atlas.getContext("2d");
-  g.fillStyle = "#3b3f46";
+  g.fillStyle = PALETTE.ink2;
   g.textBaseline = "middle";
   marks.forEach((d, n) => {
     const x = (n % columns) * cellW;
@@ -353,7 +354,7 @@ async function createLine() {
   const labels = new THREE.Mesh(labelGeometry, new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, side: THREE.DoubleSide, opacity: 0.85 }));
   const tickGeometry = new THREE.BufferGeometry();
   tickGeometry.setAttribute("position", new THREE.Float32BufferAttribute(tickPositions, 3));
-  const tickMarks = new THREE.Mesh(tickGeometry, new THREE.MeshBasicMaterial({ color: "#2a2d33", side: THREE.DoubleSide }));
+  const tickMarks = new THREE.Mesh(tickGeometry, new THREE.MeshBasicMaterial({ color: PALETTE.ink2, side: THREE.DoubleSide }));
   labels.frustumCulled = false;
   tickMarks.frustumCulled = false;
   group.add(labels, tickMarks);
@@ -388,7 +389,7 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog("#e6e2db", 34, 170);
+  scene.fog = new THREE.Fog("#cbd4d1", 34, 170);
   const camera = new THREE.PerspectiveCamera(34, 1, 0.05, 900);
   const mats = materials(quality);
 
@@ -397,7 +398,7 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
   })();
   loader?.track("Lighting the studio", envTask, 1);
 
-  const hemi = new THREE.HemisphereLight("#fbfaf7", "#b9b1a4", 1.35);
+  const hemi = new THREE.HemisphereLight("#f4f7f5", "#a3ada8", 1.35);
   const key = new THREE.DirectionalLight("#fff5e8", 2.7);
   key.castShadow = true;
   key.shadow.mapSize.set(quality.shadowSize, quality.shadowSize);
@@ -423,9 +424,9 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
   const pinPole = new THREE.CylinderGeometry(0.55, 0.55, 1, 12);
   pinPole.translate(0, 0.5, 0);
   const pinHead = new THREE.SphereGeometry(3.2, 24, 16);
-  const pinIdle = new THREE.MeshStandardMaterial({ color: "#3a3e45", roughness: 0.5 });
-  const pinLit = new THREE.MeshStandardMaterial({ color: "#ff4b1f", roughness: 0.45, emissive: "#ff4b1f", emissiveIntensity: 0.35 });
-  const pinDim = new THREE.MeshStandardMaterial({ color: "#8f969f", roughness: 0.6, transparent: true, opacity: 0.55 });
+  const pinIdle = new THREE.MeshStandardMaterial({ color: PALETTE.ink2, roughness: 0.5 });
+  const pinLit = new THREE.MeshStandardMaterial({ color: PALETTE.brass, roughness: 0.45, emissive: PALETTE.brass, emissiveIntensity: 0.35 });
+  const pinDim = new THREE.MeshStandardMaterial({ color: PALETTE.ink4, roughness: 0.6, transparent: true, opacity: 0.55 });
   const pins = Object.entries(PLACE_NAMES).map(([id, name], index) => {
     const station = STATIONS[id];
     const pole = new THREE.Mesh(pinPole, pinIdle);
@@ -541,7 +542,7 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
   };
   const tmpA = new THREE.Vector3();
   const atmosphere = {};
-  const colorKeys = ["sky", "horizon", "ground", "hemiSky", "hemiGround", "key"];
+  const colorKeys = ["sky", "horizon", "ground", "hemiSky", "hemiGround", "key", "lineColor"];
   const numberKeys = ["fogNear", "fogFar", "hemi", "keyIntensity", "env", "exposure", "line"];
   for (const k of colorKeys) atmosphere[k] = new THREE.Color();
   atmosphere.keyDir = new THREE.Vector3();
@@ -916,6 +917,7 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     line.uniforms.uReveal.value += (revealTarget - line.uniforms.uReveal.value) * (reduced ? 1 : 1 - Math.exp(-dt * 2.2));
     line.uniforms.uTime.value = clock.time;
     line.uniforms.uIntensity.value = atmosphere.line;
+    line.uniforms.uColor.value.copy(atmosphere.lineColor);
 
     // stations: load ahead, show nearby, update focused
     camera.updateMatrixWorld();

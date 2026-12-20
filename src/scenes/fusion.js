@@ -63,7 +63,7 @@ export default async function fusionScene(stage) {
   root.add(stack);
 
   // floor: rounded-square reference and the icy patch
-  const route = new THREE.Mesh(dashedRibbonGeometry(roundedSquare(), { width: 0.03, dash: 0.1, gap: 0.07, y: 0.004 }), flat(COLORS.blue, 0.9));
+  const route = new THREE.Mesh(dashedRibbonGeometry(roundedSquare(), { width: 0.03, dash: 0.1, gap: 0.07, y: 0.004 }), flat(COLORS.intent, 0.9));
   root.add(route);
   const patch = data.patch;
   const ice = new THREE.Mesh(
@@ -82,7 +82,7 @@ export default async function fusionScene(stage) {
   const pole = new THREE.Group();
   const bandH = TOWER / 5;
   for (let lap = 0; lap < 5; lap++) {
-    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, bandH, 16), lap % 2 === 0 ? material("vermilion") : material("bone"));
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, bandH, 16), lap % 2 === 0 ? material("truth") : material("bone"));
     band.position.y = bandH * (lap + 0.5);
     band.castShadow = true;
     pole.add(band);
@@ -105,9 +105,9 @@ export default async function fusionScene(stage) {
 
   // estimate tubes
   const series = [
-    { key: "truth", column: 0, color: COLORS.vermilion, radius: 0.026, name: "Ground truth" },
-    { key: "wheel", column: 1, color: "#a9bdeb", radius: 0.017, name: "Wheel odometry" },
-    { key: "fused", column: 3, color: "#2f63e0", radius: 0.024, name: "EKF · wheels and IMU" },
+    { key: "truth", column: 0, color: COLORS.truth, radius: 0.026, name: "Ground truth" },
+    { key: "wheel", column: 1, color: COLORS.intentPale, radius: 0.017, name: "Wheel odometry" },
+    { key: "fused", column: 3, color: COLORS.intent, radius: 0.024, name: "EKF · wheels and IMU" },
   ];
   let built = null;
   const nowGroup = new THREE.Group();
@@ -130,7 +130,7 @@ export default async function fusionScene(stage) {
     return dot;
   });
   const errLines = [1, 2].map((n) => {
-    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineDashedMaterial({ color: n === 1 ? "#7d93cc" : "#2f63e0", dashSize: 0.06, gapSize: 0.04 }));
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineDashedMaterial({ color: n === 1 ? COLORS.intentPale : COLORS.intent, dashSize: 0.06, gapSize: 0.04 }));
     line.frustumCulled = false;
     nowGroup.add(line);
     return line;
@@ -219,7 +219,7 @@ export default async function fusionScene(stage) {
       label.position.copy(pos[k]).add(root.position);
       label.position.y = pos[k].y + 0.18;
       label.el.innerHTML = `${n === 0 ? "Wheels" : "Fused"} <b>${dist.toFixed(2)} m</b> off`;
-      label.el.style.borderColor = n === 0 ? "#6d86c4" : COLORS.blue;
+      label.el.style.borderColor = n === 0 ? COLORS.intentPale : COLORS.intent;
     });
     const lap = Math.min(5, Math.floor((f / (built.n - 1)) * 5) + 1);
     if (readout) readout.textContent = `Lap ${lap} of 5 · ${(f / run.hz).toFixed(0)} s`;

@@ -16,7 +16,7 @@ function gridTexture() {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#efece6";
+  ctx.fillStyle = "#e4e7e2";
   ctx.fillRect(0, 0, size, size);
   for (let i = 0; i <= 16; i++) {
     const p = (i / 16) * size;
@@ -109,7 +109,7 @@ export default async function trackingScene(stage) {
       const cte = decodeI16(run.cte, 10000);
       const pts = [];
       for (let i = 0; i < run.samples; i++) pts.push([xy[i * 2], xy[i * 2 + 1]]);
-      const color = name === "mpc" ? COLORS.vermilion : COLORS.graphite;
+      const color = name === "mpc" ? COLORS.truth : COLORS.graphite;
 
       const group = new THREE.Group();
       if (stacked) group.position.set(-cx, 0, cy + (side === 0 ? -1 : 1) * (plateD / 2 + gap / 2));
@@ -125,7 +125,7 @@ export default async function trackingScene(stage) {
       plate.castShadow = true;
       group.add(plate);
 
-      const ref = new THREE.Mesh(dashedRibbonGeometry(reference, { width: 0.022, dash: 0.09, gap: 0.06, y: 0.003 }), flat(COLORS.blue));
+      const ref = new THREE.Mesh(dashedRibbonGeometry(reference, { width: 0.022, dash: 0.09, gap: 0.06, y: 0.003 }), flat(COLORS.intent));
       group.add(ref);
 
       const driven = ribbonGeometry(pts, 0.024, 0.005);
@@ -145,15 +145,15 @@ export default async function trackingScene(stage) {
       const top = new THREE.Line(topGeometry, new THREE.LineBasicMaterial({ color }));
       group.add(top);
 
-      const robot = makeRobot({ radius: 0.15, accent: name === "mpc" ? COLORS.vermilion : COLORS.graphite });
+      const robot = makeRobot({ radius: 0.15, accent: name === "mpc" ? COLORS.truth : COLORS.graphite });
       group.add(robot);
 
       const dotGeometry = new THREE.SphereGeometry(0.028, 12, 10);
-      const dotMaterial = new THREE.MeshBasicMaterial({ color: COLORS.blue });
+      const dotMaterial = new THREE.MeshBasicMaterial({ color: COLORS.intent });
       const lookDots = new THREE.InstancedMesh(dotGeometry, dotMaterial, name === "mpc" ? data.horizon + 1 : 1);
       lookDots.frustumCulled = false;
       group.add(lookDots);
-      const lookLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: COLORS.blue }));
+      const lookLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: COLORS.intent }));
       lookLine.frustumCulled = false;
       group.add(lookLine);
 

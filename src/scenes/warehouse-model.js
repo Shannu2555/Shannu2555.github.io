@@ -1,5 +1,5 @@
 // The warehouse as a scale model: one block per occupied cell of the map slam_toolbox built,
-// a wash over the floor the lidar has seen, and the true walls drawn in red underneath.
+// a wash over the floor the lidar has seen, and the true walls drawn in brass underneath.
 import * as THREE from "three";
 import { decodeI16, decodeU8 } from "../data.js";
 import { COLORS, flat, mergeGeometries, rectOutline, material } from "../gl/kit.js";
@@ -125,7 +125,7 @@ export function buildWarehouse(data, { grow = false } = {}) {
   // ---------------------------------------------------------------- true walls (ground truth)
   const walls = new THREE.Mesh(
     mergeGeometries(data.trueBoxes.map(([x0, y0, x1, y1]) => rectOutline(x0, y0, x1, y1, 0.028, 0.004))),
-    flat(COLORS.vermilion),
+    flat(COLORS.truth),
   );
   walls.renderOrder = 1;
   group.add(walls);

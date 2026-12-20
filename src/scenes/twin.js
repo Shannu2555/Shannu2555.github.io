@@ -69,17 +69,17 @@ export default async function twinScene(stage) {
   plate.receiveShadow = true;
   plate.castShadow = true;
   scene.add(plate);
-  scene.add(new THREE.Mesh(dashedRibbonGeometry(r.pts, { width: 0.022, dash: 0.1, gap: 0.07, y: 0.003 }), flat(COLORS.blue)));
+  scene.add(new THREE.Mesh(dashedRibbonGeometry(r.pts, { width: 0.022, dash: 0.1, gap: 0.07, y: 0.003 }), flat(COLORS.intent)));
 
   const twin = makeRobot({ radius: 0.2, ghost: true });
   const robot = makeRobot({ radius: 0.2 });
   scene.add(twin, robot);
-  const twinShadow = new THREE.Mesh(new THREE.RingGeometry(0.17, 0.2, 40), new THREE.MeshBasicMaterial({ color: COLORS.blue, transparent: true, opacity: 0.75, depthWrite: false }));
+  const twinShadow = new THREE.Mesh(new THREE.RingGeometry(0.17, 0.2, 40), new THREE.MeshBasicMaterial({ color: COLORS.intent, transparent: true, opacity: 0.75, depthWrite: false }));
   twinShadow.rotation.x = -Math.PI / 2;
   scene.add(twinShadow);
   const drop = new THREE.Line(
     new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, HOVER, 0)]),
-    new THREE.LineDashedMaterial({ color: COLORS.blue, dashSize: 0.03, gapSize: 0.025 }),
+    new THREE.LineDashedMaterial({ color: COLORS.intent, dashSize: 0.03, gapSize: 0.025 }),
   );
   drop.computeLineDistances();
   scene.add(drop);
@@ -96,7 +96,7 @@ export default async function twinScene(stage) {
   const gap = new THREE.Mesh(new THREE.BoxGeometry(1, 0.012, 0.024), new THREE.MeshBasicMaterial({ color: COLORS.ink }));
   gap.geometry.translate(0.5, 0, 0);
   scene.add(gap);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.016, 10, 64), new THREE.MeshBasicMaterial({ color: COLORS.vermilion, transparent: true }));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.016, 10, 64), new THREE.MeshBasicMaterial({ color: COLORS.error, transparent: true }));
   ring.rotation.x = -Math.PI / 2;
   scene.add(ring);
   const trailPts = [];
@@ -219,7 +219,7 @@ export default async function twinScene(stage) {
     gap.position.set(ref.x, 0.03, -ref.y);
     gap.scale.set(Math.max(0.001, Math.hypot(dx, dy)), 1, 1);
     gap.rotation.y = Math.atan2(dy, dx);
-    gap.material.color.set(alert ? COLORS.vermilion : COLORS.ink);
+    gap.material.color.set(alert ? COLORS.error : COLORS.ink);
     ring.position.set(compared.x, 0.02, -compared.y);
     ring.material.opacity = alert ? 0.55 + 0.45 * Math.sin(time * 9) : 0;
     ring.scale.setScalar(alert ? 1 + 0.06 * Math.sin(time * 9) : 1);

@@ -1,4 +1,4 @@
-﻿// The opening screen: a vermilion line that grows with real loading progress (fonts, the
+﻿// The opening screen: a brass line that grows with real loading progress (fonts, the
 // environment light, the first models), and the mark whose ring is drawn by the same progress as
 // it travels in toward the cross, settles where it stopped, then lifts away with a curved edge.
 import { gsap } from "gsap";

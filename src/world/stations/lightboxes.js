@@ -2,6 +2,7 @@
 // the line, in late-afternoon light. As the reel of builds slides sideways the camera trucks
 // past the boxes in step with it, and the box for the build being read glows brightest.
 import * as THREE from "three";
+import { PALETTE } from "../../palette.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 const PHOTOS = [
@@ -19,7 +20,7 @@ function diagramTexture() {
   c.width = 840;
   c.height = 520;
   const g = c.getContext("2d");
-  g.fillStyle = "#1b2030";
+  g.fillStyle = PALETTE.night;
   g.fillRect(0, 0, 840, 520);
   g.strokeStyle = "rgba(255,255,255,0.06)";
   for (let x = 0; x < 840; x += 28) {
@@ -51,7 +52,7 @@ function diagramTexture() {
   g.strokeRect(636, 206, 172, 108);
   g.fillText("Phone", 346, 270);
   g.fillText("Arduino", 664, 270);
-  g.strokeStyle = "#ff4b1f";
+  g.strokeStyle = PALETTE.brassLight;
   g.setLineDash([10, 8]);
   g.beginPath();
   g.moveTo(484, 260);

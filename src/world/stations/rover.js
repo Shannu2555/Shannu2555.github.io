@@ -1,5 +1,5 @@
 // Team Odyssey: a representative six-wheel rocker-bogie rover in a rock garden.
-// Painted signal vermilion: the part types I designed for our team's rover in Fusion 360 —
+// Painted in the brass accent: the part types I designed for our team's rover in Fusion 360 —
 // the motor casings and the mounts that tie them to the suspension. Everything else is drawn
 // for context. The suspension is solved every frame from the ground under each wheel, the
 // rover drives across the yard as the page scrolls, and it can be driven by hand.
@@ -229,9 +229,9 @@ export function create(ctx, station) {
   const group = new THREE.Group();
   group.position.copy(station.center);
 
-  const signal = mats.signal;
+  const signal = mats.accent;
   const sand = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, metalness: 0, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
-  const stone = new THREE.MeshStandardMaterial({ color: "#8e7a68", roughness: 0.9, metalness: 0, flatShading: true });
+  const stone = new THREE.MeshStandardMaterial({ color: "#7e776d", roughness: 0.9, metalness: 0, flatShading: true });
   const composite = new THREE.MeshPhysicalMaterial({ color: "#e9e5de", roughness: 0.5, metalness: 0, clearcoat: 0.25, clearcoatRoughness: 0.5 });
   const lens = new THREE.MeshPhysicalMaterial({ color: "#0d1016", roughness: 0.05, metalness: 0.2, clearcoat: 1 });
   if (quality.tier === "high") microSurface(composite, { scale: 1300, strength: 0.045, key: "composite" });
@@ -242,9 +242,9 @@ export function create(ctx, station) {
   yardGeometry.rotateX(-Math.PI / 2);
   const yp = yardGeometry.attributes.position;
   const colors = new Float32Array(yp.count * 3);
-  const dark = new THREE.Color("#a9805f");
-  const light = new THREE.Color("#d2b08d");
-  const floorTone = new THREE.Color("#d6c0a4");
+  const dark = new THREE.Color("#8d8273");
+  const light = new THREE.Color("#c4b9a6");
+  const floorTone = new THREE.Color("#c9bfad");
   const c = new THREE.Color();
   const random = rng(11);
   for (let i = 0; i < yp.count; i++) {

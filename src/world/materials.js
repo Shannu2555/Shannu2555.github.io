@@ -1,19 +1,16 @@
 // Shared materials: painted castings, graphite housings, brushed aluminium, anodised parts,
-// cable rubber, signal paint and glass. Created once and reused by every station.
+// cable rubber, accent paint and glass. Created once and reused by every station.
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
-export const PALETTE = {
-  porcelain: "#ece9e3",
-  porcelainShade: "#d9d4cb",
-  graphite: "#2a2d33",
-  ink: "#15171b",
-  steel: "#8f969f",
+// physical finishes; the accent and intent paints are the brass and Prussian of src/palette.js as enamels
+const FINISH = {
+  porcelain: "#ecece8",
+  graphite: "#2a313a",
+  ink: "#151c26",
   aluminium: "#c9ced4",
-  signal: "#ff4b1f",
-  signalDeep: "#d8380f",
-  cobalt: "#2e5bff",
-  cobaltPale: "#a9bdeb",
+  accent: "#b08327",
+  intent: "#2c4a7a",
   wood: "#d8c3a2",
 };
 
@@ -96,31 +93,32 @@ export function materials(quality) {
       ? new THREE.MeshPhysicalMaterial({ color, roughness: 0.34, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.28, ...extra })
       : new THREE.MeshStandardMaterial({ color, roughness: 0.38, metalness: 0, ...extra });
   cache = {
-    porcelain: paint(PALETTE.porcelain),
-    porcelainMatte: new THREE.MeshStandardMaterial({ color: PALETTE.porcelain, roughness: 0.72, metalness: 0 }),
-    plinth: new THREE.MeshStandardMaterial({ color: "#e4e0d8", roughness: 0.62, metalness: 0 }),
-    graphite: new THREE.MeshStandardMaterial({ color: PALETTE.graphite, roughness: 0.48, metalness: 0.3 }),
-    ink: new THREE.MeshStandardMaterial({ color: PALETTE.ink, roughness: 0.42, metalness: 0.45 }),
+    porcelain: paint(FINISH.porcelain),
+    porcelainMatte: new THREE.MeshStandardMaterial({ color: FINISH.porcelain, roughness: 0.72, metalness: 0 }),
+    plinth: new THREE.MeshStandardMaterial({ color: "#dfe2dd", roughness: 0.62, metalness: 0 }),
+    graphite: new THREE.MeshStandardMaterial({ color: FINISH.graphite, roughness: 0.48, metalness: 0.3 }),
+    ink: new THREE.MeshStandardMaterial({ color: FINISH.ink, roughness: 0.42, metalness: 0.45 }),
     anodised: new THREE.MeshStandardMaterial({ color: "#1d2025", roughness: 0.3, metalness: 0.75 }),
-    aluminium: new THREE.MeshStandardMaterial({ color: PALETTE.aluminium, roughness: 0.26, metalness: 1.0 }),
+    aluminium: new THREE.MeshStandardMaterial({ color: FINISH.aluminium, roughness: 0.26, metalness: 1.0 }),
     steel: new THREE.MeshStandardMaterial({ color: "#a7adb4", roughness: 0.32, metalness: 0.9 }),
     rubber: new THREE.MeshStandardMaterial({ color: "#1c1e22", roughness: 0.85, metalness: 0 }),
-    signal: paint(PALETTE.signal, { roughness: 0.4 }),
-    cobalt: new THREE.MeshStandardMaterial({ color: PALETTE.cobalt, roughness: 0.45, metalness: 0.05 }),
-    emitter: new THREE.MeshBasicMaterial({ color: "#ff6a3d", toneMapped: false }),
-    beam: new THREE.MeshBasicMaterial({ color: "#ff5a2a", transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }),
+    accent: paint(FINISH.accent, { roughness: 0.4 }),
+    intent: new THREE.MeshStandardMaterial({ color: FINISH.intent, roughness: 0.45, metalness: 0.05 }),
+    // a 590 nm amber laser: the hero arm's pointer
+    emitter: new THREE.MeshBasicMaterial({ color: "#ffc15a", toneMapped: false }),
+    beam: new THREE.MeshBasicMaterial({ color: "#ffb547", transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }),
     // glass is transparent, never transmissive: transmission makes three.js render the whole opaque
     // scene a second time into an offscreen target every frame, and compiles a second variant of every
     // visible material the first time a transmissive object comes into view (a one-second freeze)
     glass: physical
       ? new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.06, metalness: 0, transparent: true, opacity: 0.26, ior: 1.45, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.3 })
       : new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.1, transparent: true, opacity: 0.25 }),
-    wood: new THREE.MeshStandardMaterial({ color: PALETTE.wood, roughness: 0.7, metalness: 0 }),
+    wood: new THREE.MeshStandardMaterial({ color: FINISH.wood, roughness: 0.7, metalness: 0 }),
   };
   // surface finish, only where a per-pixel noise is affordable
   if (quality?.tier === "high") {
     microSurface(cache.porcelain, { scale: 650, strength: 0.03, key: "paint" });
-    microSurface(cache.signal, { scale: 650, strength: 0.03, key: "paint" });
+    microSurface(cache.accent, { scale: 650, strength: 0.03, key: "paint" });
     microSurface(cache.porcelainMatte, { scale: 1400, strength: 0.05, key: "matte" });
     microSurface(cache.graphite, { scale: 2200, strength: 0.05, key: "anodised" });
     microSurface(cache.anodised, { scale: 2600, strength: 0.04, key: "anodised" });

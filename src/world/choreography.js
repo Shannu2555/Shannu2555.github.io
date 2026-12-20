@@ -17,7 +17,7 @@ export const STATIONS = {
   finale: { center: [272, 0, 0], radius: 10, cams: ["record", "contact"] },
 };
 
-// The vermilion line every chapter sits on: laid out in plan (x, z).
+// The line every chapter sits on (Prussian ink by day, brass light at dusk): laid out in plan (x, z).
 export const LINE = [
   [1.15, 0.55], [3.2, 1.7], [7, 2.4], [12, 1.4], [17, -1.2], [21.5, -3.4], [24.6, -4.2],
   [28.5, -3.6], [33, -1.2], [40, 2.2], [47, 5.6], [56, 6.2], [65, 5.4], [72, 3.0],
@@ -68,15 +68,24 @@ export const CAMERAS = {
 
 /** Light and air for each chapter; the scene blends between them as you scroll. */
 export const ATMOSPHERES = {
-  day: { sky: "#f7f5f1", horizon: "#efebe4", ground: "#d8d3ca", fogNear: 30, fogFar: 150, hemiSky: "#fbfaf7", hemiGround: "#b9b1a4", hemi: 1.3, key: "#fff5e8", keyIntensity: 2.6, keyDir: [-0.55, 1.0, 0.62], env: 0.9, exposure: 1.0, line: 1.0 },
-  lab: { sky: "#f6f6f4", horizon: "#ecebe7", ground: "#d6d4ce", fogNear: 18, fogFar: 110, hemiSky: "#f9faff", hemiGround: "#b3ada3", hemi: 1.25, key: "#fff9f0", keyIntensity: 2.4, keyDir: [-0.3, 1.0, 0.75], env: 1.0, exposure: 1.02, line: 1.0 },
-  field: { sky: "#f4f5f6", horizon: "#e9ebec", ground: "#d3d5d4", fogNear: 40, fogFar: 200, hemiSky: "#f6f9ff", hemiGround: "#aeb0ad", hemi: 1.3, key: "#fff7ec", keyIntensity: 2.6, keyDir: [-0.6, 1.0, 0.5], env: 0.9, exposure: 1.0, line: 1.0 },
-  shade: { sky: "#e5e1da", horizon: "#d5d0c7", ground: "#c9c3b8", fogNear: 30, fogFar: 160, hemiSky: "#eae8e3", hemiGround: "#8f877b", hemi: 0.9, key: "#ffeed8", keyIntensity: 3.4, keyDir: [-0.85, 0.75, 0.2], env: 0.75, exposure: 0.98, line: 1.1 },
-  afternoon: { sky: "#f3ece2", horizon: "#e9dfd1", ground: "#ddd2c2", fogNear: 34, fogFar: 180, hemiSky: "#fff8ee", hemiGround: "#b8a990", hemi: 1.25, key: "#ffe6c4", keyIntensity: 2.7, keyDir: [-0.8, 0.8, 0.45], env: 0.9, exposure: 1.0, line: 1.05 },
-  golden: { sky: "#f0dfc9", horizon: "#e6cfb3", ground: "#d6c0a4", fogNear: 30, fogFar: 170, hemiSky: "#ffeedd", hemiGround: "#a8906f", hemi: 1.05, key: "#ffc68f", keyIntensity: 2.6, keyDir: [-0.9, 0.45, 0.35], env: 0.8, exposure: 1.0, line: 1.15 },
-  plan: { sky: "#efede8", horizon: "#e5e2dc", ground: "#ddd9d1", fogNear: 420, fogFar: 980, hemiSky: "#fbfaf7", hemiGround: "#b9b1a4", hemi: 1.4, key: "#fff5e8", keyIntensity: 2.2, keyDir: [-0.4, 1.0, 0.4], env: 0.9, exposure: 1.0, line: 1.3 },
-  dusk: { sky: "#2b3242", horizon: "#4a4651", ground: "#1d2029", fogNear: 26, fogFar: 140, hemiSky: "#59617a", hemiGround: "#1b1d24", hemi: 0.7, key: "#ff9a68", keyIntensity: 1.5, keyDir: [-0.95, 0.28, 0.2], env: 0.45, exposure: 1.05, line: 1.8 },
-  night: { sky: "#131722", horizon: "#232634", ground: "#0f1218", fogNear: 24, fogFar: 120, hemiSky: "#3b4359", hemiGround: "#0d0f14", hemi: 0.55, key: "#ffb48c", keyIntensity: 0.9, keyDir: [-0.7, 0.5, 0.5], env: 0.35, exposure: 1.08, line: 2.4 },
+  // mist: cool sage-grey daylight, the arm and the drone
+  day: { sky: "#cdd7d4", horizon: "#b9c5c1", ground: "#a9b5b1", fogNear: 30, fogFar: 150, hemiSky: "#f1f5f3", hemiGround: "#97a29d", hemi: 1.3, key: "#fff6ea", keyIntensity: 2.6, keyDir: [-0.55, 1.0, 0.62], env: 0.9, exposure: 1.0, line: 1.0, lineColor: "#243f6b" },
+  // studio: the laboratory desk, clean and a little cooler
+  lab: { sky: "#d3d9d9", horizon: "#c0c8c8", ground: "#aeb7b7", fogNear: 18, fogFar: 110, hemiSky: "#f4f7f7", hemiGround: "#9ca5a5", hemi: 1.25, key: "#fff8f0", keyIntensity: 2.4, keyDir: [-0.3, 1.0, 0.75], env: 1.0, exposure: 1.02, line: 1.0, lineColor: "#243f6b" },
+  // sage: the field studies
+  field: { sky: "#cad1ca", horizon: "#b6beb2", ground: "#a5ae9a", fogNear: 40, fogFar: 200, hemiSky: "#f1f4ec", hemiGround: "#959e88", hemi: 1.3, key: "#fff5e6", keyIntensity: 2.6, keyDir: [-0.6, 1.0, 0.5], env: 0.9, exposure: 1.0, line: 1.0, lineColor: "#243f6b" },
+  // slate: the camera study, under a strong side light
+  shade: { sky: "#bcc5cd", horizon: "#aab4be", ground: "#98a3ad", fogNear: 30, fogFar: 160, hemiSky: "#dfe5eb", hemiGround: "#76808b", hemi: 0.9, key: "#fff0dc", keyIntensity: 3.4, keyDir: [-0.85, 0.75, 0.2], env: 0.75, exposure: 0.98, line: 1.1, lineColor: "#1f3760" },
+  // sand: the twin and the present
+  afternoon: { sky: "#d6d3c6", horizon: "#c4bfac", ground: "#b1ab95", fogNear: 34, fogFar: 180, hemiSky: "#f7f4ea", hemiGround: "#9a937b", hemi: 1.25, key: "#fff0da", keyIntensity: 2.7, keyDir: [-0.8, 0.8, 0.45], env: 0.9, exposure: 1.0, line: 1.05, lineColor: "#243f6b" },
+  // brass hour, desaturated toward khaki so it never reads as orange: the builds, the experience, the kart
+  golden: { sky: "#d5cfbb", horizon: "#c3baa0", ground: "#aea486", fogNear: 30, fogFar: 170, hemiSky: "#f6f0de", hemiGround: "#8e8467", hemi: 1.1, key: "#ffe6c4", keyIntensity: 2.6, keyDir: [-0.9, 0.45, 0.35], env: 0.85, exposure: 1.0, line: 1.15, lineColor: "#243f6b" },
+  // blueprint: the skills map, seen from above
+  plan: { sky: "#c3cfdb", horizon: "#b0bfce", ground: "#8d9fb2", fogNear: 420, fogFar: 980, hemiSky: "#eef3f8", hemiGround: "#8495a7", hemi: 1.15, key: "#fff7ee", keyIntensity: 1.9, keyDir: [-0.4, 1.0, 0.4], env: 0.85, exposure: 1.0, line: 1.3, lineColor: "#1b3560" },
+  // verdigris dusk: the record; the line turns to brass light
+  dusk: { sky: "#22343a", horizon: "#3b4f51", ground: "#1a272c", fogNear: 26, fogFar: 140, hemiSky: "#5b7577", hemiGround: "#162024", hemi: 0.7, key: "#f2b872", keyIntensity: 1.5, keyDir: [-0.95, 0.28, 0.2], env: 0.45, exposure: 1.05, line: 1.8, lineColor: "#c9a24f" },
+  // Prussian night: contact
+  night: { sky: "#0f1a26", horizon: "#1b2b3a", ground: "#0c151e", fogNear: 24, fogFar: 120, hemiSky: "#3a4d66", hemiGround: "#0b1118", hemi: 0.55, key: "#e8c48a", keyIntensity: 0.9, keyDir: [-0.7, 0.5, 0.5], env: 0.35, exposure: 1.08, line: 2.4, lineColor: "#d8b35e" },
 };
 
 export const CAMERA_ATMOSPHERE = {

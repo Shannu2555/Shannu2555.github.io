@@ -125,7 +125,7 @@ export function Experience() {
             </p>
             <p className="scope">
               <span className="scope__mark" aria-hidden="true" />
-              Representative model, not our team’s CAD. Vermilion marks the part types I designed: the motor casings and their mounts.
+              Representative model, not our team’s CAD. Brass marks the part types I designed: the motor casings and their mounts.
             </p>
           </article>
         </div>

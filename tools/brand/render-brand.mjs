@@ -17,10 +17,17 @@ const publicDir = join(root, "public");
 const kitDir = join(here, "kit");
 await mkdir(kitDir, { recursive: true });
 
-const INK = "#121418";
-const SIGNAL = "#ff4b1f";
-const PORCELAIN = "#e9e6e0";
-const LIGHT = "#f3f1ec";
+// the mark in the site's palette (src/palette.js): Prussian-ink cross, brass ring, on vellum
+const INK = "#142030";
+const SIGNAL = "#a0731d";
+const PORCELAIN = "#f2f1eb";
+const LIGHT = "#e9eeea";
+const SIGNAL_ON_DARK = "#d8b35e";
+
+// the files below draw the mark's geometry directly; it must stay the geometry of MARK
+if (!MARK.body.includes('d="M24 5V43M5 24H43"') || !MARK.body.includes('cx="28.5" cy="28.5" r="12"')) {
+  throw new Error("render-brand: the mark in tools/icons/symbols.mjs changed; update the geometry here");
+}
 
 // the mark drawn a little heavier for very small sizes (favicons), same geometry
 const markPaths = (cross, weight = 1) =>
@@ -64,7 +71,7 @@ function ico(images) {
 }
 
 // ---------------------------------------------------------------- favicons and app icons
-const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><style>.cross{stroke:${INK}}@media (prefers-color-scheme:dark){.cross{stroke:${LIGHT}}}</style><path class="cross" d="M24 5V43M5 24H43" fill="none" stroke-width="4.2"/><circle cx="28.5" cy="28.5" r="12" fill="none" stroke="${SIGNAL}" stroke-width="4.6"/></svg>\n`;
+const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><style>.cross{stroke:${INK}}@media (prefers-color-scheme:dark){.cross{stroke:${LIGHT}}.ring{stroke:${SIGNAL_ON_DARK}}}</style><path class="cross" d="M24 5V43M5 24H43" fill="none" stroke-width="4.2"/><circle class="ring" cx="28.5" cy="28.5" r="12" fill="none" stroke="${SIGNAL}" stroke-width="4.6"/></svg>\n`;
 await writeFile(join(publicDir, "favicon.svg"), faviconSvg);
 const icoImages = [];
 for (const size of [16, 32, 48]) icoImages.push({ size, png: await renderSvg(tileSvg({ radius: 9, share: 0.86, weight: 1.45 }), size) });

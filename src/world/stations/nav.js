@@ -23,7 +23,7 @@ export async function create(ctx, station) {
   // floor wash: three surfaces sharing y = 0 used to fight in the depth buffer and flicker
   const LIFT = 0.03;
   model.group.position.y = LIFT;
-  const base = new THREE.Mesh(new THREE.BoxGeometry(12.6, 0.04, 8.6), new THREE.MeshStandardMaterial({ color: "#efece6", roughness: 0.85 }));
+  const base = new THREE.Mesh(new THREE.BoxGeometry(12.6, 0.04, 8.6), new THREE.MeshStandardMaterial({ color: "#e1e4df", roughness: 0.85 }));
   base.position.y = LIFT - 0.005 - 0.02;
   base.receiveShadow = true;
   group.add(base);
@@ -36,11 +36,11 @@ export async function create(ctx, station) {
   const rayPositions = new Float32Array(RAYS * 6);
   const rayGeometry = new THREE.BufferGeometry();
   rayGeometry.setAttribute("position", new THREE.BufferAttribute(rayPositions, 3));
-  const rays = new THREE.LineSegments(rayGeometry, new THREE.LineBasicMaterial({ color: COLORS.blue, transparent: true, opacity: 0.3, depthWrite: false }));
+  const rays = new THREE.LineSegments(rayGeometry, new THREE.LineBasicMaterial({ color: COLORS.intent, transparent: true, opacity: 0.3, depthWrite: false }));
   const hitPositions = new Float32Array(RAYS * 3);
   const hitGeometry = new THREE.BufferGeometry();
   hitGeometry.setAttribute("position", new THREE.BufferAttribute(hitPositions, 3));
-  const hits = new THREE.Points(hitGeometry, new THREE.PointsMaterial({ color: COLORS.blue, size: 3.4, sizeAttenuation: false, transparent: true, opacity: 0.9, depthWrite: false }));
+  const hits = new THREE.Points(hitGeometry, new THREE.PointsMaterial({ color: COLORS.intent, size: 3.4, sizeAttenuation: false, transparent: true, opacity: 0.9, depthWrite: false }));
   rays.frustumCulled = false;
   hits.frustumCulled = false;
   model.group.add(rays, hits);
@@ -56,7 +56,7 @@ export async function create(ctx, station) {
     for (let n = 0; n < path.length / 3; n++) points.push([path[n * 3], path[n * 3 + 1]]);
     const geometry = ribbonGeometry(points, 0.035, 0.006);
     geometry.setDrawRange(0, 0);
-    const mesh = new THREE.Mesh(geometry, flat(name === "tuned" ? COLORS.vermilion : COLORS.graphite, 0.7));
+    const mesh = new THREE.Mesh(geometry, flat(name === "tuned" ? COLORS.truth : COLORS.graphite, 0.7));
     mesh.renderOrder = 2;
     mesh.visible = false;
     model.group.add(mesh);
@@ -67,7 +67,7 @@ export async function create(ctx, station) {
   const stemGeometry = new THREE.CylinderGeometry(0.022, 0.022, 1, 12);
   stemGeometry.translate(0, 0.5, 0);
   const capGeometry = new THREE.SphereGeometry(0.06, 20, 14);
-  const stemMaterial = new THREE.MeshStandardMaterial({ color: COLORS.vermilion, roughness: 0.5 });
+  const stemMaterial = new THREE.MeshStandardMaterial({ color: COLORS.error, roughness: 0.5 });
   const stemHot = new THREE.MeshStandardMaterial({ color: COLORS.ink, roughness: 0.5 });
   const markGeometry = mergeGeometries([
     ribbonGeometry(circlePoints(0, 0, 0.1, 36), 0.016, 0.005),
@@ -76,7 +76,7 @@ export async function create(ctx, station) {
   ]);
   const markMaterial = flat(COLORS.ink, 0.8);
   const tolGeometry = dashedRibbonGeometry(circlePoints(0, 0, 1, 120), { width: 0.075, dash: 0.16, gap: 0.11, y: 0.006 });
-  const tolMaterial = flat(COLORS.blue, 0.9);
+  const tolMaterial = flat(COLORS.verified, 0.9);
   const lineGeometry = new THREE.BoxGeometry(1, 0.01, 0.02);
   lineGeometry.translate(0.5, 0, 0);
   const dotGeometry = new THREE.CylinderGeometry(0.045, 0.045, 0.03, 18);
@@ -152,7 +152,7 @@ export async function create(ctx, station) {
   // annotations
   const worstTag = tags.add({ title: "", note: "worst stop", side: "right" });
   const hoverTag = tags.add({ title: "", note: "", side: "right" });
-  const tourTag = tags.add({ title: "", note: "", side: "left", tone: "cobalt" });
+  const tourTag = tags.add({ title: "", note: "", side: "left", tone: "intent" });
   const local = new THREE.Vector3();
 
   // ---------------------------------------------------------------- timeline

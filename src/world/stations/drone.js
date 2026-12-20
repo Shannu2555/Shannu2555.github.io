@@ -303,7 +303,7 @@ export function create(ctx, station) {
   }
   const canopyGeometry = new THREE.LatheGeometry(profile, 48);
   canopy.add(mesh(canopyGeometry, shell, 0, 0, 0));
-  canopy.add(mesh(rbox(0.16, 0.006, 0.05, 0.003), mats.signal, 0.12, 0.165, 0)); // nose marking
+  canopy.add(mesh(rbox(0.16, 0.006, 0.05, 0.003), mats.accent, 0.12, 0.165, 0)); // nose marking
   // battery on top
   const battery = addPart(new THREE.Group(), [0, 0.5, 0]);
   drone.add(battery);
@@ -333,7 +333,7 @@ export function create(ctx, station) {
   tank.add(mesh(rbox(0.36, 0.26, 0.3, 0.05, 4), tankMaterial, 0, -0.2, 0));
   const level = mesh(rbox(0.33, 0.2, 0.27, 0.04, 3), liquid, 0, -0.23, 0);
   tank.add(level);
-  tank.add(mesh(cylY(0.04, 0.04, 0.03, 24), mats.signal, 0.1, -0.06, 0.08));
+  tank.add(mesh(cylY(0.04, 0.04, 0.03, 24), mats.accent, 0.1, -0.06, 0.08));
   for (let i = 0; i < 4; i++) tank.add(mesh(rbox(0.002, 0.004, 0.06, 0.001), mats.ink, 0.181, -0.28 + i * 0.05, -0.08));
   const pump = addPart(new THREE.Group(), [-0.22, -0.3, 0]);
   drone.add(pump);
@@ -369,14 +369,14 @@ export function create(ctx, station) {
     armParts.add(mesh(cylX(0.019, 0.019, 0.1, 16), carbon, 0.25, 0.02, 0));
     // fold joint with its latch
     armParts.add(mesh(rbox(0.07, 0.056, 0.06, 0.01), mats.graphite, 0.33, 0.02, 0));
-    armParts.add(mesh(rbox(0.04, 0.012, 0.03, 0.004), mats.signal, 0.33, 0.054, 0));
+    armParts.add(mesh(rbox(0.04, 0.012, 0.03, 0.004), mats.accent, 0.33, 0.054, 0));
     armParts.add(mesh(cylY(0.008, 0.008, 0.07, 12), mats.steel, 0.355, 0.02, 0));
     armParts.add(mesh(cylX(0.02, 0.02, ARM - 0.4, 16), carbon, (0.365 + ARM - 0.035) / 2, 0.02, 0));
     // motor mount, speed controller and the nozzle stalk
     armParts.add(mesh(rbox(0.08, 0.05, 0.06, 0.01), mats.graphite, ARM, 0.02, 0));
     armParts.add(mesh(rbox(0.1, 0.03, 0.045, 0.006), mats.aluminium, ARM - 0.12, -0.012, 0));
     armParts.add(mesh(cylY(0.007, 0.007, 0.16, 10), mats.steel, ARM, -0.08, 0));
-    armParts.add(mesh(cylY(0.016, 0.006, 0.03, 16), mats.signal, ARM, -0.17, 0));
+    armParts.add(mesh(cylY(0.016, 0.006, 0.03, 16), mats.accent, ARM, -0.17, 0));
     const hose = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0.24, -0.03, 0), new THREE.Vector3(0.5, -0.012, 0.0), new THREE.Vector3(ARM - 0.04, -0.012, 0), new THREE.Vector3(ARM, -0.06, 0)]), 20, 0.0045, 6, false), mats.ink);
     armParts.add(hose);
     const nozzle = new THREE.Object3D();

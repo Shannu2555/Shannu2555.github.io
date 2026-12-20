@@ -4,7 +4,7 @@
 
 /**
  * The mark, on a 48-unit grid: a registration cross (where the robot was told to stop) and a
- * vermilion ring (where it actually stopped), offset by the measured error.
+ * brass ring (where it actually stopped), offset by the measured error.
  */
 export const MARK = {
   viewBox: "0 0 48 48",

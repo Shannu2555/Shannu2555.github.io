@@ -4,8 +4,8 @@
   "description": "Portfolio of Shanmukh Narayana Chaganti: robots built, then measured against ground truth.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#e9e6e0",
-  "theme_color": "#e9e6e0",
+  "background_color": "#d3dbd8",
+  "theme_color": "#d3dbd8",
   "icons": [
     {
       "src": "/icon-192.png",

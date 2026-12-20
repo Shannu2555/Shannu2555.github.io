@@ -33,7 +33,7 @@ function makeWaffle() {
   }
   const mast = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.2, 0.012), ink);
   mast.position.set(0.135, 0.16, 0);
-  const cam = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.03, 0.06), material("vermilion"));
+  const cam = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.03, 0.06), material("truth"));
   cam.position.set(0.15, 0.26, 0);
   cam.rotation.z = -Math.PI / 4;
   const lidar = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.03, 18), ink);
@@ -57,7 +57,7 @@ function makeFlag() {
   shape.lineTo(0.13, -0.045);
   shape.lineTo(0, -0.09);
   shape.closePath();
-  const cloth = new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.MeshStandardMaterial({ color: COLORS.vermilion, side: THREE.DoubleSide, roughness: 0.6 }));
+  const cloth = new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.MeshStandardMaterial({ color: COLORS.truth, side: THREE.DoubleSide, roughness: 0.6 }));
   cloth.position.y = 0.32;
   g.add(pole, cloth);
   g.traverse((o) => o.isMesh && (o.castShadow = true));
@@ -82,7 +82,7 @@ export default async function visionScene(stage) {
   canvas.width = Math.round(floorW * PX_PER_M);
   canvas.height = Math.round(floorH * PX_PER_M);
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#dcd6ca";
+  ctx.fillStyle = "#d9ddd8";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   // light field: R = shade multiplier, G = glare
   const light = document.createElement("canvas");
@@ -117,7 +117,7 @@ export default async function visionScene(stage) {
   const tctx = tmp.getContext("2d");
   // tape first, then the lighting on top (shadows also darken the tape)
   const toPx = ([x, y]) => [(x + floorW / 2) * PX_PER_M, (floorH / 2 - y) * PX_PER_M];
-  ctx.strokeStyle = "#1c1b1e";
+  ctx.strokeStyle = "#142030";
   ctx.lineWidth = Math.max(3, 0.024 * PX_PER_M);
   ctx.lineCap = "butt";
   const n = points.length;
@@ -171,7 +171,7 @@ export default async function visionScene(stage) {
     const pts = [];
     for (let i = 0; i < tr.samples; i++) pts.push([xy[i * 2], xy[i * 2 + 1]]);
     const geometry = ribbonGeometry(pts, 0.014, 0.004 + Math.random() * 0.002);
-    const mesh = new THREE.Mesh(geometry, flat(tr.done ? COLORS.graphite : COLORS.vermilion, tr.done ? 0.42 : 0.85));
+    const mesh = new THREE.Mesh(geometry, flat(tr.done ? COLORS.graphite : COLORS.error, tr.done ? 0.42 : 0.85));
     scene.add(mesh);
     let flag = null;
     if (!tr.done) {
@@ -199,11 +199,11 @@ export default async function visionScene(stage) {
   // ---------------------------------------------------------------- replay robot + camera window
   const robot = makeWaffle();
   scene.add(robot);
-  const windowShape = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), new THREE.MeshBasicMaterial({ color: COLORS.blue, transparent: true, opacity: 0.26, depthWrite: false }));
+  const windowShape = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), new THREE.MeshBasicMaterial({ color: COLORS.intent, transparent: true, opacity: 0.26, depthWrite: false }));
   windowShape.rotation.x = -Math.PI / 2;
   const windowFrame = new THREE.LineSegments(
     new THREE.EdgesGeometry(new THREE.PlaneGeometry(0.5, 0.5)),
-    new THREE.LineBasicMaterial({ color: COLORS.blue }),
+    new THREE.LineBasicMaterial({ color: COLORS.intent }),
   );
   windowFrame.rotation.x = -Math.PI / 2;
   const windowGroup = new THREE.Group();
@@ -231,7 +231,7 @@ export default async function visionScene(stage) {
     }
     ghost.geometry.dispose();
     ghost.geometry = ribbonGeometry(replay.trace.pts, 0.02, 0.007);
-    ghost.material.color.set(replay.trace.done ? COLORS.ink : COLORS.vermilion);
+    ghost.material.color.set(replay.trace.done ? COLORS.ink : COLORS.error);
     ghost.geometry.setDrawRange(0, 0);
     const tr = replay.trace;
     if (readout) {

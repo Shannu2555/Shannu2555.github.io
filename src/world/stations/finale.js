@@ -1,13 +1,14 @@
-// The end of the line: at dusk the vermilion line closes into the crosshair mark, glowing on
+// The end of the line: at dusk the line closes into the crosshair mark, its ring in brass light on
 // the floor, with dust drifting through the last light.
 import * as THREE from "three";
+import { PALETTE } from "../../palette.js";
 
 export function create(ctx, station) {
   const { reduced, quality } = ctx;
   const group = new THREE.Group();
   group.position.copy(station.center);
 
-  const glowMaterial = new THREE.MeshBasicMaterial({ color: "#ff4b1f", toneMapped: false });
+  const glowMaterial = new THREE.MeshBasicMaterial({ color: PALETTE.brassLight, toneMapped: false });
   const ring = new THREE.Mesh(new THREE.RingGeometry(3.1, 3.22, 160).rotateX(-Math.PI / 2), glowMaterial);
   ring.position.y = 0.008;
   const crossA = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 0.09).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#f3f1ec", toneMapped: false }));
@@ -19,10 +20,10 @@ export function create(ctx, station) {
     c.width = c.height = 256;
     const g = c.getContext("2d");
     const grad = g.createRadialGradient(128, 128, 60, 128, 128, 128);
-    grad.addColorStop(0, "rgba(255,75,31,0)");
-    grad.addColorStop(0.75, "rgba(255,90,40,0.35)");
-    grad.addColorStop(0.86, "rgba(255,110,60,0.55)");
-    grad.addColorStop(1, "rgba(255,75,31,0)");
+    grad.addColorStop(0, "rgba(216,179,94,0)");
+    grad.addColorStop(0.75, "rgba(216,179,94,0.32)");
+    grad.addColorStop(0.86, "rgba(232,200,120,0.5)");
+    grad.addColorStop(1, "rgba(216,179,94,0)");
     g.fillStyle = grad;
     g.fillRect(0, 0, 256, 256);
     const t = new THREE.CanvasTexture(c);
@@ -45,16 +46,14 @@ export function create(ctx, station) {
   }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  const dust = new THREE.Points(geometry, new THREE.PointsMaterial({ color: "#ffd2b8", size: 0.05, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const dust = new THREE.Points(geometry, new THREE.PointsMaterial({ color: PALETTE.brassPale, size: 0.05, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending }));
   dust.frustumCulled = false;
   group.add(dust);
 
   return {
     group,
     update(dt, time, st) {
-      const pulse = reduced ? 1 : 0.85 + 0.15 * Math.sin(time * 1.4);
-      halo.material.opacity = st.focus * pulse;
-      ring.scale.setScalar(1 + (reduced ? 0 : 0.004 * Math.sin(time * 1.4)));
+      halo.material.opacity = st.focus;
       dust.material.opacity = 0.7 * st.focus;
       if (!reduced && st.focus > 0.02) {
         for (let i = 0; i < count; i++) {

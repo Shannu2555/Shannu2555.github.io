@@ -2,18 +2,21 @@
 // shadow catcher, ribbons and tubes along recorded paths, a small differential-drive robot,
 // and HTML labels pinned to 3D points.
 import * as THREE from "three";
+import { PALETTE } from "../palette.js";
 
+// colours by what they mean in a figure (see src/palette.js)
 export const COLORS = {
-  paper: "#ece9e3",
-  bone: "#f1efea",
-  boneShade: "#dcd7ce",
-  ink: "#15171b",
-  graphite: "#5b6068",
-  vermilion: "#ff4b1f",
-  blue: "#2e5bff",
-  bluePale: "#a9bdeb",
-  prussian: "#1b2a4a",
-  ice: "#d6e7f3",
+  paper: "#e6e9e4",
+  bone: "#efefeb",
+  boneShade: "#d6dad4",
+  ink: PALETTE.ink,
+  graphite: "#59636d",
+  truth: PALETTE.brass, // ground truth, the measured result, the featured run
+  intent: PALETTE.prussian, // the plan, the robot's estimate, its perception, the simulation
+  intentPale: PALETTE.prussianPale, // a raw estimate before fusion
+  error: PALETTE.madder, // deviation between intent and reality
+  verified: PALETTE.verdigris, // within tolerance
+  ice: "#d3e2ea",
 };
 
 /** Map-plane (x, y) to three.js space: x right, y up the page becomes -z, h is height. */
@@ -33,10 +36,10 @@ export function material(kind, overrides = {}) {
       return new THREE.MeshStandardMaterial({ color: COLORS.bone, roughness: 0.93, metalness: 0, ...overrides });
     case "ink":
       return new THREE.MeshStandardMaterial({ color: COLORS.ink, roughness: 0.62, metalness: 0.05, ...overrides });
-    case "vermilion":
-      return new THREE.MeshStandardMaterial({ color: COLORS.vermilion, roughness: 0.6, metalness: 0, ...overrides });
-    case "blue":
-      return new THREE.MeshStandardMaterial({ color: COLORS.blue, roughness: 0.55, metalness: 0, ...overrides });
+    case "truth":
+      return new THREE.MeshStandardMaterial({ color: COLORS.truth, roughness: 0.6, metalness: 0, ...overrides });
+    case "intent":
+      return new THREE.MeshStandardMaterial({ color: COLORS.intent, roughness: 0.55, metalness: 0, ...overrides });
     default:
       throw new Error(`unknown material ${kind}`);
   }
@@ -305,16 +308,16 @@ export function mergeGeometries(geometries) {
  * A small differential-drive robot in the scale-model style.
  * `radius` is the footprint radius in metres; the robot faces +x in its own frame.
  */
-export function makeRobot({ radius = 0.2, accent = COLORS.vermilion, body = "bone", ghost = false } = {}) {
+export function makeRobot({ radius = 0.2, accent = COLORS.truth, body = "bone", ghost = false } = {}) {
   const group = new THREE.Group();
   const r = radius;
   const mats = ghost
     ? {
-        body: new THREE.MeshStandardMaterial({ color: COLORS.blue, roughness: 0.3, transparent: true, opacity: 0.28, depthWrite: false }),
-        dark: new THREE.MeshStandardMaterial({ color: COLORS.blue, roughness: 0.3, transparent: true, opacity: 0.4, depthWrite: false }),
-        accent: new THREE.MeshStandardMaterial({ color: COLORS.blue, roughness: 0.3, transparent: true, opacity: 0.55, depthWrite: false }),
+        body: new THREE.MeshStandardMaterial({ color: COLORS.intent, roughness: 0.3, transparent: true, opacity: 0.28, depthWrite: false }),
+        dark: new THREE.MeshStandardMaterial({ color: COLORS.intent, roughness: 0.3, transparent: true, opacity: 0.4, depthWrite: false }),
+        accent: new THREE.MeshStandardMaterial({ color: COLORS.intent, roughness: 0.3, transparent: true, opacity: 0.55, depthWrite: false }),
       }
-    : { body: material(body), dark: material("ink"), accent: material("vermilion", { color: accent }) };
+    : { body: material(body), dark: material("ink"), accent: material("truth", { color: accent }) };
 
   const base = new THREE.Mesh(new THREE.CylinderGeometry(r, r, r * 0.32, 40), mats.body);
   base.position.y = r * 0.16 + r * 0.12;
