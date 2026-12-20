@@ -55,6 +55,7 @@ export function Hero() {
             {" "}
             <span className="console__hint" data-ik-hint="">move your pointer to aim the laser</span>
           </p>
+          <p className="world-status" data-world-status="" role="status">Assembling the workcell</p>
           <ol className="joints" data-ik-readout="" aria-label="Joint angles of the arm, in degrees" />
         </div>
       </div>

@@ -22,7 +22,7 @@ export function startExperience() {
     lenis.stop();
   }
 
-  const loader = new Loader(document.querySelector("[data-loader]"), { reduced });
+  const loader = new Loader(document.querySelector("[data-loader]"), { reduced, status: document.querySelector("[data-world-status]") });
   const cursor = new Cursor(document.querySelector("[data-cursor]"));
   const journey = new Journey({ lenis, reduced });
   window.__journey = journey;
@@ -63,14 +63,17 @@ export function startExperience() {
     3,
   );
 
+  // The page is entered as soon as the type is set (a short reveal, never the 3D world): the
+  // content is already in the prerendered HTML. The world loads behind it, reports its progress in
+  // the opening chapter, and fades in when it is ready ("is-ready").
   (async () => {
-    await fontsReady;
-    const text = setupText({ reduced });
     window.scrollTo(0, 0);
-    await worldTask;
-    journey.measure();
-    await loader.finish();
-    document.body.classList.add("is-ready");
+    let text = null;
+    await loader.reveal(fontsReady, (late) => {
+      text = setupText({ reduced, late });
+      journey.measure();
+    });
+    document.body.classList.add("is-entered");
     lenis?.start();
     text.intro();
     setupHeroType({ reduced });
@@ -78,5 +81,8 @@ export function startExperience() {
       const target = document.querySelector(location.hash);
       if (target) setTimeout(() => journey.scrollTo(target), 300);
     }
+    await worldTask;
+    journey.measure();
+    document.body.classList.add("is-ready");
   })();
 }

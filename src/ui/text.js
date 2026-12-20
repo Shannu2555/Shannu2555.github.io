@@ -122,27 +122,34 @@ function shutter(el) {
 
 /**
  * Prepares every reveal. Returns `intro()` for the opening sequence; everything else plays
- * when it scrolls into view.
+ * when it scrolls into view. `late`: the page is already showing (the script arrived after the
+ * screen lifted by itself), so nothing that is on screen now is hidden to be revealed again.
  */
-export function setupText({ reduced = false } = {}) {
+export function setupText({ reduced = false, late = false } = {}) {
   const heroBlock = document.querySelector(".chapter--hero");
   if (reduced) {
     return { intro: () => {} };
   }
+  const offScreen = (el) => {
+    if (!late) return true;
+    const rect = el.getBoundingClientRect();
+    return rect.top > window.innerHeight || rect.bottom < 0;
+  };
+  const pick = (selector) => [...document.querySelectorAll(selector)].filter(offScreen);
   const prepared = new Map();
-  document.querySelectorAll("[data-split]").forEach((el) => prepared.set(el, prepare(el)));
-  const fades = [...document.querySelectorAll("[data-reveal]")];
-  gsap.set(fades, { opacity: 0, y: 26 });
+  pick("[data-split]").forEach((el) => prepared.set(el, prepare(el)));
+  const fades = pick("[data-reveal]");
+  if (fades.length) gsap.set(fades, { opacity: 0, y: 26 });
 
-  const panels = [...document.querySelectorAll(".panel, .contact")];
+  const panels = pick(".panel, .contact");
   panels.forEach((panel) => {
     panel.style.opacity = "0";
   });
-  const ruled = [...document.querySelectorAll(".roles, .index__group ul, .ledger ul, .podium__list, .abilities, .subsystems, .principles, .status")];
-  const pictures = [...document.querySelectorAll(".plate__media, .photos, .evidence, .contact__portrait")];
-  const drawings = [...document.querySelectorAll("[data-draw], [data-handmap]")];
-  const counters = [...document.querySelectorAll(".numbers dd, .podium__rank[data-count], .result b")];
-  const heads = [...document.querySelectorAll(".reel__head, .index__head, .record__head")];
+  const ruled = pick(".roles, .index__group ul, .ledger ul, .podium__list, .abilities, .subsystems, .principles, .status");
+  const pictures = pick(".plate__media, .photos, .evidence, .contact__portrait");
+  const drawings = pick("[data-draw], [data-handmap]");
+  const counters = pick(".numbers dd, .podium__rank[data-count], .result b");
+  const heads = pick(".reel__head, .index__head, .record__head");
   heads.forEach((head) => {
     head.style.opacity = "0";
   });
@@ -183,7 +190,7 @@ export function setupText({ reduced = false } = {}) {
       const heroSplits = [...prepared.keys()].filter((el) => heroBlock?.contains(el));
       heroSplits.forEach((el, n) => play(el, prepared.get(el), 0.15 + n * 0.35));
       const heroFades = fades.filter((el) => heroBlock?.contains(el));
-      gsap.to(heroFades, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.12, delay: 0.55 });
+      if (heroFades.length) gsap.to(heroFades, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.12, delay: 0.55 });
     },
   };
 }

@@ -2,11 +2,33 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 
+// The opening name is set in Archivo: preload its file so the first frames use it rather than swapping.
+function preloadFonts(patterns) {
+  return {
+    name: "preload-fonts",
+    transformIndexHtml: {
+      order: "post",
+      handler(html, context) {
+        if (!context.bundle) return html;
+        const files = Object.keys(context.bundle).filter((file) => patterns.some((pattern) => pattern.test(file)));
+        return {
+          html,
+          tags: files.map((file) => ({
+            tag: "link",
+            attrs: { rel: "preload", as: "font", type: "font/woff2", crossorigin: "", href: `/${file}` },
+            injectTo: "head",
+          })),
+        };
+      },
+    },
+  };
+}
+
 // Two pages: the portfolio itself (React, prerendered by tools/prerender.mjs after the client build)
 // and the custom "not found" page that Cloudflare Pages serves for unknown paths.
 export default defineConfig(({ isSsrBuild }) => ({
   base: "/",
-  plugins: [react()],
+  plugins: [react(), preloadFonts([/archivo-latin-wdth-normal-[\w-]+\.woff2$/])],
   build: isSsrBuild
     ? { target: "node22", outDir: ".ssr-build", emptyOutDir: true }
     : {

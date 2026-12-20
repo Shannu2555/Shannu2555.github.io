@@ -10,20 +10,8 @@ export function Stage() {
       <div className="loader" data-loader="" aria-hidden="true">
         <div className="loader__frame">
           <InlineIcon name="mark" className="mark mark--loader" data-loader-mark="" />
-          <p className="loader__kicker">Workcell · calibrating</p>
+          <p className="loader__kicker">Robotics and mechanical design · Bengaluru</p>
           <p className="loader__name">Shanmukh Narayana Chaganti</p>
-          <div className="loader__rail">
-            <span className="loader__line" data-loader-line="" />
-            <span className="loader__spot" data-loader-spot="" />
-          </div>
-          <p className="loader__status">
-            <span data-loader-task="">Homing joints</span>
-            <span className="loader__pct">
-              <span data-loader-pct="">0</span>
-              {" "}
-              %
-            </span>
-          </p>
         </div>
       </div>
       <canvas className="world" data-world="" aria-hidden="true" />
