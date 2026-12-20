@@ -19,11 +19,20 @@ export function setupReel({ journey, lenis, reduced = false }) {
   let distance = 0;
   let progress = 0;
   let active = -1;
+  // plate centres and the heading width are read once per layout change, never while scrolling:
+  // reading offsetLeft after writing the previous plate's style forced a layout for every plate
+  // on every scroll tick
+  let centres = [];
+  let headWidth = 1;
+  let viewportWidth = window.innerWidth;
   const measure = () => {
+    viewportWidth = window.innerWidth;
     const last = plates[plates.length - 1];
     const end = last ? last.offsetLeft + last.offsetWidth : track.scrollWidth;
-    const pad = Math.max(24, window.innerWidth * 0.06);
-    distance = Math.max(0, end + pad - window.innerWidth);
+    const pad = Math.max(24, viewportWidth * 0.06);
+    centres = plates.map((plate) => plate.offsetLeft + plate.offsetWidth / 2);
+    headWidth = Math.max(1, head?.offsetWidth || 1);
+    distance = Math.max(0, end + pad - viewportWidth);
     step.style.setProperty("--reel-distance", `${distance}px`);
     step.style.height = `${Math.round(window.innerHeight + distance * 1.05)}px`;
     apply(progress);
@@ -34,18 +43,18 @@ export function setupReel({ journey, lenis, reduced = false }) {
     if (bar) bar.style.transform = `scaleX(${p.toFixed(4)})`;
     // the plate nearest a reading point is the one being read; the point slides from the
     // left third to the right so the first and last plates both get their turn
-    const middle = p * distance + window.innerWidth * (0.3 + 0.5 * p);
+    const middle = p * distance + viewportWidth * (0.3 + 0.5 * p);
     let best = 0;
     let bestDistance = Infinity;
     plates.forEach((plate, n) => {
-      const centre = plate.offsetLeft + plate.offsetWidth / 2;
+      const centre = centres[n] ?? 0;
       const d = Math.abs(centre - middle);
       if (d < bestDistance) {
         bestDistance = d;
         best = n;
       }
       // depth: plates lean in as they cross the middle of the screen
-      const offset = (centre - (p * distance + window.innerWidth * 0.55)) / window.innerWidth;
+      const offset = (centre - (p * distance + viewportWidth * 0.55)) / viewportWidth;
       plate.style.setProperty("--lean", Math.max(-1, Math.min(1, offset)).toFixed(3));
     });
     if (best !== active) {
@@ -53,7 +62,7 @@ export function setupReel({ journey, lenis, reduced = false }) {
       plates.forEach((plate, n) => plate.classList.toggle("is-current", n === best));
       if (count) count.textContent = String(best + 1).padStart(2, "0");
     }
-    if (head) head.style.setProperty("--away", Math.min(1, (p * distance) / Math.max(1, head.offsetWidth)).toFixed(3));
+    if (head) head.style.setProperty("--away", Math.min(1, (p * distance) / headWidth).toFixed(3));
   };
   journey.onChange((state) => {
     const p = state.holds?.builds;

@@ -42,10 +42,13 @@ export function setupHeroType({ reduced = false } = {}) {
     const tick = () => {
       raf = 0;
       const radius = Math.max(140, window.innerWidth * 0.12);
+      // read the page position once: reading it between the letters' style writes forced a layout per letter
+      const scrollX = window.scrollX;
+      const scrollY = window.scrollY;
       let moving = false;
       for (const c of chars) {
-        const dx = pointer.x - (c.x - window.scrollX);
-        const dy = pointer.y - (c.y - window.scrollY);
+        const dx = pointer.x - (c.x - scrollX);
+        const dy = pointer.y - (c.y - scrollY);
         const d = Math.hypot(dx, dy * 1.3);
         const target = pointer.active ? Math.max(0, 1 - d / radius) : 0;
         const eased = target * target * (3 - 2 * target);

@@ -19,8 +19,12 @@ export async function create(ctx, station) {
   group.position.copy(station.center);
   const model = buildWarehouse(data, { grow: true });
   group.add(model.group);
+  // the warehouse stands 3 cm proud of the world floor and its base top sits 5 mm under the explored
+  // floor wash: three surfaces sharing y = 0 used to fight in the depth buffer and flicker
+  const LIFT = 0.03;
+  model.group.position.y = LIFT;
   const base = new THREE.Mesh(new THREE.BoxGeometry(12.6, 0.04, 8.6), new THREE.MeshStandardMaterial({ color: "#efece6", roughness: 0.85 }));
-  base.position.y = -0.02;
+  base.position.y = LIFT - 0.005 - 0.02;
   base.receiveShadow = true;
   group.add(base);
 
@@ -155,15 +159,23 @@ export async function create(ctx, station) {
   const state = { phase: reduced ? "still" : "idle", mapT: 0, tourT: 0, wait: 0 };
   const mappingSamples = model.mappingPath.length / 3;
   const mappingDuration = (mappingSamples - 1) / data.mapping.hz;
+  // At 24x replay speed a ray's hit can jump from one wall to the next between frames; each ray
+  // follows its measured length over about 55 ms so the fan sweeps instead of strobing
+  const rayLength = new Float32Array(RAYS);
+  let raysPrimed = false;
 
-  function setMapping(t) {
+  function setMapping(t, dt = 0) {
     model.uniforms.uTime.value = t;
     const [x, y, yaw] = samplePath(model.mappingPath, 3, t * data.mapping.hz);
     placeRobot(robot, x, y, yaw);
-    const spin = t * 9;
+    const follow = raysPrimed ? 1 - Math.exp(-dt * 18) : 1;
+    raysPrimed = true;
+    // the scan's rays are fixed in the robot's frame, as a 2D lidar's are; they turn only with the
+    // robot (spinning the whole fan of thin lines strobed across the floor)
     for (let r = 0; r < RAYS; r++) {
-      const a = yaw + spin + (r / RAYS) * Math.PI * 2;
-      const d = grid.cast(x, y, a);
+      const a = yaw + (r / RAYS) * Math.PI * 2;
+      rayLength[r] += (grid.cast(x, y, a) - rayLength[r]) * follow;
+      const d = rayLength[r];
       const hx = x + Math.cos(a) * d;
       const hy = y + Math.sin(a) * d;
       rayPositions.set([x, 0.21, -y, hx, 0.21, -hy], r * 6);
@@ -211,7 +223,7 @@ export async function create(ctx, station) {
       if (state.phase === "mapping" && active) {
         state.mapT += dt * MAP_SPEED;
         rays.visible = hits.visible = true;
-        setMapping(Math.min(state.mapT, mappingDuration));
+        setMapping(Math.min(state.mapT, mappingDuration), dt);
         if (state.mapT >= mappingDuration) {
           state.phase = "pause";
           state.wait = 0;

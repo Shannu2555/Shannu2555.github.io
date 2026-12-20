@@ -42,13 +42,24 @@ export function material(kind, overrides = {}) {
   }
 }
 
+let flatLayer = 0;
+
+/**
+ * A flat overlay (route, tape, trace, mark, wash) lying on a surface. Each one is pulled toward
+ * the camera by a small depth bias, a little more for every overlay made after it, so overlays
+ * stack the same way every frame instead of fighting the surface or each other in the depth buffer.
+ */
 export function flat(color, opacity = 1, extra = {}) {
+  flatLayer = (flatLayer + 1) % 8;
   return new THREE.MeshBasicMaterial({
     color,
     transparent: opacity < 1,
     opacity,
     depthWrite: opacity >= 1,
     side: THREE.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -2 - flatLayer,
     ...extra,
   });
 }

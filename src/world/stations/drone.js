@@ -215,7 +215,8 @@ export function create(ctx, station) {
   const carbon = new THREE.MeshPhysicalMaterial({ color: "#1c1e22", roughness: 0.42, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.12, normalMap: weaveNormal(), normalScale: new THREE.Vector2(0.35, 0.35) });
   carbon.normalMap.repeat.set(10, 36);
   const prop = new THREE.MeshStandardMaterial({ color: "#16181c", roughness: 0.5, metalness: 0.2, side: THREE.DoubleSide });
-  const tankMaterial = new THREE.MeshPhysicalMaterial({ color: "#f4f2ec", roughness: 0.4, metalness: 0, transmission: quality.tier === "high" ? 0.5 : 0, transparent: true, opacity: 0.8, thickness: 0.02 });
+  // translucent, not transmissive (see the glass material in materials.js)
+  const tankMaterial = new THREE.MeshPhysicalMaterial({ color: "#f4f2ec", roughness: 0.4, metalness: 0, transparent: true, opacity: 0.8, clearcoat: 0.4, clearcoatRoughness: 0.3 });
   const liquid = new THREE.MeshStandardMaterial({ color: "#7fb0c4", roughness: 0.2, metalness: 0, transparent: true, opacity: 0.85 });
   const leaf = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.78, metalness: 0, side: THREE.DoubleSide });
   const ledGreen = new THREE.MeshBasicMaterial({ color: "#3dff8a", toneMapped: false });

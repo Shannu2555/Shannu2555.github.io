@@ -709,12 +709,13 @@ export async function create(ctx, station) {
       coverage = 0.5 * w("sign-sim") + modeCoverage * w("sign-try");
       real.root.updateMatrixWorld();
       robotScreen.copy(robotBase).add(station.center).setY(robotBase.y + 0.14).project(ctx.camera);
-      const robotX = (robotScreen.x * 0.5 + 0.5) * window.innerWidth;
-      let targetX = coverage <= 0.5 ? (coverage / 0.5) * robotX : robotX + ((coverage - 0.5) / 0.5) * (window.innerWidth - robotX);
-      if (userSplit !== null && w("sign-try") > 0.5 && mode === "split") targetX = userSplit * window.innerWidth;
+      const viewWidth = ctx.viewport.width;
+      const robotX = (robotScreen.x * 0.5 + 0.5) * viewWidth;
+      let targetX = coverage <= 0.5 ? (coverage / 0.5) * robotX : robotX + ((coverage - 0.5) / 0.5) * (viewWidth - robotX);
+      if (userSplit !== null && w("sign-try") > 0.5 && mode === "split") targetX = userSplit * viewWidth;
       splitX += (targetX - splitX) * (reduced ? 1 : 1 - Math.exp(-dt * 7));
       const showCompare = coverage > 0.02 && coverage < 0.98 && focus > 0.3;
-      compare.hidden = !showCompare;
+      if (compare.hidden === showCompare) compare.hidden = !showCompare;
       if (showCompare) compare.style.setProperty("--x", `${splitX.toFixed(1)}px`);
 
       // keep the monitor's simulation picture live
@@ -742,5 +743,12 @@ export async function create(ctx, station) {
     },
   };
   log(`Word “${word.toUpperCase()}” · ${program.letters.length} letters`);
+  // the simulation is drawn into the monitor's own target and, in the split view, straight to the
+  // screen: compile both shader variants in the background now, not on the first frame it is seen
+  const previousTarget = renderer.getRenderTarget();
+  renderer.setRenderTarget(simTarget);
+  renderer.compileAsync(simScene, simCamera).catch(() => {});
+  renderer.setRenderTarget(previousTarget);
+  renderer.compileAsync(simScene, ctx.camera).catch(() => {});
   return instance;
 }

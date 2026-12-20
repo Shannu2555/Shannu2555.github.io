@@ -29,9 +29,10 @@ const loader = new Loader(document.querySelector("[data-loader]"), { reduced });
 const cursor = new Cursor(document.querySelector("[data-cursor]"));
 const journey = new Journey({ lenis, reduced });
 window.__journey = journey;
-const onScroll = () => journey.update(window.scrollY);
-if (lenis) lenis.on("scroll", onScroll);
-else window.addEventListener("scroll", onScroll, { passive: true });
+// Lenis reports its own position; reading window.scrollY inside its per-frame callback forced a
+// synchronous layout whenever the frame had already written styles
+if (lenis) lenis.on("scroll", (instance) => journey.update(instance.scroll));
+else window.addEventListener("scroll", () => journey.update(window.scrollY), { passive: true });
 
 fillPage();
 setupReel({ journey, lenis, reduced });

@@ -109,8 +109,11 @@ export function materials(quality) {
     cobalt: new THREE.MeshStandardMaterial({ color: PALETTE.cobalt, roughness: 0.45, metalness: 0.05 }),
     emitter: new THREE.MeshBasicMaterial({ color: "#ff6a3d", toneMapped: false }),
     beam: new THREE.MeshBasicMaterial({ color: "#ff5a2a", transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }),
+    // glass is transparent, never transmissive: transmission makes three.js render the whole opaque
+    // scene a second time into an offscreen target every frame, and compiles a second variant of every
+    // visible material the first time a transmissive object comes into view (a one-second freeze)
     glass: physical
-      ? new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.08, metalness: 0, transmission: quality?.tier === "high" ? 1 : 0, transparent: quality?.tier !== "high", opacity: quality?.tier === "high" ? 1 : 0.28, thickness: 0.08, ior: 1.45, envMapIntensity: 1.2 })
+      ? new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.06, metalness: 0, transparent: true, opacity: 0.26, ior: 1.45, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.3 })
       : new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.1, transparent: true, opacity: 0.25 }),
     wood: new THREE.MeshStandardMaterial({ color: PALETTE.wood, roughness: 0.7, metalness: 0 }),
   };

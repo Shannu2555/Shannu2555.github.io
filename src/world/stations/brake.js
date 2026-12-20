@@ -114,7 +114,8 @@ export function create(ctx, station) {
   const caliperPaint = new THREE.MeshPhysicalMaterial({ color: "#23262c", roughness: 0.32, metalness: 0.65, clearcoat: 0.6, clearcoatRoughness: 0.25 });
   const chrome = new THREE.MeshStandardMaterial({ color: "#d9dde2", roughness: 0.12, metalness: 1.0 });
   const braided = new THREE.MeshStandardMaterial({ color: "#7e848b", roughness: 0.55, metalness: 0.8 });
-  const reservoirMaterial = new THREE.MeshPhysicalMaterial({ color: "#f3efe6", roughness: 0.25, transmission: quality.tier === "high" ? 0.6 : 0, transparent: true, opacity: 0.82, thickness: 0.01 });
+  // translucent, not transmissive (see the glass material in materials.js)
+  const reservoirMaterial = new THREE.MeshPhysicalMaterial({ color: "#f3efe6", roughness: 0.25, transparent: true, opacity: 0.82, clearcoat: 0.6, clearcoatRoughness: 0.2 });
   const fluid = new THREE.MeshStandardMaterial({ color: "#d39a2e", roughness: 0.3, metalness: 0 });
   if (quality.tier === "high") {
     microSurface(castIron, { scale: 2600, strength: 0.05, key: "ground" });

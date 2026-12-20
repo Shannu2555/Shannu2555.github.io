@@ -1,4 +1,4 @@
-// The one continuous scene behind the whole page: renderer, light, sky, floor, the
+﻿// The one continuous scene behind the whole page: renderer, light, sky, floor, the
 // vermilion line, the camera route and the stations that load as the camera approaches.
 import * as THREE from "three";
 import { gsap } from "gsap";
@@ -37,6 +37,13 @@ export function detectQuality() {
   if (forced === "low" || forced === "mid" || forced === "high") tier = forced;
   const dprCap = tier === "high" ? 1.75 : tier === "mid" ? 1.5 : 1;
   const pinned = Number(params.get("dpr"));
+  // the layout question is answered on resize only: in mobile browsers even reading
+  // window.innerWidth forces a synchronous layout when the frame has already written styles
+  const isPhoneLayout = () => window.innerWidth < 900 && window.innerHeight > window.innerWidth * 0.9;
+  let phoneLayout = isPhoneLayout();
+  window.addEventListener("resize", () => {
+    phoneLayout = isPhoneLayout();
+  });
   return {
     tier,
     dprCap: pinned > 0 ? pinned : dprCap,
@@ -44,7 +51,7 @@ export function detectQuality() {
     adaptive: !(pinned > 0),
     shadowSize: tier === "high" ? 2048 : 1024,
     antialias: tier !== "low",
-    phone: () => window.innerWidth < 900 && window.innerHeight > window.innerWidth * 0.9,
+    phone: () => phoneLayout,
   };
 }
 
@@ -104,7 +111,9 @@ function createFloor() {
     uWaveAge: { value: 10 },
     uWaveColor: { value: new THREE.Color("#ff4b1f") },
   };
-  const material = new THREE.MeshStandardMaterial({ color: "#ddd8cf", roughness: 0.9, metalness: 0 });
+  // the floor is drawn with a depth bias away from the camera, so plates and slabs that rest on it
+  // (their tops at y = 0) always win instead of fighting it in the depth buffer
+  const material = new THREE.MeshStandardMaterial({ color: "#ddd8cf", roughness: 0.9, metalness: 0, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 4 });
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
@@ -441,9 +450,10 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
   const pointer = { ndc: new THREE.Vector2(), over: false, down: false, moved: 0, type: "mouse", lastMove: 0 };
   const raycaster = new THREE.Raycaster();
   const floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  // the canvas is fixed over the whole viewport, so pointer positions map through the cached size
+  // instead of a layout read on every pointer move
   const setPointer = (event) => {
-    const rect = canvas.getBoundingClientRect();
-    pointer.ndc.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
+    pointer.ndc.set((event.clientX / Math.max(1, width)) * 2 - 1, -(event.clientY / Math.max(1, height)) * 2 + 1);
     pointer.type = event.pointerType;
     pointer.lastMove = performance.now();
   };
@@ -478,7 +488,8 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
   };
 
   // ---------------------------------------------------------------- stations
-  const context = { THREE, scene, camera, renderer, quality, reduced, tags, mats, pointer, rayToFloor, raycast, journey, cursor, line };
+  const viewport = { width: window.innerWidth, height: window.innerHeight };
+  const context = { THREE, scene, camera, renderer, quality, reduced, tags, mats, pointer, rayToFloor, raycast, journey, cursor, line, viewport };
   const stations = Object.entries(STATIONS).map(([id, config], slot) => ({
     id,
     slot,
@@ -501,6 +512,7 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
         // compile its shaders in the background before it is first drawn, so it appears without a stall
         if (instance.group) await renderer.compileAsync(instance.group, camera, scene).catch(() => {});
         station.instance = instance;
+        station.warm = !instance.group;
         if (instance.group) scene.add(instance.group);
         station.status = "ready";
       })
@@ -528,7 +540,6 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     return quality.phone() && pose.phone ? { ...pose, ...pose.phone } : pose;
   };
   const tmpA = new THREE.Vector3();
-  const tmpB = new THREE.Vector3();
   const atmosphere = {};
   const colorKeys = ["sky", "horizon", "ground", "hemiSky", "hemiGround", "key"];
   const numberKeys = ["fogNear", "fogFar", "hemi", "keyIntensity", "env", "exposure", "line"];
@@ -544,7 +555,49 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
   let journeyState = journey.state;
   let focusCam = "hero";
   let lastFocusStation = null;
-  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  // smoothstep: still settles at every place, but its peak speed is 1.5x the average, half the
+  // cubic ease it replaces
+  const ease = (t) => t * t * (3 - 2 * t);
+
+  // The camera's path between two places. The look point and the field of view's width at it follow
+  // van Wijk and Nuij's smooth zoom-and-pan path (the camera eases back to keep both places in view
+  // rather than skimming the ground), and the camera orbits the look point by the shortest arc.
+  // Interpolating position and look point separately let the look point pass under the camera, and
+  // the view whipped round by up to 180 degrees in a hundred pixels of scrolling.
+  const RHO = 0.9;
+  const pathOffset = new THREE.Vector3();
+  const pathFrom = new THREE.Spherical();
+  const pathTo = new THREE.Spherical();
+  const pathLookA = new THREE.Vector3();
+  const pathLookB = new THREE.Vector3();
+  const viewWidth = (distance, fov) => 2 * distance * Math.tan(THREE.MathUtils.degToRad(fov) / 2);
+  const cameraPath = (a, b, e, outPos, outLook) => {
+    pathLookA.set(...a.look);
+    pathLookB.set(...b.look);
+    pathFrom.setFromVector3(pathOffset.set(...a.pos).sub(pathLookA));
+    pathTo.setFromVector3(pathOffset.set(...b.pos).sub(pathLookB));
+    const w0 = viewWidth(pathFrom.radius, a.fov);
+    const w1 = viewWidth(pathTo.radius, b.fov);
+    const d = pathLookA.distanceTo(pathLookB);
+    let width;
+    if (d < 1e-4) {
+      outLook.lerpVectors(pathLookA, pathLookB, e);
+      width = w0 * Math.pow(w1 / w0, e);
+    } else {
+      const rho2 = RHO * RHO;
+      const r0 = -Math.asinh((w1 * w1 - w0 * w0 + rho2 * rho2 * d * d) / (2 * w0 * rho2 * d));
+      const r1 = -Math.asinh((w1 * w1 - w0 * w0 - rho2 * rho2 * d * d) / (2 * w1 * rho2 * d));
+      const s = r0 + e * (r1 - r0);
+      const u = (w0 / (rho2 * d)) * (Math.cosh(r0) * Math.tanh(s) - Math.sinh(r0));
+      outLook.lerpVectors(pathLookA, pathLookB, u);
+      width = (w0 * Math.cosh(r0)) / Math.cosh(s);
+    }
+    let dTheta = pathTo.theta - pathFrom.theta;
+    dTheta = ((((dTheta + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - Math.PI;
+    const fov = a.fov + (b.fov - a.fov) * e;
+    pathFrom.set(width / viewWidth(1, fov), pathFrom.phi + (pathTo.phi - pathFrom.phi) * e, pathFrom.theta + dTheta * e);
+    outPos.setFromSpherical(pathFrom).add(outLook);
+  };
 
   const applyJourney = (state) => {
     journeyState = state;
@@ -554,10 +607,7 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     const t = ease(state.t);
     const a = poseOf(fromId);
     const b = poseOf(toId);
-    rig.tPos.set(...a.pos).lerp(tmpB.set(...b.pos), t);
-    const travel = tmpA.set(...a.pos).distanceTo(tmpB.set(...b.pos));
-    if (travel > 8) rig.tPos.y += Math.sin(Math.PI * t) * Math.min(travel * 0.16, 16);
-    rig.tLook.set(...a.look).lerp(tmpB.set(...b.look), t);
+    cameraPath(a, b, t, rig.tPos, rig.tLook);
     rig.tFov = a.fov + (b.fov - a.fov) * t;
     rig.tShift.set(a.shift[0] + (b.shift[0] - a.shift[0]) * t, a.shift[1] + (b.shift[1] - a.shift[1]) * t);
     blendAtmosphere(ATMOSPHERES[CAMERA_ATMOSPHERE[fromId] || "day"], ATMOSPHERES[CAMERA_ATMOSPHERE[toId] || "day"], t);
@@ -597,6 +647,8 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     if (!force && w === width && Math.abs(h - height) < 140 && window.matchMedia("(pointer: coarse)").matches) return;
     width = w;
     height = h;
+    viewport.width = w;
+    viewport.height = h;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -607,10 +659,14 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
 
   // ---------------------------------------------------------------- adaptive resolution
   const perf = { ema: 16, since: 0, dpr: quality.dpr, stableFor: 0 };
+  // the resolution only changes while the page is at rest: a pixel-ratio step during a scroll is a
+  // visible pop in sharpness
+  let lastScroll = 0;
+  window.addEventListener("scroll", () => (lastScroll = performance.now()), { passive: true });
   const adapt = (dtMs) => {
     perf.ema += (dtMs - perf.ema) * 0.05;
     perf.since += dtMs;
-    if (perf.since < 1500 || !quality.adaptive) return;
+    if (perf.since < 1500 || !quality.adaptive || performance.now() - lastScroll < 600) return;
     perf.since = 0;
     if (perf.ema > 24 && perf.dpr > 0.75) {
       perf.dpr = Math.max(0.75, perf.dpr - 0.25);
@@ -645,6 +701,14 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
   const zeroShift = new THREE.Vector2();
   const parallaxEnabled = !reduced && window.matchMedia("(pointer: fine)").matches;
   const lookTmp = new THREE.Vector3();
+  const lightDir = new THREE.Vector3();
+  const lightRight = new THREE.Vector3();
+  const lightUp = new THREE.Vector3();
+  const X_AXIS = new THREE.Vector3(1, 0, 0);
+  const Y_AXIS = new THREE.Vector3(0, 1, 0);
+  const viewFrustum = new THREE.Frustum();
+  const viewProjection = new THREE.Matrix4();
+  const stationSphere = new THREE.Sphere();
   let frameCount = 0;
 
   // render only when it is seen: nothing while an overlay covers the scene, and about a
@@ -657,6 +721,83 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
   for (const type of ["scroll", "pointermove", "pointerdown", "keydown", "wheel", "touchstart"]) window.addEventListener(type, touch, { passive: true });
   let skipped = 0;
   let pendingMs = 0;
+
+  // ---------------------------------------------------------------- preparing places during pauses
+  // Creating a place and compiling the shader variants that only exist at draw time (instance
+  // colours, two-sided transparency drawn in two passes, shadow-depth variants) used to land in the
+  // middle of a scroll as a 40-200 ms freeze. While the visitor pauses, the next place is created,
+  // and each new place is drawn once off-screen from a camera that frames all of it, with the key
+  // light's shadow aimed at it, so whatever is left compiles while nothing is moving.
+  const warmCamera = new THREE.PerspectiveCamera(55, 1, 0.1, 400);
+  const warmShadow = { left: 0, right: 0, top: 0, bottom: 0, near: 0, far: 0 };
+  const warmKey = new THREE.Vector3();
+  const warmTarget = new THREE.Vector3();
+  const saveData = navigator.connection?.saveData === true;
+  const warmUp = (station) => {
+    station.warm = true;
+    const group = station.instance.group;
+    const hidden = [];
+    const culled = [];
+    group.traverse((object) => {
+      if (!object.visible) {
+        hidden.push(object);
+        object.visible = true;
+      }
+      // everything is drawn once, in the view and in the shadow pass, wherever it stands
+      if (object.frustumCulled) {
+        culled.push(object);
+        object.frustumCulled = false;
+      }
+    });
+    const others = stations.filter((s) => s !== station && s.instance?.group?.visible);
+    for (const other of others) other.instance.group.visible = false;
+    const pinsWereVisible = pinGroup.visible;
+    pinGroup.visible = false;
+    group.matrixWorldAutoUpdate = true;
+    const sc = key.shadow.camera;
+    for (const k of Object.keys(warmShadow)) warmShadow[k] = sc[k];
+    warmKey.copy(key.position);
+    warmTarget.copy(key.target.position);
+    const reach = station.radius + 3;
+    key.target.position.copy(station.center);
+    key.position.copy(station.center).addScaledVector(lightDir.copy(atmosphere.keyDir).normalize(), reach * 3 + 10);
+    Object.assign(sc, { left: -reach, right: reach, top: reach, bottom: -reach, near: 0.5, far: reach * 8 + 40 });
+    sc.updateProjectionMatrix();
+    warmCamera.aspect = width / height;
+    warmCamera.position.copy(station.center).add(lookTmp.set(reach * 1.4, reach * 1.1, reach * 1.4));
+    warmCamera.lookAt(station.center);
+    warmCamera.updateProjectionMatrix();
+    renderer.setScissorTest(true);
+    renderer.setScissor(0, 0, 8, 8);
+    try {
+      renderer.render(scene, warmCamera);
+    } finally {
+      renderer.setScissorTest(false);
+      for (const object of hidden) object.visible = false;
+      for (const object of culled) object.frustumCulled = true;
+      for (const other of others) other.instance.group.visible = true;
+      pinGroup.visible = pinsWereVisible;
+      Object.assign(sc, warmShadow);
+      sc.updateProjectionMatrix();
+      key.position.copy(warmKey);
+      key.target.position.copy(warmTarget);
+    }
+  };
+  const prepareWhileIdle = () => {
+    if (performance.now() - lastScroll < 700 || frameCount < 90) return;
+    const cold = stations.find((s) => s.status === "ready" && !s.warm && s.instance?.group);
+    if (cold) {
+      warmUp(cold);
+      return;
+    }
+    if (saveData || stations.some((s) => s.status === "loading")) return;
+    let next = null;
+    for (const station of stations) {
+      if (station.status !== "idle") continue;
+      if (!next || camera.position.distanceTo(station.center) < camera.position.distanceTo(next.center)) next = station;
+    }
+    if (next) ensure(next);
+  };
 
   const frame = (_time, rawDeltaMs) => {
     const covered = document.body.classList.contains("has-sheet") || (atlasElement && !atlasElement.hidden && atlasElement.classList.contains("is-open"));
@@ -713,6 +854,11 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     camera.translateY(rig.parallax.y * Math.min(1, camera.position.distanceTo(rig.look) * 0.12));
     camera.lookAt(rig.look);
     if (Math.abs(camera.fov - rig.fov) > 0.001) camera.fov = rig.fov;
+    // depth precision follows the subject: the near plane is 2 % of the distance to what the camera
+    // looks at. A fixed 0.05 m near plane against a 900 m far plane left steps of about 8 mm at
+    // 80 m, so surfaces a few millimetres apart fought in the depth buffer and flickered
+    const near = THREE.MathUtils.clamp(camera.position.distanceTo(rig.look) * 0.02, 0.05, 4);
+    if (Math.abs(camera.near - near) > 1e-4) camera.near = near;
     camera.setViewOffset(width, height, -rig.shift.x * width, rig.shift.y * height, width, height);
     camera.updateProjectionMatrix();
 
@@ -736,10 +882,21 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     scene.environmentIntensity = atmosphere.env;
     renderer.toneMappingExposure = atmosphere.exposure;
 
-    // key light and its shadow follow what the camera is looking at
-    const span = THREE.MathUtils.clamp(camera.position.distanceTo(rig.look) * 0.62, 2.2, 22);
-    key.target.position.copy(rig.look).setY(0);
-    key.position.copy(key.target.position).addScaledVector(atmosphere.keyDir, span * 3 + 10);
+    // key light and its shadow follow what the camera is looking at. The shadow frustum resizes in
+    // steps and moves in whole shadow-map texels, so shadow edges hold still while the camera glides
+    // (a frustum that slid and resized every frame made them crawl and shimmer)
+    const reach = THREE.MathUtils.clamp(camera.position.distanceTo(rig.look) * 0.62, 2.2, 22);
+    const span = 2.2 * Math.pow(1.3, Math.ceil(Math.log(reach / 2.2) / Math.log(1.3) - 1e-6));
+    lightDir.copy(atmosphere.keyDir).normalize();
+    lightRight.crossVectors(Math.abs(lightDir.y) > 0.999 ? X_AXIS : Y_AXIS, lightDir).normalize();
+    lightUp.crossVectors(lightDir, lightRight);
+    const texel = (2 * span) / key.shadow.mapSize.x;
+    lookTmp.copy(rig.look).setY(0);
+    const alongLight = lookTmp.dot(lightDir);
+    const across = Math.round(lookTmp.dot(lightRight) / texel) * texel;
+    const upward = Math.round(lookTmp.dot(lightUp) / texel) * texel;
+    key.target.position.copy(lightRight).multiplyScalar(across).addScaledVector(lightUp, upward).addScaledVector(lightDir, alongLight);
+    key.position.copy(key.target.position).addScaledVector(lightDir, span * 3 + 10);
     const sc = key.shadow.camera;
     if (Math.abs(sc.right - span) > 0.01) {
       sc.left = -span;
@@ -761,6 +918,9 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
     line.uniforms.uIntensity.value = atmosphere.line;
 
     // stations: load ahead, show nearby, update focused
+    camera.updateMatrixWorld();
+    viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    viewFrustum.setFromProjectionMatrix(viewProjection);
     let aim = false;
     for (const station of stations) {
       const distance = camera.position.distanceTo(station.center);
@@ -768,8 +928,17 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
       if (near && station.status === "idle") ensure(station);
       const instance = station.instance;
       if (!instance) continue;
-      const visible = distance < station.radius + atmosphere.fogFar + 10 || station.focus > 0 || focusCam === "skills";
-      if (instance.group) instance.group.visible = visible;
+      // a place outside the camera's view (tested with a sphere twice its radius, so nothing pops at
+      // the frame's edges) is neither updated nor drawn: the sign station sat behind the opening
+      // camera and still animated every frame
+      stationSphere.set(station.center, station.radius * 2 + 4);
+      const inView = distance < station.radius + atmosphere.fogFar + 10 && viewFrustum.intersectsSphere(stationSphere);
+      const visible = inView || station.focus > 0 || focusCam === "skills";
+      if (instance.group) {
+        instance.group.visible = visible;
+        // a place out of sight keeps its transforms frozen instead of being recomputed every frame
+        instance.group.matrixWorldAutoUpdate = visible;
+      }
       if (visible && instance.update) {
         // places far from the camera that are not the subject animate at a quarter of the rate
         station.pendingDt = (station.pendingDt || 0) + dt;
@@ -814,14 +983,9 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
       }
     }
 
-    // keep annotations clear of the glass panel that is on screen
-    if (frameCount % 8 === 0) {
-      const steps = journeyState.steps || journey.steps;
-      const near = steps?.[journeyState.t < 0.5 ? journeyState.from : journeyState.to];
-      const panel = near?.el.querySelector(".panel");
-      tags.avoid = panel ? panel.getBoundingClientRect() : null;
-    }
     tags.update(camera, width, height);
+
+    prepareWhileIdle();
 
     // a station may take over the frame (the simulation-and-hardware split view)
     for (const station of stations) {
@@ -831,10 +995,23 @@ export async function createWorld({ canvas, journey, cursor, loader, tagLayer, r
   };
   gsap.ticker.add(frame);
 
+  // keep annotations clear of the glass panel that is on screen. The panel's box is read first thing
+  // in the tick, before smooth scrolling and the frame write anything, so the read finds a clean layout
+  let avoidTick = 0;
+  const readPanel = () => {
+    if ((avoidTick = (avoidTick + 1) % 8) !== 0) return;
+    const steps = journeyState.steps || journey.steps;
+    const near = steps?.[journeyState.t < 0.5 ? journeyState.from : journeyState.to];
+    const panel = near?.el.querySelector(".panel");
+    tags.avoid = panel ? panel.getBoundingClientRect() : null;
+  };
+  gsap.ticker.add(readPanel, false, true);
+
   canvas.addEventListener("webglcontextlost", (event) => {
     event.preventDefault();
     document.body.classList.add("no-webgl");
     gsap.ticker.remove(frame);
+    gsap.ticker.remove(readPanel);
   });
 
   const api = {

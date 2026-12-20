@@ -1,4 +1,4 @@
-// Built by hand: the photographs of each build as backlit transparencies in light boxes along
+﻿// Built by hand: the photographs of each build as backlit transparencies in light boxes along
 // the line, in late-afternoon light. As the reel of builds slides sideways the camera trucks
 // past the boxes in step with it, and the box for the build being read glows brightest.
 import * as THREE from "three";
@@ -63,7 +63,7 @@ function diagramTexture() {
 }
 
 export function create(ctx, station) {
-  const { mats, quality, reduced } = ctx;
+  const { mats, quality } = ctx;
   const group = new THREE.Group();
   group.position.copy(station.center);
   const loader = new THREE.TextureLoader();
@@ -82,9 +82,14 @@ export function create(ctx, station) {
     if (src) {
       loader.load(src, (texture) => {
         texture.colorSpace = THREE.SRGBColorSpace;
-        texture.anisotropy = quality.tier === "high" ? 4 : 1;
+        // the photos are seen small and at an angle: full anisotropic filtering keeps their detail from shimmering
+        texture.anisotropy = quality.tier === "low" ? 1 : quality.tier === "mid" ? 4 : ctx.renderer.capabilities.getMaxAnisotropy();
         material.map = texture;
         material.needsUpdate = true;
+        // upload the photo now and let the next pause compile the textured shader, instead of both
+        // happening on the first frame the light box is seen
+        ctx.renderer.initTexture(texture);
+        station.warm = false;
       });
     } else {
       material.map = diagramTexture();
@@ -114,8 +119,8 @@ export function create(ctx, station) {
       boxes.forEach((b, i) => {
         const target = st.focus * (i === current ? 1 : 0.45);
         b.glow += (target - b.glow) * (1 - Math.exp(-dt * 4));
-        const flicker = reduced ? 1 : 0.97 + 0.03 * Math.sin(time * 1.3 + i);
-        b.material.color.copy(dim).lerp(white, Math.min(1, b.glow * flicker));
+        // steady backlight: a modulated light box reads as flicker on screen
+        b.material.color.copy(dim).lerp(white, Math.min(1, b.glow));
       });
     },
   };

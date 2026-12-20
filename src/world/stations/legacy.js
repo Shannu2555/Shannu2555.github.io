@@ -81,7 +81,7 @@ export async function adapt(factory, ctx, station, { rotateY = 0 } = {}) {
     update(dt, time, st) {
       if (st.focus > 0.02) controller.update(dt, time);
       group.updateMatrixWorld();
-      labels.update(ctx.camera, window.innerWidth, window.innerHeight, st.focus);
+      labels.update(ctx.camera, ctx.viewport.width, ctx.viewport.height, st.focus);
     },
   };
 }

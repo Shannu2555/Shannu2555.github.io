@@ -64,26 +64,29 @@ export class Tags {
     return { x: (this.v.x * 0.5 + 0.5) * width, y: (-this.v.y * 0.5 + 0.5) * height, behind: this.v.z > 1 };
   }
 
+  // hides a tag only if it is showing: rewriting the same state every frame still invalidated
+  // style and repainted the leader-line layer
+  conceal(item) {
+    if (item.el.hidden) return;
+    item.el.hidden = true;
+    item.dot.hidden = true;
+    item.line.setAttribute("d", "");
+  }
+
   update(camera, width, height) {
     const grouped = new Map();
     for (const item of this.items) {
       item.opacity += (item.target - item.opacity) * 0.16;
       item.visible = !(item.opacity < 0.01 && item.target === 0);
       if (!item.visible) {
-        if (!item.el.hidden) {
-          item.el.hidden = true;
-          item.dot.hidden = true;
-          item.line.setAttribute("d", "");
-        }
+        this.conceal(item);
         continue;
       }
       if (item.object) item.object.getWorldPosition(this.v);
       else this.v.copy(item.position);
       this.v.project(camera);
       if (this.v.z > 1 || Math.abs(this.v.x) > 1.3 || Math.abs(this.v.y) > 1.3) {
-        item.el.hidden = true;
-        item.dot.hidden = true;
-        item.line.setAttribute("d", "");
+        this.conceal(item);
         item.visible = false;
         continue;
       }
