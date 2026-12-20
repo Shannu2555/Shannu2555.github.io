@@ -107,7 +107,15 @@ function start() {
     marker.position.set(target.x, 0.01, target.z);
     marker.material.opacity = observing ? 0.9 : Math.max(0, marker.material.opacity - dt);
     const percent = Math.round(confidence * 100);
-    const text = percent > 90 ? `Localised · confidence ${percent} %` : observing ? `Converging on your landmark · confidence ${percent} %` : `Particles spread · confidence ${percent} %`;
+    // with no new observation the estimate decays as the guesses diffuse: say so, rather than
+    // calling a still-confident estimate "spread"
+    const text = observing
+      ? percent > 90
+        ? `Localised · confidence ${percent} %`
+        : `Converging on your landmark · confidence ${percent} %`
+      : percent >= 15
+        ? `Landmark out of sight · confidence ${percent} %`
+        : `Particles spread · confidence ${percent} %`;
     if (readout && text !== shownText) {
       readout.textContent = text;
       shownText = text;

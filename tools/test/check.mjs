@@ -336,9 +336,12 @@ if (!notFound) {
   await lost.goto(`${url}404.html`, { waitUntil: "domcontentloaded" });
   await lost.waitForTimeout(1200);
 }
+// a visitor's pointer keeps moving: circle the landmark for two seconds, then read the estimate
 await lost.mouse.move(700, 500);
-await lost.mouse.move(760, 520, { steps: 10 });
-await lost.waitForTimeout(1500);
+for (let i = 1; i <= 20; i++) {
+  await lost.mouse.move(730 + Math.cos(i * 0.6) * 30, 510 + Math.sin(i * 0.6) * 20, { steps: 3 });
+  await lost.waitForTimeout(100);
+}
 const lostReadout = await lost.$eval("[data-lost-readout]", (el) => el.textContent);
 record("not-found particles converge on the pointer", /Converging|Localised/.test(lostReadout) && lostErrors.length === 0, lostReadout);
 await lost.screenshot({ path: `${outDir}/not-found.png` });
