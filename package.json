@@ -4,11 +4,13 @@
   "description": "Portfolio of Shanmukh Narayana Chaganti: one continuous 3D workcell — live inverse kinematics, a myCobot 280 Pi from PyBullet to the real robot over SSH, robot studies replayed from recorded data, a drivable rocker-bogie rover, a kart brake and a spraying drone taken apart.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx && node tools/prerender.mjs",
     "preview": "vite preview",
     "data": "python tools/build_data.py",
     "test": "node tools/test/check.mjs",
-    "test:terms": "node tools/test/terminology.mjs"
+    "test:terms": "node tools/test/terminology.mjs",
+    "icons": "node tools/icons/build-icons.mjs",
+    "lint": "eslint src tools/*.mjs tools/icons tools/brand vite.config.js eslint.config.js"
   },
   "author": "Shanmukh Narayana Chaganti",
   "license": "UNLICENSED",
@@ -16,6 +18,8 @@
   "dependencies": {
     "gsap": "^3.15.1",
     "lenis": "^1.3.32",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "three": "^0.187.0"
   },
   "devDependencies": {
@@ -23,6 +27,11 @@
     "@fontsource-variable/martian-mono": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.3.1",
     "@gltf-transform/cli": "^4.5.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
     "playwright": "^1.66.1",
     "vite": "^8.4.4",
     "wrangler": "^4.176.0"

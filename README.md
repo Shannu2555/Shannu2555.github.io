@@ -21,8 +21,9 @@ whole workcell to its end at dusk.
 
 ## How it is built
 
-- `index.html` — all content, in ten chapters; every `[data-cam]` step is a camera position, and `[data-hold]` steps are pinned while their own progress scrubs an animation.
-- `src/main.js` — fonts, Lenis smooth scrolling, loader, cursor, magnetic buttons, build-plate tilt, reveals, the builds reel and the interactive hero type.
+- `src/app/` — the page as React components: `App.jsx` composes the fixed layers (`Stage`), the heads-up bar (`Hud`), the map (`Atlas`), ten chapters in `chapters/` and the overlays. Every `[data-cam]` step is a camera position, and `[data-hold]` steps are pinned while their own progress scrubs an animation.
+- `src/entry-server.jsx` and `tools/prerender.mjs` — at build time the whole page is rendered to static HTML and written into `dist/index.html`, so every chapter's text is there before any script runs. `index.html` is only the document head and the root element.
+- `src/entry-client.jsx` — hydrates the prerendered page (or renders it, in development), then starts `src/experience.js`: Lenis smooth scrolling, loader, cursor, magnetic buttons, build-plate tilt, reveals, the builds reel, the interactive hero type and the 3D world. The components stay static after hydration; everything that moves is driven by these modules and the world, not by React state.
 - `src/ui/journey.js` — scroll position → "between step i and i + 1" plus progress through held steps; heads-up bar morph and the map overlay's iris.
 - `src/ui/text.js` — reveals: masked line splits, side-aware panel wipes, ruled rows, image shutters, drawn diagrams, counting numbers.
 - `src/ui/reel.js` — pinned horizontal gallery and the Flip sheet. `src/ui/hero-type.js` — variable-font proximity type.
@@ -31,7 +32,7 @@ whole workcell to its end at dusk.
 - `src/world/choreography.js` — where each place stands, the camera for each step (desktop and phone), the light for each chapter.
 - `src/world/stations/*.js` — one module per place (`arm`, `drone`, `sign`, `nav`, `rover`, `brake`, …). `legacy.js` runs the recorded-data figures in `src/scenes/` inside the shared world.
 - `tools/cad/` — the conversion pipelines for the two real robots: the myCobot 280 Pi STEP file and the IRB 2400 meshes, to compressed glTF.
-- `tools/icons/` — the icon system: Lucide line icons (ISC), technology logos from Simple Icons (CC0), and the engineering symbols and mark drawn for this site; `build-icons.mjs` writes them into the HTML as static SVG.
+- `tools/icons/` — the icon system: Lucide line icons (ISC), technology logos from Simple Icons (CC0), and the engineering symbols and mark drawn for this site; `build-icons.mjs` generates `src/app/icons.generated.js` (the sprite behind `<use href>` and the drawings for `<InlineIcon>`) and writes the 404 page's icons as static SVG.
 - `tools/brand/` — the mark (a registration cross and the ring where the robot actually stopped) and `render-brand.mjs`, which renders the favicons, app icons, social card and a brand kit for documents.
 - `src/lost.js` and `404.html` — the not-found page.
 - `tools/build_data.py` — rebuilds `public/data/*.json` from the study repositories.
@@ -41,7 +42,9 @@ whole workcell to its end at dusk.
 ```
 npm install
 npm run dev          # http://127.0.0.1:5173/
-npm run build
+npm run build        # client build, server render, prerendered dist/index.html
+npm run lint
+npm run icons        # after adding or changing an icon
 node tools/test/check.mjs <url> <outDir> <résumé sha256>   # 41 functional checks
 node tools/test/terminology.mjs <url>                      # every abbreviation introduced before use
 node tools/test/skills-phone.mjs <url> <outDir>            # map pins clear of the panel on phones

@@ -5,3 +5,4 @@ tools/.cache/
 .DS_Store
 Thumbs.db
 __pycache__/
+.ssr-build
