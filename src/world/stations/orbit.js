@@ -194,11 +194,14 @@ function shadowTexture() {
 async function portraitSlot(renderer) {
   const preview = new URLSearchParams(location.search).get("portrait") === "preview";
   let config = null;
-  try {
-    const response = await fetch("/portrait/portrait.json", { cache: "no-cache" });
-    if (response.ok) config = await response.json();
-  } catch {
-    config = null;
+  // __PORTRAIT__ is true when the build found public/portrait/portrait.json (vite.config.js)
+  if (__PORTRAIT__) {
+    try {
+      const response = await fetch("/portrait/portrait.json", { cache: "no-cache" });
+      if (response.ok) config = await response.json();
+    } catch {
+      config = null;
+    }
   }
   if (!config && !preview) return null;
   const heightM = config?.heightM || 1.76;

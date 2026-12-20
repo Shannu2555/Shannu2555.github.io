@@ -12,7 +12,7 @@ export default [
       ecmaVersion: "latest",
       sourceType: "module",
       parserOptions: { ecmaFeatures: { jsx: true } },
-      globals: { ...globals.browser },
+      globals: { ...globals.browser, __PORTRAIT__: "readonly" },
     },
     plugins: { react, "react-hooks": reactHooks },
     settings: { react: { version: "detect" } },

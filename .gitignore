@@ -6,3 +6,4 @@ tools/.cache/
 Thumbs.db
 __pycache__/
 .ssr-build
+.wrangler/

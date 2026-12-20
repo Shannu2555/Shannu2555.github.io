@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
+import { existsSync } from "node:fs";
 
 // The opening name is set in Archivo: preload its file so the first frames use it rather than swapping.
 function preloadFonts(patterns) {
@@ -29,6 +30,8 @@ function preloadFonts(patterns) {
 export default defineConfig(({ isSsrBuild }) => ({
   base: "/",
   plugins: [react(), preloadFonts([/archivo-latin-wdth-normal-[\w-]+\.woff2$/])],
+  // the portrait slot only asks for its photograph when public/portrait/portrait.json exists
+  define: { __PORTRAIT__: JSON.stringify(existsSync(resolve(import.meta.dirname, "public/portrait/portrait.json"))) },
   build: isSsrBuild
     ? { target: "node22", outDir: ".ssr-build", emptyOutDir: true }
     : {

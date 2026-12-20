@@ -1,0 +1,24 @@
+# Security and caching headers, applied by Cloudflare Pages to every response.
+# https://developers.cloudflare.com/pages/configuration/headers/
+#
+# Content-Security-Policy: everything comes from this origin. 'wasm-unsafe-eval' lets the meshopt
+# decoder compile its WebAssembly (it allows no JavaScript eval); blob: covers the decoder's worker
+# and textures decoded from the 3D models; inline styles are what the animations write.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# file names carry a content hash: cache them for a year
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# models and recorded data change only with a new deployment: cache for a day
+/models/*
+  Cache-Control: public, max-age=86400
+/data/*
+  Cache-Control: public, max-age=86400
