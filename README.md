@@ -31,11 +31,31 @@ whole workcell to its end at dusk.
 - `src/world/studio.js` — the procedural studio cyclorama used as the environment map. Ambient occlusion is baked into the two real robots' vertex colours offline (valid in every pose, free at run time); there is no screen-space occlusion pass.
 - `src/world/choreography.js` — where each place stands, the camera for each step (desktop and phone), the light for each chapter.
 - `src/world/stations/*.js` — one module per place (`arm`, `drone`, `sign`, `nav`, `rover`, `brake`, …). `legacy.js` runs the recorded-data figures in `src/scenes/` inside the shared world.
+- `src/world/stations/orbit.js` — the opening's two calibrated orbits: six project cards (each opens its chapter) and four specimens (`src/world/specimens.js`: spur gear, ball bearing, servo, lidar), with a clear zone that dissolves anything passing over the opening's copy; also the portrait slot (below). `finale.js` brings the same specimens to rest around the contact card.
+- `src/palette.js` — the colour system for the 3D world (the same values are the CSS tokens in `src/styles.css`): Prussian blue for intent (plans, estimates, simulation, controls), brass for reality (ground truth, hardware, measured results), verdigris for verified, madder rose for deviation, on mineral grounds.
+- `src/ui/loader.js` — the opening reveal. It never waits for the 3D world: the mark is drawn in CSS from the first paint, the screen lifts at about 1.5 s (by itself at 1.6 s if scripts are slow), and the world reports its progress in the opening chapter and fades in when ready.
+- `public/_headers` — security headers for Cloudflare Pages (content-security policy, framing, referrer, permissions, HSTS) and caching.
 - `tools/cad/` — the conversion pipelines for the two real robots: the myCobot 280 Pi STEP file and the IRB 2400 meshes, to compressed glTF.
 - `tools/icons/` — the icon system: Lucide line icons (ISC), technology logos from Simple Icons (CC0), and the engineering symbols and mark drawn for this site; `build-icons.mjs` generates `src/app/icons.generated.js` (the sprite behind `<use href>` and the drawings for `<InlineIcon>`) and writes the 404 page's icons as static SVG.
 - `tools/brand/` — the mark (a registration cross and the ring where the robot actually stopped) and `render-brand.mjs`, which renders the favicons, app icons, social card and a brand kit for documents.
 - `src/lost.js` and `404.html` — the not-found page.
 - `tools/build_data.py` — rebuilds `public/data/*.json` from the study repositories.
+
+## The portrait
+
+The opening is ready for a full-body photograph. Until one is added it shows the arm and its orbits;
+`?portrait=preview` shows where the photograph will stand, as a labelled placeholder frame.
+
+1. Cut the person out of the photograph (transparent background) and save it as `public/portrait/portrait.webp`
+   (or `.png`), at least 1600 px tall, feet at the bottom edge.
+2. Add `public/portrait/portrait.json`:
+   ```json
+   { "src": "/portrait/portrait.webp", "heightM": 1.76, "position": [1.0, 2.05] }
+   ```
+   `heightM` is the person's height in metres, `position` where they stand on the floor (x, z in metres; the arm's base is
+   at 0, 0). Optional `view` and `phoneView` (`{ "pos": [x, y, z], "look": [x, y, z], "fov": 34, "shift": [0.2, 0] }`)
+   override the opening's camera on wide and on phone screens.
+3. `npm run build` — the build notices the file, and the orbits re-centre on the person.
 
 ## Develop
 
