@@ -3,6 +3,8 @@
 
 export const STATIONS = {
   arm: { center: [0, 0, 0], radius: 6, cams: ["hero", "profile", "anatomy", "method"] },
+  // the opening's orbits (and the portrait slot) around the same centre
+  orbit: { center: [0, 0, 0], radius: 4, cams: ["hero", "profile"] },
   drone: { center: [13, 0, 9], radius: 8, cams: ["systems"] },
   sign: { center: [26, 0, -6], radius: 5, cams: ["sign-intro", "sign-see", "sign-braille", "sign-sim", "sign-real", "sign-try"] },
   nav: { center: [56, 0, 0], radius: 12, cams: ["studies", "nav", "nav-detail"] },

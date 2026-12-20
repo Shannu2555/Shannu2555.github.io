@@ -11,6 +11,7 @@ import { PLACE_NAMES } from "../places.js";
 
 const STATION_MODULES = {
   arm: () => import("./stations/arm.js"),
+  orbit: () => import("./stations/orbit.js"),
   sign: () => import("./stations/sign.js"),
   nav: () => import("./stations/nav.js"),
   track: () => import("./stations/track.js"),
